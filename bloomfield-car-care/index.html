@@ -141,23 +141,82 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  .mbar .d{border:2px solid #55595c;color:#fff}
 }
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto!important}}
+
+/* multipage additions */
+
+header nav a.on{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--yel);text-underline-offset:6px}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;align-items:center;gap:10px;background:#fff;border:2px solid var(--char);border-radius:4px;padding:9px 14px;font:800 1.05rem/1 "Big Shoulders Display";letter-spacing:.06em;text-transform:uppercase;color:var(--char);cursor:pointer}
+.menu-btn i{display:block;width:16px;height:9px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.menu-btn .mc{display:none}.menu-btn[aria-expanded=true] .mo,.menu-btn[aria-expanded=true] i{display:none}.menu-btn[aria-expanded=true] .mc{display:inline}
+.mnav{background:#fff;border-bottom:2px solid var(--char)}
+.mnav[hidden]{display:none}
+.mnav a{display:grid;grid-template-columns:28px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.mnav a:last-child{border-bottom:0}
+.mnav b{font:800 1.7rem/1 "Big Shoulders Display";text-transform:uppercase}
+.mnav small{font:500 .72rem/1 "IBM Plex Mono";text-transform:uppercase;color:var(--steel)}
+.mnav .box{width:24px;height:24px}
+.mnav .box:after{display:none;left:6px;top:1px;width:6px;height:13px}
+.mnav a.on .box{background:var(--yel)}
+.mnav a.on .box:after{display:block}
+.phead{background:#fff;border-bottom:1px solid var(--line)}
+.phead .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:end;padding:70px 0 60px}
+.phead h1{margin:18px 0 0;font-size:clamp(3rem,5.4vw,5.2rem)}
+.phead .lede{max-width:28em}
+.svc .order .more{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.svc .order .more a{font-weight:700;text-decoration:none;border-bottom:3px solid var(--yel)}
+.photo2{position:relative;padding:0}
+.photo2 img{width:100%;height:520px;object-fit:cover;filter:saturate(.85)}
+.photo2 .cap{position:absolute;left:max(24px,calc((100% - 1240px)/2));bottom:36px;background:var(--yel);color:var(--char);padding:20px 24px;max-width:440px;border-radius:4px}
+.photo2 .cap b{display:block;font:900 2rem/1 "Big Shoulders Display";text-transform:uppercase;margin-bottom:8px}
+.quote-how{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
+.quote-how ol{list-style:none;border-top:2px solid var(--char);counter-reset:s}
+.quote-how li{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);counter-increment:s}
+.quote-how li:before{content:"0" counter(s);font:900 2.2rem/1 "Big Shoulders Display";color:var(--steel)}
+.quote-how li b{font:800 1.5rem/1 "Big Shoulders Display";text-transform:uppercase;display:block;margin-bottom:4px}
+.quote-how li p{color:#3a3d3f}
+.endcta{background:var(--yel);padding:80px 0;border-top:2px solid var(--char)}
+.endcta .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.endcta h2{max-width:12em}
+.endcta .acts{display:flex;gap:12px;flex-wrap:wrap}
+.endcta .a1{background:var(--char);color:#fff;font-weight:700;text-decoration:none;padding:16px 22px;border-radius:4px}
+.endcta .a2{border:2px solid var(--char);font-weight:700;text-decoration:none;padding:14px 20px;border-radius:4px}
+.rgrid .go{display:inline-block;margin-top:26px;font-weight:700;text-decoration:none;border-bottom:3px solid var(--yel)}
+footer nav{display:flex;gap:10px 22px;flex-wrap:wrap;width:100%;color:#fff;font-weight:600}
+footer nav a{text-decoration:none}
+footer nav a.on{color:var(--yel)}
+@media (min-width:981px){.mnav{display:none!important}}
+@media (max-width:980px){
+ .menu-btn{display:inline-flex}
+ .phead .wrap{grid-template-columns:1fr;gap:18px;padding:44px 0 40px}
+ .quote-how{grid-template-columns:1fr;gap:30px}
+ .photo2 img{height:400px}
+ .photo2 .cap{left:16px;right:16px;bottom:16px;max-width:none}
+}
+@media (max-width:600px){
+ .endcta .acts a{flex:1;text-align:center}
+ .wm small{white-space:nowrap;font-size:.6rem;letter-spacing:.03em}
+ .wm{gap:10px}
+}
+
 </style>
 </head>
 <body>
 <div class="util"><div class="wrap"><span data-open>Open daily 6 AM – 5 PM</span><span class="hide">4009 Telegraph Rd, Bloomfield Hills</span><a href="tel:+12486470770">(248) 647-0770</a></div></div>
 <header><div class="wrap">
- <a class="wm" href="#top"><span class="badge">BCC</span><span><b>Bloomfield Car Care</b><small>Auto repair · Telegraph Rd</small></span></a>
- <nav aria-label="Sections"><a href="#services">Services</a><a href="#story">Why people stay</a><a href="#visit">Hours &amp; location</a></nav>
- <a class="hcall" href="tel:+12486470770">Call the shop</a>
+ <a class="wm" href="./"><span class="badge">BCC</span><span><b>Bloomfield Car Care</b><small>Auto repair · Telegraph Rd</small></span></a>
+ <nav aria-label="Main"><a href="./" class="on" aria-current="page">Home</a><a href="services/">Services</a><a href="about/">Why people stay</a><a href="contact/">Hours &amp; location</a></nav>
+ <div class="hdr-r"><a class="hcall" href="tel:+12486470770">Call the shop</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><i aria-hidden="true"></i><span class="mo">Menu</span><span class="mc">Close</span></button></div>
 </div></header>
-<main id="top">
- <div class="hero">
+<nav class="mnav" id="mnav" aria-label="Main" hidden><div class="wrap"><a href="./" class="on" aria-current="page"><span class="box" aria-hidden="true"></span><b>Home</b><small>Start</small></a><a href="services/"><span class="box" aria-hidden="true"></span><b>Services</b><small>What we fix</small></a><a href="about/"><span class="box" aria-hidden="true"></span><b>Why people stay</b><small>Reviews</small></a><a href="contact/"><span class="box" aria-hidden="true"></span><b>Hours &amp; location</b><small>Open daily</small></a></div></nav>
+<main>
+<div class="hero">
   <div class="wrap">
    <div class="hcopy">
     <p class="kicker">Full-service repair · All makes &amp; models</p>
     <h1>Honest work. <mark>Fair prices.</mark> No runaround.</h1>
     <p class="lede">Oil changes, tires, diagnostics and repairs on Telegraph Road. Call, tell us what your car's doing, and we'll tell you straight what it needs and what it doesn't.</p>
-    <div class="callbox"><a class="num" href="tel:+12486470770"><small>Call the shop</small><b>(248) 647-0770</b></a><a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=Bloomfield+Car+Care+4009+Telegraph+Rd+Bloomfield+Hills+MI+48302">Directions →</a></div>
+    <div class="callbox"><a class="num" href="tel:+12486470770"><small>Call the shop</small><b>(248) 647-0770</b></a><a class="dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bloomfield+Car+Care+4009+Telegraph+Rd+Bloomfield+Hills+MI+48302">Directions →</a></div>
    </div>
    <div class="hphoto"><img src="img/tire.webp" width="1000" height="1250" alt="Mechanic mounting a tire on a tire-changing machine" fetchpriority="high"></div>
   </div>
@@ -168,75 +227,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div><b>7 days</b><span>Open every day of the week</span></div>
   </div>
  </div>
-
- <section id="services">
+ <section>
   <div class="wrap">
-   <div class="svc"><div class="center-h rv"><h2>What we work on</h2><p>If it's on the list, bring it in. If it isn't, call anyway. We service all makes and models.</p></div>
+   <div class="svc"><div class="center-h rv"><h2>What we work on</h2><p>The everyday jobs, done right. The full list is on the services page.</p></div>
    <div class="order rv">
     <div class="oh"><span>Work order · 4009 Telegraph</span><span>Bloomfield Car Care Inc.</span></div>
     <ul>
-     <li><span class="box" aria-hidden="true"></span><div><h3>Oil changes</h3><p>Regular oil changes to keep your engine healthy.</p></div><span class="tag">Maintenance</span></li>
-     <li><span class="box" aria-hidden="true"></span><div><h3>Scheduled maintenance</h3><p>Fluids, filters and the rest of your car's service schedule.</p></div><span class="tag">Maintenance</span></li>
-     <li><span class="box" aria-hidden="true"></span><div><h3>Tire service &amp; repair</h3><p>Flat tires, tire repairs and tire service.</p></div><span class="tag">Tires</span></li>
-     <li><span class="box" aria-hidden="true"></span><div><h3>Diagnostics</h3><p>Check-engine lights, strange noises, leaks. Tracked down to the cause.</p></div><span class="tag">Diagnostics</span></li>
-     <li><span class="box" aria-hidden="true"></span><div><h3>Repairs</h3><p>From small fixes to bigger jobs, for older cars and new ones.</p></div><span class="tag">All makes</span></li>
+<li><span class="box" aria-hidden="true"></span><div><h3>Oil changes</h3><p>Regular oil changes to keep your engine healthy.</p></div><span class="tag">Maintenance</span></li>
+<li><span class="box" aria-hidden="true"></span><div><h3>Tire service &amp; repair</h3><p>Flat tires, tire repairs and tire service.</p></div><span class="tag">Tires</span></li>
+<li><span class="box" aria-hidden="true"></span><div><h3>Diagnostics</h3><p>Check-engine lights, strange noises, leaks. Tracked down to the cause.</p></div><span class="tag">Diagnostics</span></li>
     </ul>
-    <div class="of">No prices online because every car's different. Call (248) 647-0770 for a straight quote.</div>
+    <div class="of more"><span>Plus scheduled maintenance and repairs, all makes and models.</span><a href="services/">All services →</a></div>
    </div></div>
   </div>
  </section>
-
- <section id="story" style="background:#fff;border-block:1px solid var(--line)">
-  <div class="wrap story">
-   <div class="rv">
-    <p class="lab">A real customer story</p>
-    <h2>Four-day wait somewhere else. Fifteen minutes here.</h2>
-    <blockquote>“None of the large tire retailers could even look at my tire repair for four days... I called Bloomfield Car Care and Jim answered, very courteous, and told me to come in any time same-day... My tire was repaired in about 15 minutes!”</blockquote>
-    <cite>Mark B. · public review</cite>
-   </div>
-   <ol class="timeline rv">
-    <li><span class="t">The problem</span><div><b>Tire needs fixing</b>The big tire chains can't look at it for four days.</div></li>
-    <li><span class="t">The call</span><div><b>Jim picks up</b>Courteous, and says come in any time that day.</div></li>
-    <li><span class="t">The fix</span><div><b>About 15 minutes</b>Repaired and back on the road.</div></li>
-   </ol>
-  </div>
- </section>
-
- <section class="band" aria-label="Customer quote">
-  <img src="img/garage.webp" width="1600" height="899" alt="A mechanic at work in a repair garage" loading="lazy">
-  <div class="over"><div class="wrap rv"><blockquote>“They have kept my older vehicles running and purring like a kitten. Honest and fair.”</blockquote><cite>Mary C. · public review</cite></div></div>
- </section>
-
- <section>
+ <section style="background:#fff;border-top:1px solid var(--line)">
   <div class="wrap rgrid">
    <div class="stars rv">4.9<small>out of 5 across 125 Google reviews</small></div>
-   <div class="rv"><blockquote>“Jim and his team were amazing! Felt like my best interest was their priority which I don't think is normal in this field. Will be my go to from now on!!!”</blockquote><cite>Doug S. · Google</cite></div>
-  </div>
- </section>
-
- <section class="visit" id="visit">
-  <div class="wrap vgrid">
-   <div class="rv">
-    <p class="kicker lab">Hours &amp; location</p>
-    <address>4009 Telegraph Rd<br>Bloomfield Hills, MI 48302</address>
-    <a class="yb" href="tel:+12486470770">(248) 647-0770</a><a class="ob" href="https://www.google.com/maps/dir/?api=1&destination=Bloomfield+Car+Care+4009+Telegraph+Rd+Bloomfield+Hills+MI+48302">Get directions</a>
-    <table class="hrs" aria-label="Hours">
-     <tr data-day="1"><td>Monday</td><td>6 AM – 5 PM</td></tr>
-     <tr data-day="2"><td>Tuesday</td><td>6 AM – 5 PM</td></tr>
-     <tr data-day="3"><td>Wednesday</td><td>6 AM – 5 PM</td></tr>
-     <tr data-day="4"><td>Thursday</td><td>6 AM – 5 PM</td></tr>
-     <tr data-day="5"><td>Friday</td><td>6 AM – 5 PM</td></tr>
-     <tr data-day="6"><td>Saturday</td><td>6 AM – 5 PM</td></tr>
-     <tr data-day="0"><td>Sunday</td><td>6 AM – 5 PM</td></tr>
-    </table>
-    <p class="vnote">Hours as listed on Google Maps. Please call to confirm before you come in.</p>
-   </div>
-   <div class="map rv"><iframe title="Map to Bloomfield Car Care, 4009 Telegraph Rd, Bloomfield Hills" src="https://www.google.com/maps?q=Bloomfield%20Car%20Care%20Inc%2C%204009%20Telegraph%20Rd%2C%20Bloomfield%20Hills%2C%20MI%2048302&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+   <div class="rv"><blockquote>“Jim and his team were amazing! Felt like my best interest was their priority which I don't think is normal in this field. Will be my go to from now on!!!”</blockquote><cite>Doug S. · Google</cite><a class="go" href="about/">Why people stay →</a></div>
   </div>
  </section>
 </main>
-<footer><div class="wrap"><span>© Bloomfield Car Care Inc. · 4009 Telegraph Rd, Bloomfield Hills, MI 48302 · (248) 647-0770</span><span>Demo preview built for Bloomfield Car Care Inc. — not affiliated until approved.</span></div></footer>
-<nav class="mbar" aria-label="Quick actions"><a class="c" href="tel:+12486470770">Call (248) 647-0770</a><a class="d" href="https://www.google.com/maps/dir/?api=1&destination=Bloomfield+Car+Care+4009+Telegraph+Rd+Bloomfield+Hills+MI+48302">Directions</a></nav>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="./" class="on" aria-current="page">Home</a><a href="services/">Services</a><a href="about/">Why people stay</a><a href="contact/">Hours &amp; location</a></nav><span>© Bloomfield Car Care Inc. · 4009 Telegraph Rd, Bloomfield Hills, MI 48302 · <a href="tel:+12486470770">(248) 647-0770</a></span><span>Demo preview built for Bloomfield Car Care Inc. — not affiliated until approved.</span></div></footer>
+<nav class="mbar" aria-label="Quick actions"><a class="c" href="tel:+12486470770">Call (248) 647-0770</a><a class="d" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bloomfield+Car+Care+4009+Telegraph+Rd+Bloomfield+Hills+MI+48302">Directions</a></nav>
 <script>
 (function(){var H=[[360,1020],[360,1020],[360,1020],[360,1020],[360,1020],[360,1020],[360,1020]];
 var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Detroit'}));var d=now.getDay(),m=now.getHours()*60+now.getMinutes(),h=H[d];
@@ -246,6 +259,8 @@ document.querySelectorAll('[data-open]').forEach(function(e){e.textContent=t;e.s
 document.querySelectorAll('[data-day]').forEach(function(r){if(+r.getAttribute('data-day')===d)r.classList.add('today')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)})}else{document.querySelectorAll('.rv').forEach(function(x){x.classList.add('in')})}
 })();
+
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('mnav');if(!b||!p)return;b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));p.hidden=o;document.documentElement.classList.toggle('nav-open',!o)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus()}})})();
 </script>
 </body>
 </html>

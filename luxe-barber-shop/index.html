@@ -138,16 +138,85 @@ footer .meta p+p{margin-top:6px}
  .mbar .d{border:1px solid #5a564f;color:var(--paper)}
 }
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto!important}}
+
+/* multipage additions */
+
+.mast nav a.on{color:var(--ox)}
+.mast nav a.on:after{width:100%}
+.menu-btn{display:none;align-items:center;gap:10px;background:none;border:1px solid var(--ink);padding:12px 14px;font:600 .72rem/1 Archivo;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.menu-btn i{display:block;width:16px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor;transition:transform .2s}
+.menu-btn .mc{display:none}.menu-btn[aria-expanded=true] .mo,.menu-btn[aria-expanded=true] i{display:none}.menu-btn[aria-expanded=true] .mc{display:inline}
+.mnav{border-bottom:1px solid var(--ink);padding:6px 0 10px}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;font:400 2rem/1 "Bodoni Moda";letter-spacing:-.01em}
+.mnav a:last-child{border-bottom:0}
+.mnav a span{font:italic 400 .95rem "Bodoni Moda";color:var(--stone)}
+.mnav a.on{color:var(--ox)}
+.phead{display:grid;grid-template-columns:repeat(12,1fr);gap:0 32px;padding:96px 0 76px;border-bottom:1px solid var(--ink)}
+.phead .cap{grid-column:1/4;color:var(--ox);padding-top:18px}
+.phead h1{grid-column:4/13;margin:0}
+.phead .sub{grid-column:4/10;margin-top:32px;font-size:1.08rem;color:#3b3833;max-width:36em}
+.toc{border-top:1px solid var(--ink);list-style:none}
+.toc a{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:padding .3s}
+.toc a:hover{padding-left:14px}
+.toc .n{grid-column:1/4;font:italic 400 1rem "Bodoni Moda";color:var(--stone)}
+.toc h3{grid-column:4/8;font:400 clamp(1.9rem,3.2vw,2.8rem)/1.05 "Bodoni Moda";letter-spacing:-.01em}
+.toc p{grid-column:8/12;color:#4a463f}
+.toc .ar{grid-column:12/13;justify-self:end;font:400 1.8rem/1 "Bodoni Moda";color:var(--ox)}
+.two{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;border-top:1px solid var(--ink);padding-top:40px}
+.two div{grid-column:span 4}
+.two div:first-child{grid-column:4/8}
+.two div:last-child{grid-column:9/13}
+.two h3{font:italic 400 2rem/1.1 "Bodoni Moda";margin-bottom:14px}
+.two p{color:#3b3833}
+.endcta{background:var(--ink);color:var(--paper);padding:110px 0}
+.endcta .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:32px;align-items:end}
+.endcta h2{grid-column:1/8;font:400 clamp(2.4rem,4.6vw,4.2rem)/1.02 "Bodoni Moda";letter-spacing:-.02em}
+.endcta h2 em{color:#c79b8f}
+.endcta .actions{grid-column:8/13;justify-content:flex-end;margin:0}
+.endcta .b.solid{background:var(--paper);color:var(--ink)}
+.endcta .b.solid:hover{background:#c79b8f}
+.endcta .b.ghost{border-color:#5a564f;color:var(--paper)}
+.rating{font:400 clamp(4rem,8vw,6.5rem)/.9 "Bodoni Moda";letter-spacing:-.03em}
+.lmap{border-top:1px solid var(--ink)}
+.lmap iframe{display:block;width:100%;height:460px;border:0;filter:grayscale(1) contrast(1.05)}
+section.tight{padding-top:64px}
+footer .fnav{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:22px;color:var(--ink)}
+footer .fnav a{text-decoration:none}
+footer .fnav a.on{color:var(--ox)}
+@media (min-width:961px){.mnav{display:none!important}}
+@media (max-width:960px){
+ .menu-btn{display:inline-flex}
+ .mast{align-items:center}
+ .phead{grid-template-columns:1fr;padding:56px 0 48px}
+ .phead .cap,.phead h1,.phead .sub{grid-column:1/-1}
+ .phead .cap{padding:0 0 22px}
+ .toc a{grid-template-columns:auto 1fr auto;gap:6px 18px;padding:26px 0}
+ .toc .n{grid-column:1;grid-row:1/3}
+ .toc h3,.toc p{grid-column:2}
+ .toc .ar{grid-column:3;grid-row:1/3;align-self:center}
+ .two{grid-template-columns:1fr;gap:30px}
+ .two div,.two div:first-child,.two div:last-child{grid-column:1/-1}
+ .endcta{padding:80px 0}
+ .endcta .wrap{grid-template-columns:1fr}
+ .endcta h2,.endcta .actions{grid-column:1/-1;justify-content:flex-start}
+ .lmap iframe{height:360px}
+ section.tight{padding-top:40px}
+}
+@media (max-width:600px){.mast .name{font-size:2.3rem}}
+
 </style>
 </head>
 <body>
 <div class="strip"><div class="wrap cap"><span>Orchard Lake Rd<span class="town"> · West Bloomfield</span></span><span class="hide">Walk-ins welcome</span><a href="tel:+12489702467">(248) 970-2467</a></div></div>
 <header class="wrap mast">
- <a class="name" href="#top">Luxe <span>Barber Shop</span></a>
- <nav class="cap" aria-label="Sections"><a href="#menu">The menu</a><a href="#word">Word of mouth</a><a href="#visit">Visit</a></nav>
+ <a class="name" href="./">Luxe <span>Barber Shop</span></a>
+ <nav class="cap" aria-label="Main"><a href="./" class="on" aria-current="page">Home</a><a href="services/">Services</a><a href="about/">About</a><a href="contact/">Visit</a></nav>
+ <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><i aria-hidden="true"></i><span class="mo">Menu</span><span class="mc">Close</span></button>
 </header>
-<main id="top">
- <div class="wrap hero">
+<nav class="wrap mnav" id="mnav" aria-label="Main" hidden><a href="./" class="on" aria-current="page">Home<span>Cover</span></a><a href="services/">Services<span>The menu</span></a><a href="about/">About<span>The barbers</span></a><a href="contact/">Visit<span>Hours &amp; map</span></a></nav>
+<main>
+<div class="wrap hero">
   <div class="hero-copy">
    <div>
     <p class="issue cap">No. 7395 · Orchard Lake Rd</p>
@@ -157,7 +226,7 @@ footer .meta p+p{margin-top:6px}
      <p>Walk in and sit down, or call ahead and we'll have a chair ready. Seven days a week on Orchard Lake Road.</p>
     </div>
    </div>
-   <div class="actions"><a class="b solid" href="tel:+12489702467">Call to book · (248) 970-2467</a><a class="b ghost" href="https://www.google.com/maps/dir/?api=1&destination=Luxe+Barber+Shop+7395+Orchard+Lake+Rd+West+Bloomfield+Township+MI+48322">Directions</a></div>
+   <div class="actions"><a class="b solid" href="tel:+12489702467">Call to book · (248) 970-2467</a><a class="b ghost" href="services/">See the services</a></div>
   </div>
   <figure class="hero-photo rv"><img src="img/fade.webp" width="900" height="1200" alt="Side view of a fresh skin fade with a textured top, cut at Luxe Barber Shop" fetchpriority="high"><figcaption><span>Fig. 1 — The fade, finished.</span><span>Photo: Luxe Barber Shop</span></figcaption></figure>
   <div class="ledger">
@@ -167,69 +236,22 @@ footer .meta p+p{margin-top:6px}
    <div><b>Today</b><span data-open>Mon 10–5 · Tue–Sat 10–8 · Sun 10–5</span></div>
   </div>
  </div>
-
- <section id="menu">
+ <section>
   <div class="wrap">
-   <div class="label rv"><p class="cap">01 — The menu</p><h2>Five things, done <em>properly.</em></h2></div>
-   <ol class="index">
-    <li class="rv"><span class="n">i.</span><h3>Men's Haircut</h3><p>Scissor or clipper, tailored to how you actually wear it. Finished with a clean neckline.</p></li>
-    <li class="rv"><span class="n">ii.</span><h3>Fades &amp; Line-ups</h3><p>Skin, low, mid or high. Blended tight, with a sharp edge-up to finish.</p></li>
-    <li class="rv"><span class="n">iii.</span><h3>Beard Trim</h3><p>Shaped, lined and balanced to your face, not just shortened.</p></li>
-    <li class="rv"><span class="n">iv.</span><h3>Head Shave</h3><p>Smooth all the way around. No nicks, no missed spots.</p></li>
-    <li class="rv"><span class="n">v.</span><h3>Straight Razor Shave</h3><p>Hot towel, lather and a straight blade. The old way, still the best way.</p></li>
-   </ol>
-   <div class="fine"><p>Prices aren't posted online. Call (248) 970-2467 and we'll tell you straight.</p></div>
+   <div class="label rv"><p class="cap">Contents</p><h2>The short <em>version.</em></h2></div>
+   <div class="toc">
+    <a class="rv" href="services/"><span class="n">p. 2 — Services</span><h3>The menu</h3><p>Men's cuts, fades and line-ups, beard trims, head shaves and the hot-towel straight razor shave.</p><span class="ar" aria-hidden="true">→</span></a>
+    <a class="rv" href="about/"><span class="n">p. 3 — About</span><h3>The barbers</h3><p>Ryan, Moe, and the regulars who ask for them by name.</p><span class="ar" aria-hidden="true">→</span></a>
+    <a class="rv" href="contact/"><span class="n">p. 4 — Visit</span><h3>Hours &amp; map</h3><p>7395 Orchard Lake Rd. Open every day, until 8 PM Tuesday through Saturday.</p><span class="ar" aria-hidden="true">→</span></a>
+   </div>
   </div>
  </section>
-
- <figure class="plate rv"><img src="img/tools.webp" width="1400" height="787" alt="Clippers, combs and barber tools laid out on a counter" loading="lazy"><figcaption>Tools of the trade</figcaption></figure>
-
- <section id="word">
+ <section style="padding-top:0">
   <div class="wrap">
    <div class="quote rv">
-    <p class="cap">02 — Word of mouth</p>
-    <blockquote>“He takes his time to make sure you get exactly the haircut you want. Always delivers a clean, sharp cut.”</blockquote>
-    <cite class="cap">Zaid E. · on Ryan · Google</cite>
-   </div>
-   <div class="pair rv">
-    <figure><blockquote>“Moe has been cutting my husband and sons' hair for years. He always goes above and beyond to make them happy.”</blockquote><figcaption class="cap">Google review</figcaption></figure>
-    <figure><blockquote>“Walked in and sat right down and my barber got to work.”</blockquote><figcaption class="cap">Paul K. · Yelp</figcaption></figure>
-   </div>
-  </div>
- </section>
-
- <section class="chairs">
-  <div class="wrap">
-   <div class="label rv"><p class="cap">03 — In the chair</p><h2>Ask for Ryan. <em>Ask for Moe.</em></h2></div>
-   <div class="chair-grid">
-    <img class="rv" src="img/trim.webp" width="900" height="1125" alt="A barber detailing a fade with trimmers" loading="lazy">
-    <div class="chair-copy rv">
-     <p>Regulars ask for their barber by name, and the reviews say why: “very professional, friendly,” “pays attention to every detail.”</p>
-     <p>Some families have been coming in for years. Fathers and sons, same chair, same barber.</p>
-     <p class="small">Rated 4.9 across 478 Google reviews. Quotes are from real customer reviews on Google and Yelp.</p>
-    </div>
-   </div>
-  </div>
- </section>
-
- <section id="visit">
-  <div class="wrap visit-grid">
-   <div class="addr rv">
-    <p class="cap" style="color:var(--ox)">04 — Visit</p>
-    <address>7395 Orchard Lake Rd<br>West Bloomfield Twp,<br>MI 48322</address>
-    <div class="actions" style="margin-top:0"><a class="b solid" href="tel:+12489702467">(248) 970-2467</a><a class="b ghost" href="https://www.google.com/maps/dir/?api=1&destination=Luxe+Barber+Shop+7395+Orchard+Lake+Rd+West+Bloomfield+Township+MI+48322">Get directions</a></div>
-   </div>
-   <div class="hours rv">
-    <table aria-label="Hours">
-     <tr data-day="1"><td>Monday</td><td>10 AM – 5 PM</td></tr>
-     <tr data-day="2"><td>Tuesday</td><td>10 AM – 8 PM</td></tr>
-     <tr data-day="3"><td>Wednesday</td><td>10 AM – 8 PM</td></tr>
-     <tr data-day="4"><td>Thursday</td><td>10 AM – 8 PM</td></tr>
-     <tr data-day="5"><td>Friday</td><td>10 AM – 8 PM</td></tr>
-     <tr data-day="6"><td>Saturday</td><td>10 AM – 8 PM</td></tr>
-     <tr data-day="0"><td>Sunday</td><td>10 AM – 5 PM</td></tr>
-    </table>
-    <p class="note">Hours as listed on Yelp and Google. Please call to confirm, especially around holidays.</p>
+    <p class="cap">Word of mouth</p>
+    <blockquote>“Walked in and sat right down and my barber got to work.”</blockquote>
+    <cite class="cap">Paul K. · Yelp</cite>
    </div>
   </div>
  </section>
@@ -237,10 +259,10 @@ footer .meta p+p{margin-top:6px}
 <footer>
  <div class="wrap">
   <p class="big">Luxe.</p>
-  <div class="meta"><p>© Luxe Barber Shop · 7395 Orchard Lake Rd, West Bloomfield Township, MI 48322 · <a href="tel:+12489702467">(248) 970-2467</a></p><p>Demo preview built for Luxe Barber Shop — not affiliated until approved.</p></div>
+  <div class="meta"><nav class="fnav cap" aria-label="Footer"><a href="./" class="on" aria-current="page">Home</a><a href="services/">Services</a><a href="about/">About</a><a href="contact/">Visit</a></nav><p>© Luxe Barber Shop · 7395 Orchard Lake Rd, West Bloomfield Township, MI 48322 · <a href="tel:+12489702467">(248) 970-2467</a></p><p>Demo preview built for Luxe Barber Shop — not affiliated until approved.</p></div>
  </div>
 </footer>
-<nav class="mbar" aria-label="Quick actions"><a class="c" href="tel:+12489702467">Call to book</a><a class="d" href="https://www.google.com/maps/dir/?api=1&destination=Luxe+Barber+Shop+7395+Orchard+Lake+Rd+West+Bloomfield+Township+MI+48322">Directions</a></nav>
+<nav class="mbar" aria-label="Quick actions"><a class="c" href="tel:+12489702467">Call to book</a><a class="d" href="https://www.google.com/maps/dir/?api=1&amp;destination=Luxe+Barber+Shop+7395+Orchard+Lake+Rd+West+Bloomfield+Township+MI+48322">Directions</a></nav>
 <script>
 (function(){var H=[[600,1020],[600,1020],[600,1200],[600,1200],[600,1200],[600,1200],[600,1200]];
 var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Detroit'}));var d=now.getDay(),m=now.getHours()*60+now.getMinutes(),h=H[d];
@@ -250,6 +272,8 @@ document.querySelectorAll('[data-open]').forEach(function(e){e.textContent=t;e.s
 document.querySelectorAll('[data-day]').forEach(function(r){if(+r.getAttribute('data-day')===d)r.classList.add('today')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)})}else{document.querySelectorAll('.rv').forEach(function(x){x.classList.add('in')})}
 })();
+
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('mnav');if(!b||!p)return;b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));p.hidden=o;document.documentElement.classList.toggle('nav-open',!o)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus()}})})();
 </script>
 </body>
 </html>

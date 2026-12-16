@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Knapp's Donut Shop · 500 N Main St, Rochester, MI</title>
-<meta name="description" content="Fresh donuts, breakfast sandwiches and hot coffee on North Main in downtown Rochester. Open every day at 5 AM.">
+<title>Knapp's Donut Shop · 500 N. Main, Rochester · Open 5 AM daily</title>
+<meta name="description" content="Fresh donuts, breakfast sandwiches and hot coffee on North Main in downtown Rochester. Open 5 AM to 2 PM, seven days a week.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Libre+Franklin:wght@400;500;700;800&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
@@ -140,26 +140,75 @@ footer .logo{color:var(--mustard)}
  .mbar .d{border:2px solid rgba(251,244,228,.4);color:var(--paper)}
 }
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto!important}}
+
+/* multipage additions */
+
+nav.links a.on{border-color:var(--cherry);color:var(--cherry)}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;align-items:center;gap:10px;background:var(--paper);border:2px solid var(--brown);border-radius:999px;padding:10px 16px;font:800 .82rem/1 "Libre Franklin";letter-spacing:.14em;text-transform:uppercase;color:var(--brown);cursor:pointer}
+.menu-btn i{display:block;width:14px;height:8px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.menu-btn .mc{display:none}.menu-btn[aria-expanded=true] .mo,.menu-btn[aria-expanded=true] i{display:none}.menu-btn[aria-expanded=true] .mc{display:inline}
+.mnav{margin-top:20px;background:#231511;color:#F7EEDD;border-radius:10px;padding:16px 24px;box-shadow:inset 0 0 0 6px #3a2419,inset 0 0 0 8px #5c3b28;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px dashed rgba(247,238,221,.18);text-decoration:none;font:800 1.2rem/1 "Libre Franklin";letter-spacing:.14em;text-transform:uppercase}
+.mnav a:last-child{border-bottom:0}
+.mnav a:after{content:"";flex:1;order:1;border-bottom:2px dotted rgba(247,238,221,.25);transform:translateY(-4px)}
+.mnav a span{order:2;font:400 .82rem/1 "Courier Prime";letter-spacing:.04em;text-transform:none;color:#cdbb9f}
+.mnav a.on{color:var(--mustard)}
+.phead{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end;padding:56px 0 70px}
+.phead h1{font:400 clamp(2.8rem,5.6vw,4.8rem)/1 Shrikhand;color:var(--cherry);margin-top:18px}
+.phead h1 em{font-style:normal;color:var(--brown)}
+.phead p.lede{font-size:1.15rem;color:#5b4536;max-width:28em}
+section.first{padding-top:10px}
+.preview{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:stretch}
+.preview .board ul{margin-bottom:6px}
+.preview .board a.more{display:inline-block;margin-top:22px;font:800 .85rem/1 "Libre Franklin";letter-spacing:.14em;text-transform:uppercase;color:var(--mustard);text-decoration:none;border-bottom:2px solid var(--mustard);padding-bottom:4px}
+.preview .pic{position:relative}
+.preview .pic img{width:100%;height:100%;object-fit:cover;border-radius:10px;min-height:320px}
+.early .ctas{margin-top:30px}
+.early .btn.cream{background:var(--paper);color:var(--cherry);box-shadow:0 4px 0 #7d1f1a}
+.duo{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.duo h2{font:400 clamp(2.2rem,4.2vw,3.4rem)/1.02 Shrikhand;color:var(--cherry);margin:16px 0 20px}
+.duo p{font-size:1.1rem;color:#4a3528;max-width:32em}
+.duo p+p{margin-top:16px}
+.duo .photo{max-width:460px}
+.callout{margin-top:30px;background:var(--mustard);border-radius:10px;padding:22px 26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.callout b{font:400 1.35rem/1.1 Shrikhand;color:var(--brown)}
+.callout p{font-size:.98rem;margin:0}
+.callout .btn{padding:13px 18px}
+footer nav{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:16px;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+footer nav a{text-decoration:none}
+footer nav a.on{color:var(--mustard)}
+@media (min-width:901px){.mnav{display:none!important}}
+@media (max-width:600px){.logo{font-size:1.45rem}.menu-btn{padding:9px 13px}}
+@media (max-width:900px){
+ .menu-btn{display:inline-flex}
+ .phead{grid-template-columns:1fr;gap:18px;padding:36px 0 50px}
+ .preview,.duo{grid-template-columns:1fr;gap:34px}
+ .duo .photo{margin:0 auto}
+}
+
 </style>
 </head>
 <body>
 <div class="awning" aria-hidden="true"></div>
 <header class="top">
  <div class="wrap bar">
-  <a class="logo script" href="#top">Knapp's Donuts<small>500 N. Main · Rochester</small></a>
-  <nav class="links" aria-label="Sections"><a href="#case">The case</a><a href="#reviews">Regulars</a><a href="#visit">Hours &amp; map</a></nav>
-  <a class="callpill" href="tel:+12486524343">(248) 652-4343</a>
+  <a class="logo script" href="./">Knapp's Donuts<small>500 N. Main · Rochester</small></a>
+  <nav class="links" aria-label="Main"><a href="./" class="on" aria-current="page">Home</a><a href="menu/">Menu</a><a href="about/">About</a><a href="contact/">Hours &amp; map</a></nav>
+  <div class="hdr-r"><a class="callpill" href="tel:+12486524343">(248) 652-4343</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><i aria-hidden="true"></i><span class="mo">Menu</span><span class="mc">Close</span></button></div>
  </div>
+ <nav class="wrap mnav" id="mnav" aria-label="Main" hidden><a href="./" class="on" aria-current="page">Home<span>start here</span></a><a href="menu/">Menu<span>the case</span></a><a href="about/">About<span>regulars</span></a><a href="contact/">Hours &amp; map<span>5 am – 2 pm</span></a></nav>
 </header>
-<main id="top">
- <div class="wrap hero">
+<main>
+<div class="wrap hero">
   <div>
    <p class="eyebrow"><span class="dot"></span><span data-open>Open every day · 5 AM – 2 PM</span></p>
    <h1>Fresh donuts on North Main, <em>before the coffee's even cold.</em></h1>
    <p class="lede">Glazed, Boston cream, long johns, apple fritters and breakfast sandwiches. Hot black coffee, friendly faces, and the lights on at 5 AM seven days a week in downtown Rochester.</p>
    <div class="ctas">
     <a class="btn red" href="tel:+12486524343">Call ahead for a dozen</a>
-    <a class="btn line" href="https://www.google.com/maps/dir/?api=1&destination=Knapp%27s+Donut+Shop+500+N+Main+St+Rochester+MI+48307">Get directions</a>
+    <a class="btn line" href="menu/">See the menu</a>
    </div>
    <div class="facts"><div><b>4.8★</b>652 Google reviews</div><div><b>5 AM</b>Open daily</div><div><b>7</b>Days a week</div></div>
   </div>
@@ -169,85 +218,44 @@ footer .logo{color:var(--mustard)}
   </div>
  </div>
  <div class="ticker" aria-hidden="true"><div>Glazed<span>✦</span>Boston Cream<span>✦</span>Long Johns<span>✦</span>Apple Fritters<span>✦</span>Cinnamon Rolls<span>✦</span>Buttercream-Filled<span>✦</span>Breakfast Sandwiches<span>✦</span>Hot Coffee<span>✦</span>Glazed<span>✦</span>Boston Cream<span>✦</span>Long Johns<span>✦</span>Apple Fritters<span>✦</span>Cinnamon Rolls<span>✦</span>Buttercream-Filled<span>✦</span>Breakfast Sandwiches<span>✦</span>Hot Coffee<span>✦</span></div></div>
-
- <section id="case">
+ <section>
   <div class="wrap">
-   <div class="sec-head rv"><h2>What's in the case</h2><p>The favorites regulars keep writing about. The case changes through the morning, so call if you're after something specific.</p></div>
-   <div class="menu-grid">
+   <div class="sec-head rv"><h2>This morning's regulars</h2><p>A few of the favorites people keep writing about. The full case is on the menu page.</p></div>
+   <div class="preview">
     <div class="board rv">
-     <h3>TODAY AT KNAPP'S</h3>
+     <h3>FROM THE CASE</h3>
      <ul>
       <li>Glazed <small>the classic</small></li>
       <li>Boston Cream</li>
-      <li>Long Johns</li>
-      <li>Buttercream-Filled</li>
       <li>Apple Fritters</li>
-      <li>Cinnamon Rolls</li>
       <li>Breakfast Sandwiches</li>
       <li>Hot Coffee <small>strong &amp; black</small></li>
-      <li>Paczki <small>seasonal</small></li>
      </ul>
-     <p class="note">No prices online. Call (248) 652-4343 for today's case or to set aside a dozen.</p>
+     <a class="more" href="menu/">The whole menu →</a>
     </div>
-    <div class="stack rv">
-     <img src="img/case.webp" width="900" height="1125" alt="A glass case filled with rows of frosted and glazed donuts" loading="lazy">
-     <div class="bday"><b>Big birthday donut?</b><p>One regular surprised their kid with a single huge birthday donut. Call ahead and ask.</p></div>
-    </div>
+    <div class="pic rv"><img src="img/glazed.webp" width="900" height="900" alt="A glazed ring donut, close up" loading="lazy"></div>
    </div>
   </div>
  </section>
-
  <div class="early">
   <div class="wrap">
    <div class="big5 rv" aria-hidden="true">5am</div>
    <div class="rv">
     <h2>Up before the rest of Main Street.</h2>
-    <p>Doors open at 5 every morning, weekends included, and close at 2 in the afternoon. Grab a dozen for the office or a coffee on the way to work. One regular even caught us open on Christmas morning.</p>
+    <p>Doors open at 5 every morning, weekends included, and close at 2 in the afternoon.</p>
     <div class="week" aria-label="Open days"><span data-day="1">MON</span><span data-day="2">TUE</span><span data-day="3">WED</span><span data-day="4">THU</span><span data-day="5">FRI</span><span data-day="6">SAT</span><span data-day="0">SUN</span></div>
+    <div class="ctas"><a class="btn cream" href="contact/">Hours &amp; map</a></div>
    </div>
   </div>
  </div>
-
- <section id="reviews">
-  <div class="wrap">
-   <div class="sec-head rv"><h2>Overheard at the counter</h2><p>Straight from Google, word for word.</p></div>
-   <div class="slips">
-    <article class="slip s1 rv"><div class="hd"><span>Order #01</span><span>★★★★★</span></div><blockquote>“They were open on Dec 25th. The donuts are always delicious and fresh. Quick service, good, strong, hot black coffee. Friendly faces. They offer unique styles and flavors.”</blockquote><cite>Google review</cite></article>
-    <article class="slip s2 rv"><div class="hd"><span>Order #02</span><span>★★★★★</span></div><blockquote>“The owner's are as sweet as the donuts. Coffee is very good. I appreciate that they open early.”</blockquote><cite>Kevin L.</cite></article>
-    <article class="slip s3 rv"><div class="hd"><span>Order #03</span><span>★★★★★</span></div><blockquote>“Fantastic people! I ordered individual donuts and one huge birthday donut. It was a surprise for kid's birthday.”</blockquote><cite>Google review</cite></article>
-   </div>
-   <div class="rating rv"><b>4.8</b><span>Average from 652<br>Google reviews</span></div>
-  </div>
- </section>
-
- <section class="visit" id="visit">
-  <div class="wrap visit-grid">
-   <div class="rv">
-    <p class="eyebrow"><span class="dot"></span>Come see us</p>
-    <p class="addr">500 N. Main St.<br>Rochester, MI 48307</p>
-    <a class="btn red" href="tel:+12486524343">(248) 652-4343</a>
-    <table class="hrs" aria-label="Hours">
-     <tr data-day="1"><td>Monday</td><td>5 AM – 2 PM</td></tr>
-     <tr data-day="2"><td>Tuesday</td><td>5 AM – 2 PM</td></tr>
-     <tr data-day="3"><td>Wednesday</td><td>5 AM – 2 PM</td></tr>
-     <tr data-day="4"><td>Thursday</td><td>5 AM – 2 PM</td></tr>
-     <tr data-day="5"><td>Friday</td><td>5 AM – 2 PM</td></tr>
-     <tr data-day="6"><td>Saturday</td><td>5 AM – 2 PM</td></tr>
-     <tr data-day="0"><td>Sunday</td><td>5 AM – 2 PM</td></tr>
-    </table>
-    <p class="small">Hours as listed on Google. Holidays can change, so give us a call to confirm.</p>
-   </div>
-   <div class="map rv"><iframe title="Map to Knapp's Donut Shop, 500 N Main St, Rochester" src="https://www.google.com/maps?q=Knapp%27s%20Donut%20Shop%2C%20500%20N%20Main%20St%2C%20Rochester%2C%20MI%2048307&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-  </div>
- </section>
 </main>
 <footer>
  <div class="wrap">
-  <div><a class="logo script" href="#top">Knapp's Donuts</a><p style="margin-top:12px">500 N Main St, Rochester, MI 48307 · <a href="tel:+12486524343">(248) 652-4343</a></p></div>
+  <div><a class="logo script" href="./">Knapp's Donuts</a><p style="margin-top:12px">500 N Main St, Rochester, MI 48307 · <a href="tel:+12486524343">(248) 652-4343</a></p><nav aria-label="Footer"><a href="./" class="on" aria-current="page">Home</a><a href="menu/">Menu</a><a href="about/">About</a><a href="contact/">Hours &amp; map</a></nav></div>
   <div><p>© Knapp's Donut Shop</p><p class="demo">Demo preview built for Knapp's Donut Shop — not affiliated until approved.</p></div>
  </div>
 </footer>
-<nav class="mbar" aria-label="Quick actions"><a class="c" href="tel:+12486524343">Call (248) 652-4343</a><a class="d" href="https://www.google.com/maps/dir/?api=1&destination=Knapp%27s+Donut+Shop+500+N+Main+St+Rochester+MI+48307">Directions</a></nav>
+<nav class="mbar" aria-label="Quick actions"><a class="c" href="tel:+12486524343">Call (248) 652-4343</a><a class="d" href="https://www.google.com/maps/dir/?api=1&amp;destination=Knapp%27s+Donut+Shop+500+N+Main+St+Rochester+MI+48307">Directions</a></nav>
 <script>
 (function(){var H=[[300,840],[300,840],[300,840],[300,840],[300,840],[300,840],[300,840]];
 var now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Detroit'}));var d=now.getDay(),m=now.getHours()*60+now.getMinutes(),h=H[d];
@@ -257,6 +265,8 @@ document.querySelectorAll('[data-open]').forEach(function(e){e.textContent=t;e.s
 document.querySelectorAll('[data-day]').forEach(function(r){if(+r.getAttribute('data-day')===d)r.classList.add('today')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)})}else{document.querySelectorAll('.rv').forEach(function(x){x.classList.add('in')})}
 })();
+
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('mnav');if(!b||!p)return;b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));p.hidden=o;document.documentElement.classList.toggle('nav-open',!o)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus()}})})();
 </script>
 </body>
 </html>

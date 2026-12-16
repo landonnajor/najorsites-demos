@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Ace of Kuts Barbershop · Haggerty Rd, West Bloomfield</title>
-<meta name="description" content="Skin fades, tapers and beard work in Westwind Lake Village Shops on Haggerty Rd, West Bloomfield. 5.0 stars from 181 Google reviews.">
+<meta name="description" content="Skin fades, tapers, beard line-ups and classic cuts at Ace of Kuts on Haggerty Rd, West Bloomfield. 5.0 stars from 181 Google reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -146,16 +146,87 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
  .mbar .b2{background:var(--chalk);color:var(--ink)}
 }
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto!important}}
+
+/* multipage additions */
+
+header nav a{padding:7px 0;border-bottom:2px solid transparent}
+header nav a.on{opacity:1;color:var(--chalk);border-color:var(--red)}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.menu-btn{display:none;align-items:center;gap:10px;background:none;border:2px solid #3a3a3a;border-radius:3px;padding:10px 14px;font:400 1rem/1 Anton;letter-spacing:.06em;text-transform:uppercase;color:var(--chalk);cursor:pointer}
+.menu-btn i{display:block;width:16px;height:9px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+.menu-btn .mc{display:none}.menu-btn[aria-expanded=true] .mo,.menu-btn[aria-expanded=true] i{display:none}.menu-btn[aria-expanded=true] .mc{display:inline}
+.mnav{position:sticky;top:68px;z-index:29;background:var(--ink);border-bottom:3px solid var(--red);padding:4px 0 12px}
+.mnav[hidden]{display:none}
+.mnav a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid #262626;text-decoration:none;font:400 2.3rem/1 Anton;text-transform:uppercase}
+.mnav a:last-child{border-bottom:0}
+.mnav a span{font:500 .72rem/1 "DM Mono";letter-spacing:.1em;color:var(--grey)}
+.mnav a.on{color:var(--red)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding:80px 0 64px}
+.phead h1{font:400 clamp(4.2rem,11vw,10rem)/.84 Anton;text-transform:uppercase;letter-spacing:-.01em}
+.phead h1 .o{color:transparent;-webkit-text-stroke:2px var(--chalk)}
+.phead h1 .r{color:var(--red)}
+.phead p{max-width:25em;color:#d7d6d0;font-size:1.08rem}
+.phead .tag{display:inline-block;margin-bottom:14px}
+.prices.flat{margin-top:0;padding-top:110px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:280px;grid-auto-flow:dense;gap:16px}
+.gal figure{position:relative;overflow:hidden;border-radius:4px;background:#1a1a1a}
+.gal figure.t{grid-row:span 2}
+.gal figure.w{grid-column:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;font:500 .7rem/1 "DM Mono";letter-spacing:.08em;text-transform:uppercase;background:var(--ink);padding:6px 8px;border-radius:2px}
+.more{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid #262626}
+.more p{font:400 .85rem/1.5 "DM Mono";color:var(--grey)}
+.strip2{border-top:1px solid #262626;padding:70px 0}
+.strip2 .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:48px;align-items:center}
+.strip2 b{font:400 5rem/.9 Anton}
+.strip2 blockquote{font:500 clamp(1.2rem,1.9vw,1.55rem)/1.4 Rubik;max-width:30em}
+.strip2 cite{display:block;margin-top:12px;font:500 .78rem/1 "DM Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--grey);font-style:normal}
+.endcta{background:var(--red);color:#fff;padding:90px 0}
+.endcta .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.endcta h2{font:400 clamp(3.2rem,8vw,7rem)/.86 Anton;text-transform:uppercase}
+.endcta .btn.w{background:var(--ink);color:var(--chalk)}
+.endcta .btn.o{border-color:rgba(255,255,255,.6);color:#fff}
+.shopcopy{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.shopcopy h2{font:400 clamp(3rem,6vw,5.5rem)/.86 Anton;text-transform:uppercase}
+.shopcopy h2 .r{color:var(--red)}
+.shopcopy p{font-size:1.12rem;color:#d7d6d0}
+.shopcopy p+p{margin-top:18px}
+.shopcopy dl{display:grid;grid-template-columns:auto 1fr;gap:0 24px;margin-top:30px;border-top:2px solid #2c2c2c}
+.shopcopy dt,.shopcopy dd{padding:14px 0;border-bottom:1px solid #2c2c2c}
+.shopcopy dt{font:500 .78rem/1.6 "DM Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+.cmap{background:var(--ink);padding:0}
+.cmap iframe{display:block;width:100%;height:460px;border:0;filter:grayscale(1) contrast(1.05)}
+footer nav{display:flex;gap:10px 22px;flex-wrap:wrap;width:100%;color:var(--chalk);text-transform:uppercase;letter-spacing:.08em}
+footer nav a{text-decoration:none}
+footer nav a.on{color:var(--red)}
+@media (min-width:981px){.mnav{display:none!important}}
+@media (max-width:980px){
+ .menu-btn{display:inline-flex}
+ .phead{padding:44px 0 40px}
+ .strip2 .wrap{grid-template-columns:1fr;gap:20px}
+ .shopcopy{grid-template-columns:1fr;gap:30px}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:210px;gap:12px}
+}
+@media (max-width:600px){
+ .phead h1{font-size:clamp(3.6rem,19vw,6rem)}
+ .phead h1 .o{-webkit-text-stroke:1.5px var(--chalk)}
+ .gal{grid-auto-rows:170px}
+ .endcta{padding:70px 0}
+ .cmap iframe{height:360px}
+}
+
 </style>
 </head>
 <body>
 <header><div class="wrap">
- <a class="mark" href="#top"><i>A</i><span>Ace of Kuts</span></a>
- <nav aria-label="Sections"><a href="#prices">Prices</a><a href="#work">The work</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
- <a class="book" href="tel:+12489568950">Call (248) 956-8950</a>
+ <a class="mark" href="./"><i>A</i><span>Ace of Kuts</span></a>
+ <nav aria-label="Main"><a href="./" class="on" aria-current="page">Home</a><a href="services/">Prices</a><a href="gallery/">The work</a><a href="about/">The shop</a><a href="contact/">Visit</a></nav>
+ <div class="hdr-r"><a class="book" href="tel:+12489568950">Call (248) 956-8950</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><i aria-hidden="true"></i><span class="mo">Menu</span><span class="mc">Close</span></button></div>
 </div></header>
-<main id="top">
- <div class="wrap hero">
+<nav class="mnav" id="mnav" aria-label="Main" hidden><div class="wrap"><a href="./" class="on" aria-current="page">Home<span>Start</span></a><a href="services/">Prices<span>9 services</span></a><a href="gallery/">The work<span>Real cuts</span></a><a href="about/">The shop<span>Reviews</span></a><a href="contact/">Visit<span>Hours &amp; map</span></a></div></nav>
+<main>
+<div class="wrap hero">
   <div>
    <h1 class="stack"><span class="o">Ace</span><br>of <span class="r">Kuts</span></h1>
    <div class="sub"><span class="tag">Haggerty Rd<br>W. Bloomfield</span><p>Skin fades, tapers, beard line-ups and classic cuts. Clean shop, sharp work, and barbers who actually listen to what you want.</p></div>
@@ -169,26 +240,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
   </div>
  </div>
  <div class="mwrap"><div class="marq" aria-hidden="true"><div>Skin fades<span>♠</span>Tapers<span>♠</span>Beard line-ups<span>♠</span>Eyebrows<span>♠</span>Color<span>♠</span>Walk-ins welcome<span>♠</span>Skin fades<span>♠</span>Tapers<span>♠</span>Beard line-ups<span>♠</span>Eyebrows<span>♠</span>Color<span>♠</span>Walk-ins welcome<span>♠</span></div></div></div>
-
- <section class="prices" id="prices">
+ <section class="prices">
   <div class="wrap">
-   <div class="ph rv"><h2>The<br>price list</h2><p>Straight from the chair. No surprises at checkout.</p></div>
+   <div class="ph rv"><h2>Off the<br>board</h2><p>Four of the nine services on the price list. The rest, including color, are on the prices page.</p></div>
    <div class="list">
-    <div class="row rv"><h3>Classic Haircut</h3><p>Clipper or scissor cut with a clean finish. No skin fade or taper.</p><span class="p"><sup>$</sup>30</span></div>
-    <div class="row rv"><h3>Skin Fade</h3><p>Blended from skin to your length, clean line-up and finish.</p><span class="p"><sup>$</sup>35</span></div>
-    <div class="row rv"><h3>Taper + Beard</h3><p>Clean taper at the temples and neckline, beard shaping and line-up.</p><span class="p"><sup>$</sup>35</span></div>
-    <div class="row rv"><h3>Beard Trim + Line-Up</h3><p>Trim, shape and a clean line-up. Haircut not included.</p><span class="p"><sup>$</sup>30</span></div>
-    <div class="row rv"><h3>Haircut + Beard</h3><p>Classic cut with beard trim, shaping and a sharp line-up.</p><span class="p"><sup>$</sup>45</span></div>
-    <div class="row rv"><h3>Skin Fade + Beard</h3><p>Skin fade plus beard trim, shaping and line-up. The full finish.</p><span class="p"><sup>$</sup>50</span></div>
-    <div class="row rv"><h3>Cut + Beard + Brows</h3><p>Haircut, beard shaping, line-up and eyebrow cleanup.</p><span class="p"><sup>$</sup>50</span></div>
-    <div class="row rv"><h3>Beard + Color</h3><p>Beard shaping and line-up finished with color enhancement.</p><span class="p"><sup>$</sup>40</span></div>
-    <div class="row rv"><h3>Haircut + Hair Color</h3><p>Cut and color in one visit.</p><span class="p"><sup>$</sup>60</span></div>
+<div class="row rv"><h3>Classic Haircut</h3><p>Clipper or scissor cut with a clean finish. No skin fade or taper.</p><span class="p"><sup>$</sup>30</span></div>
+<div class="row rv"><h3>Skin Fade</h3><p>Blended from skin to your length, clean line-up and finish.</p><span class="p"><sup>$</sup>35</span></div>
+<div class="row rv"><h3>Haircut + Beard</h3><p>Classic cut with beard trim, shaping and a sharp line-up.</p><span class="p"><sup>$</sup>45</span></div>
+<div class="row rv"><h3>Skin Fade + Beard</h3><p>Skin fade plus beard trim, shaping and line-up. The full finish.</p><span class="p"><sup>$</sup>50</span></div>
    </div>
-   <div class="pnote"><p>Prices from barber Karam's Booksy page, Dec 2026. Other barbers in the shop may price differently, so confirm when you book.</p><a class="btn red" href="https://booksy.com/en-us/1160747_ace-of-kuts-barber-shop_barber-shop_23603_west-bloomfield">See open times</a></div>
+   <div class="pnote"><p>Prices from barber Karam's Booksy page, Dec 2026. Other barbers may price differently.</p><a class="btn red" href="services/">All 9 prices →</a></div>
   </div>
  </section>
-
- <section id="work">
+ <section>
   <div class="wrap">
    <div class="gallery-h rv"><h2>Fresh off<br>the <span>chair</span></h2><p>Real cuts from the shop. Photos: Ace of Kuts on Booksy.</p></div>
    <div class="grid">
@@ -197,49 +261,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
     <figure class="rv"><img src="img/cut-taper.webp" width="800" height="999" alt="Low taper with a crisp beard line" loading="lazy"><figcaption>Taper</figcaption></figure>
     <figure class="rv"><img src="img/cut-profile.webp" width="1000" height="562" alt="Client in the chair showing a fresh fade and full beard" loading="lazy" style="object-position:20% 50%"><figcaption>Fade + beard</figcaption></figure>
    </div>
+   <div class="more rv"><p>Eight photos from the shop floor.</p><a class="btn o" href="gallery/">See the work →</a></div>
   </div>
  </section>
-
- <section class="floor" aria-label="The shop">
-  <img src="img/shop-floor.webp" width="1600" height="899" alt="Inside Ace of Kuts: a row of white barber chairs on a polished floor under bright lights" loading="lazy">
-  <span class="cred">Photo: Ace of Kuts on Booksy</span>
-  <div class="card rv"><h3>Westwind Lake Village Shops</h3><p>4875 Haggerty Rd, West Bloomfield. Bright, clean and spotless. Pull up, walk in, sit down.</p></div>
- </section>
-
- <section id="reviews">
-  <div class="wrap revs">
-   <h2 class="rv">What the <span class="o">chair</span> says</h2>
-   <figure class="rev r1 rv"><blockquote>“Cut my hair twice so far, I highly recommend. Best haircuts I've ever had, nice guy and makes sure he communicates with you!”</blockquote><cite>Emilio C. · Booksy</cite></figure>
-   <figure class="rev r2 rv"><blockquote>“Karam was great on style and on time. Friendly and exceptional skills for a men's haircut.”</blockquote><cite>John C. · Google</cite></figure>
-   <figure class="rev r3 rv"><blockquote>“Friendly staff, great environment, did my hair and beard exactly like I wanted. Will be returning.”</blockquote><cite>Jacob B. · Booksy</cite></figure>
-   <div class="score rv"><b>5.0</b><p>Perfect score across<br>181 Google reviews</p></div>
+ <div class="strip2">
+  <div class="wrap">
+   <b class="rv">5.0</b>
+   <div class="rv"><blockquote>“Best haircuts I've ever had, nice guy and makes sure he communicates with you!”</blockquote><cite>Emilio C. · Booksy</cite></div>
+   <a class="btn o rv" href="about/">More reviews</a>
   </div>
- </section>
-
- <section class="visit" id="visit">
-  <div class="wrap vgrid">
-   <div class="rv">
-    <h2>Pull up.</h2>
-    <address>4875 Haggerty Rd<br>West Bloomfield Township, MI 48323<small>Westwind Lake Village Shops</small></address>
-    <p style="margin-bottom:26px"><span class="now" data-open>Tue–Sat 10:30–8 · Sun 11–4</span></p>
-    <div class="ctas" style="margin-top:0"><a class="btn red" href="tel:+12489568950">(248) 956-8950</a><a class="btn o" style="border-color:#bdbbb4" href="https://www.google.com/maps/dir/?api=1&destination=Ace+of+Kuts+Barbershop+4875+Haggerty+Rd+West+Bloomfield+Township+MI+48323">Directions</a></div>
-   </div>
-   <div class="rv">
-    <div class="hrs">
-     <div data-day="1" class="closed"><b>Monday</b><span>Closed</span></div>
-     <div data-day="2"><b>Tuesday</b><span>10:30 – 8:00</span></div>
-     <div data-day="3"><b>Wednesday</b><span>10:30 – 8:00</span></div>
-     <div data-day="4"><b>Thursday</b><span>10:30 – 8:00</span></div>
-     <div data-day="5"><b>Friday</b><span>10:30 – 8:00</span></div>
-     <div data-day="6"><b>Saturday</b><span>10:30 – 8:00</span></div>
-     <div data-day="0"><b>Sunday</b><span>11:00 – 4:00</span></div>
-    </div>
-    <p class="hnote">Walk-ins and appointments welcome. Call ahead on holidays.</p>
-   </div>
-  </div>
- </section>
+ </div>
 </main>
-<footer><div class="wrap"><span>© Ace of Kuts Barbershop · 4875 Haggerty Rd, West Bloomfield Township, MI 48323 · (248) 956-8950</span><span>Demo preview built for Ace of Kuts Barbershop — not affiliated until approved.</span></div></footer>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="./" class="on" aria-current="page">Home</a><a href="services/">Prices</a><a href="gallery/">The work</a><a href="about/">The shop</a><a href="contact/">Visit</a></nav><span>© Ace of Kuts Barbershop · 4875 Haggerty Rd, West Bloomfield Township, MI 48323 · <a href="tel:+12489568950">(248) 956-8950</a></span><span>Demo preview built for Ace of Kuts Barbershop — not affiliated until approved.</span></div></footer>
 <nav class="mbar" aria-label="Quick actions"><a class="c" href="tel:+12489568950">Call</a><a class="b2" href="https://booksy.com/en-us/1160747_ace-of-kuts-barber-shop_barber-shop_23603_west-bloomfield">Book online</a></nav>
 <script>
 (function(){var H=[[660,960],null,[630,1200],[630,1200],[630,1200],[630,1200],[630,1200]];
@@ -250,6 +283,8 @@ document.querySelectorAll('[data-open]').forEach(function(e){e.textContent=t;e.s
 document.querySelectorAll('[data-day]').forEach(function(r){if(+r.getAttribute('data-day')===d)r.classList.add('today')});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.rv').forEach(function(x){io.observe(x)})}else{document.querySelectorAll('.rv').forEach(function(x){x.classList.add('in')})}
 })();
+
+(function(){var b=document.querySelector('.menu-btn'),p=document.getElementById('mnav');if(!b||!p)return;b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));p.hidden=o;document.documentElement.classList.toggle('nav-open',!o)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&b.getAttribute('aria-expanded')==='true'){b.click();b.focus()}})})();
 </script>
 </body>
 </html>
