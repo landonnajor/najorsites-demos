@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dolce Vita Bakery, Rochester Hills</title>
+<meta name="description" content="Dolce Vita Bakery is a pastry shop at 1368 Walton Blvd in Rochester Hills, Michigan. Call (947) 257-1291.">
+<meta name="theme-color" content="#C5DBF3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Molle:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#C5DBF3;--sky2:#AFCBEA;--cherry:#9A1632;--deep:#6F0D22;--ice:#FFFDFC;--pist:#CBD89A;--ink:#3A0E19;--ease:cubic-bezier(.23,1,.32,1);--rx:80vw;--rw:34px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ice);color:var(--ink);font:400 1.125rem/1.55 Jost,"Century Gothic",sans-serif;overflow-x:hidden}
+::selection{background:var(--cherry);color:#fff}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--cherry);outline-offset:4px;border-radius:4px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:Molle,cursive;font-weight:400;font-style:italic;color:var(--cherry);text-wrap:balance}
+h2{font-size:clamp(2.3rem,5.4vw,4.3rem);line-height:1.08}
+.wrap{width:min(1180px,100% - 44px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:27px;font-weight:600;font-size:1.12rem;text-decoration:none;white-space:nowrap;transition:transform 160ms var(--ease),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.fill{background:var(--cherry);color:#fff}
+.line{border:2px solid var(--cherry);color:var(--cherry)}
+@media(hover:hover){.fill:hover{background:var(--deep)}.line:hover{background:#fff}}
+
+.open :focus-visible,footer :focus-visible{outline-color:#fff}
+.bar .fill:focus-visible,.bar .line:focus-visible{outline-offset:2px;outline-color:var(--ink)}
+/* The lid of a pastry box, tied with ribbon */
+.lid{position:relative;background:var(--sky);display:grid;grid-template-rows:1fr auto;min-height:min(820px,calc(100svh - 72px));overflow:hidden}
+.rv,.rh{position:absolute;background:var(--cherry)}
+.rv::after,.rh::after{content:"";position:absolute;background:rgba(255,255,255,.22)}
+.rv{left:calc(var(--rx) - var(--rw)/2);top:0;bottom:0;width:var(--rw)}
+.rv::after{inset:0 5px 0 auto;width:2px}
+.rh{left:0;right:0;top:calc(var(--rw)/-2);height:var(--rw)}
+.rh::after{inset:auto 0 5px 0;height:2px}
+.top{position:relative;padding:34px 0 64px 22px;width:calc(var(--rx) - var(--rw)/2 - 8px);align-self:end}
+h1{font-size:clamp(4.6rem,23.5vw,13.5rem);line-height:.86;margin-left:-.04em}
+h1 span{display:block}
+h1 .b{font:500 clamp(1.5rem,6.6vw,3.1rem)/1.1 Jost,sans-serif;color:var(--ink);margin:.55em 0 0 .06em}
+.low{position:relative;padding:calc(var(--rw)/2 + 34px) 0 44px 22px}
+.low>div{width:calc(var(--rx) - var(--rw)/2 - 44px)}
+.low p{max-width:30ch;margin-bottom:22px;font-size:1.2rem;line-height:1.45}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.bow{position:absolute;left:var(--rx);top:0;width:clamp(170px,44vw,400px);transform:translate(-50%,-47%);overflow:visible;pointer-events:none}
+.bow .l,.bow .r{transform-origin:200px 130px;animation:tie 800ms var(--ease) backwards}
+.bow .r{animation-delay:70ms}
+@keyframes tie{from{transform:scale(.72) rotate(var(--t,9deg));opacity:0}}
+.bow .r{--t:-9deg}
+@media(min-width:860px){
+ :root{--rx:76vw;--rw:58px}
+ .top{padding:56px 0 100px max(44px,calc(50vw - 590px))}
+ .low{padding:calc(var(--rw)/2 + 46px) 0 60px max(44px,calc(50vw - 590px))}
+ .low>div{width:auto;max-width:calc(var(--rx) - 140px - max(44px,50vw - 590px))}
+}
+
+.low>.rh{display:block;width:auto;max-width:none}
+@media(min-width:860px){h1{font-size:clamp(4.6rem,min(23.5vw,22vh),13.5rem)}.top{padding-bottom:80px}}
+@media(min-width:1180px){.low>div{display:flex;align-items:center;gap:40px}.low p{margin:0;flex:1 1 auto}.low .cta{flex:none}}
+/* Box opened: three things seen from above */
+.open{background:var(--cherry);color:#fff;padding:clamp(64px,9vw,120px) 0}
+.open h2{color:#fff;max-width:13ch;margin-bottom:clamp(28px,4vw,52px)}
+.box{display:grid;gap:10px;background:var(--ice);padding:10px;border-radius:6px;color:var(--ink);margin:0;list-style:none}
+.box li{position:relative;overflow:hidden;min-height:300px;border-radius:2px;display:flex;align-items:flex-end;padding:22px}
+.box strong{position:relative;font:italic 400 clamp(2rem,3.6vw,3rem)/1 Molle,cursive;color:var(--cherry)}
+.box svg{position:absolute}
+.cake{background:var(--pist)}.cake svg{width:min(112%,620px);right:-27%;top:-24%}
+.past{background:var(--sky)}.past svg{width:250px;right:-14px;top:-20px}
+.cook{background:#F7C9CB}.cook svg{width:290px;right:-30px;top:-34px}
+.after{margin-top:30px;max-width:52ch;font-size:1.2rem}
+@media(min-width:860px){.box{grid-template:1fr 1fr/1.55fr 1fr;padding:14px;gap:14px}.cake{grid-row:1/3;min-height:600px!important}.cake svg{width:112%;max-width:none;right:-32%;top:-19%}.past svg{width:min(23vw,290px);right:-30px;top:-30px}.cook svg{width:min(28vw,350px);right:-40px;top:-30px}.open h2{max-width:none}.box li{padding:30px}}
+
+.find{padding:clamp(64px,9vw,120px) 0}
+.find .wrap{display:grid;gap:36px}
+.find img{display:block;width:100%;max-width:408px;height:auto;border-radius:6px}
+.find address{font-style:normal;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.35;margin:22px 0 18px}
+.find p{max-width:44ch;margin-bottom:28px}
+.find .mail{margin:26px 0 0}
+.mail a{overflow-wrap:anywhere;display:inline-block;padding:10px 0}
+@media(min-width:860px){.find .wrap{grid-template-columns:408px 1fr;gap:clamp(48px,8vw,110px);align-items:center}}
+
+.said{background:var(--pist);padding:clamp(56px,7vw,92px) 0}
+.said p{font-size:clamp(1.6rem,3.7vw,2.9rem);line-height:1.25;font-weight:500;max-width:24ch;letter-spacing:-.01em;text-wrap:balance}
+.said .fb{font-size:1.125rem;font-weight:400;margin-top:18px;max-width:50ch;letter-spacing:0;line-height:1.5}
+
+footer{background:var(--ink);color:#F4DDE1;padding:40px 0 48px;font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.demo{font-size:.9rem;flex-basis:100%}
+.tap{display:inline-block;padding:10px 0}
+.bar{display:none}
+@media(max-width:700px),(max-width:1000px) and (max-height:500px){
+ .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--ice);border-top:3px solid var(--cherry);padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px}
+ .bar .btn{min-height:48px;padding:0}
+ footer{padding-bottom:110px}
+ .low .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bow .l,.bow .r{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="lid">
+ <div class="rv"></div>
+ <div class="top"><h1><span>Dolce</span><span>Vita</span> <span class="b">Bakery</span></h1></div>
+ <div class="low">
+  <div class="rh" style="width:auto"></div>
+  <svg class="bow" viewBox="0 0 400 280" aria-hidden="true" focusable="false">
+   <path d="M188 138C160 170 128 214 96 262l34-8 18 26c24-50 44-92 58-132z" fill="#7F1028"/>
+   <path d="M212 138c28 32 60 76 92 124l-34-8-18 26c-24-50-44-92-58-132z" fill="#7F1028"/>
+   <g class="l"><path d="M200 130C150 60 70 14 26 44c-42 30-24 122 22 138 44 14 108-20 152-52z" fill="#B21C3C"/><path d="M200 130C150 96 96 74 66 90c-26 14-18 56 10 60 38 6 88-6 124-20z" fill="#6F0D22"/><path d="M40 52c36-14 94 18 140 60" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/></g>
+   <g class="r"><path d="M200 130c50-70 130-116 174-86 42 30 24 122-22 138-44 14-108-20-152-52z" fill="#B21C3C"/><path d="M200 130c50-34 104-56 134-40 26 14 18 56-10 60-38 6-88-6-124-20z" fill="#6F0D22"/><path d="M360 52c-36-14-94 18-140 60" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/></g>
+   <rect x="172" y="102" width="56" height="58" rx="16" fill="#9A1632"/><path d="M186 106c-4 16-4 34 0 50M214 106c4 16 4 34 0 50" stroke="#fff" stroke-opacity=".25" stroke-width="3" fill="none"/>
+  </svg>
+  <div>
+   <p>A pastry shop on Walton Boulevard in Rochester Hills.</p>
+   <div class="cta"><a class="btn fill" href="tel:+19472571291">Call (947) 257-1291</a><a class="btn line" href="https://www.google.com/maps/place/Dolce+Vita+Bakery/@42.6822653,-83.1561479,17z/data=!3m1!4b1!4m6!3m5!1s0x8824e954fedeeca3:0xb0466860a2853833!8m2!3d42.6822653!4d-83.1561479!16s%2Fg%2F11yr8hk0jh">Get directions</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="open">
+ <div class="wrap">
+  <h2>Take home a box of something sweet</h2>
+  <ul class="box">
+   <li class="cake"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="204" cy="208" r="188" fill="#A9B873"/><circle cx="200" cy="200" r="188" fill="#FFFDFC"/><circle cx="200" cy="200" r="176" fill="none" stroke="#E4DCD6" stroke-width="2"/><path d="M200 200L63.0 278.7A158 158 0 1 1 134.2 343.7z" fill="#F3B7BC"/><circle cx="66.8" cy="259.7" r="17" fill="#FFF6F1"/><circle cx="63.8" cy="256.7" r="8" fill="#fff"/><circle cx="55.9" cy="223.5" r="17" fill="#FFF6F1"/><circle cx="52.9" cy="220.5" r="8" fill="#fff"/><circle cx="54.7" cy="185.6" r="17" fill="#FFF6F1"/><circle cx="51.7" cy="182.6" r="8" fill="#fff"/><circle cx="63.3" cy="148.7" r="17" fill="#FFF6F1"/><circle cx="60.3" cy="145.7" r="8" fill="#fff"/><circle cx="81.1" cy="115.3" r="17" fill="#FFF6F1"/><circle cx="78.1" cy="112.3" r="8" fill="#fff"/><circle cx="106.9" cy="87.5" r="17" fill="#FFF6F1"/><circle cx="103.9" cy="84.5" r="8" fill="#fff"/><circle cx="138.9" cy="67.4" r="17" fill="#FFF6F1"/><circle cx="135.9" cy="64.4" r="8" fill="#fff"/><circle cx="175.1" cy="56.1" r="17" fill="#FFF6F1"/><circle cx="172.1" cy="53.1" r="8" fill="#fff"/><circle cx="213.0" cy="54.6" r="17" fill="#FFF6F1"/><circle cx="210.0" cy="51.6" r="8" fill="#fff"/><circle cx="249.9" cy="62.8" r="17" fill="#FFF6F1"/><circle cx="246.9" cy="59.8" r="8" fill="#fff"/><circle cx="283.5" cy="80.3" r="17" fill="#FFF6F1"/><circle cx="280.5" cy="77.3" r="8" fill="#fff"/><circle cx="311.5" cy="105.8" r="17" fill="#FFF6F1"/><circle cx="308.5" cy="102.8" r="8" fill="#fff"/><circle cx="332.0" cy="137.6" r="17" fill="#FFF6F1"/><circle cx="329.0" cy="134.6" r="8" fill="#fff"/><circle cx="343.6" cy="173.7" r="17" fill="#FFF6F1"/><circle cx="340.6" cy="170.7" r="8" fill="#fff"/><circle cx="345.5" cy="211.5" r="17" fill="#FFF6F1"/><circle cx="342.5" cy="208.5" r="8" fill="#fff"/><circle cx="337.7" cy="248.6" r="17" fill="#FFF6F1"/><circle cx="334.7" cy="245.6" r="8" fill="#fff"/><circle cx="320.6" cy="282.3" r="17" fill="#FFF6F1"/><circle cx="317.6" cy="279.3" r="8" fill="#fff"/><circle cx="295.3" cy="310.6" r="17" fill="#FFF6F1"/><circle cx="292.3" cy="307.6" r="8" fill="#fff"/><circle cx="263.7" cy="331.4" r="17" fill="#FFF6F1"/><circle cx="260.7" cy="328.4" r="8" fill="#fff"/><circle cx="227.7" cy="343.3" r="17" fill="#FFF6F1"/><circle cx="224.7" cy="340.3" r="8" fill="#fff"/><circle cx="189.9" cy="345.7" r="17" fill="#FFF6F1"/><circle cx="186.9" cy="342.7" r="8" fill="#fff"/><circle cx="152.8" cy="338.2" r="17" fill="#FFF6F1"/><circle cx="149.8" cy="335.2" r="8" fill="#fff"/><circle cx="103.4" cy="216.7" r="20" fill="#FFF6F1"/><circle cx="103.4" cy="214.7" r="13" fill="#9A1632"/><circle cx="99.4" cy="209.7" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="115.8" cy="149.8" r="20" fill="#FFF6F1"/><circle cx="115.8" cy="147.8" r="13" fill="#9A1632"/><circle cx="111.8" cy="142.8" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="168.8" cy="107.1" r="20" fill="#FFF6F1"/><circle cx="168.8" cy="105.1" r="13" fill="#9A1632"/><circle cx="164.8" cy="100.1" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="236.8" cy="109.2" r="20" fill="#FFF6F1"/><circle cx="236.8" cy="107.2" r="13" fill="#9A1632"/><circle cx="232.8" cy="102.2" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="287.1" cy="155.0" r="20" fill="#FFF6F1"/><circle cx="287.1" cy="153.0" r="13" fill="#9A1632"/><circle cx="283.1" cy="148.0" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="295.4" cy="222.5" r="20" fill="#FFF6F1"/><circle cx="295.4" cy="220.5" r="13" fill="#9A1632"/><circle cx="291.4" cy="215.5" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="257.7" cy="279.2" r="20" fill="#FFF6F1"/><circle cx="257.7" cy="277.2" r="13" fill="#9A1632"/><circle cx="253.7" cy="272.2" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="192.2" cy="297.7" r="20" fill="#FFF6F1"/><circle cx="192.2" cy="295.7" r="13" fill="#9A1632"/><circle cx="188.2" cy="290.7" r="3.5" fill="#fff" fill-opacity=".7"/><path d="M134.2 343.7L200 200L63.0 278.7" fill="none" stroke="#D8868F" stroke-width="5" stroke-linejoin="round"/></svg><strong>Cakes</strong></li>
+   <li class="past"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="204" cy="208" r="150" fill="#93B4DA"/><circle cx="338.0" cy="200.0" r="17" fill="#D99A4E"/><circle cx="335.0" cy="228.7" r="17" fill="#D99A4E"/><circle cx="326.1" cy="256.1" r="17" fill="#D99A4E"/><circle cx="311.6" cy="281.1" r="17" fill="#D99A4E"/><circle cx="292.3" cy="302.6" r="17" fill="#D99A4E"/><circle cx="269.0" cy="319.5" r="17" fill="#D99A4E"/><circle cx="242.6" cy="331.2" r="17" fill="#D99A4E"/><circle cx="214.4" cy="337.2" r="17" fill="#D99A4E"/><circle cx="185.6" cy="337.2" r="17" fill="#D99A4E"/><circle cx="157.4" cy="331.2" r="17" fill="#D99A4E"/><circle cx="131.0" cy="319.5" r="17" fill="#D99A4E"/><circle cx="107.7" cy="302.6" r="17" fill="#D99A4E"/><circle cx="88.4" cy="281.1" r="17" fill="#D99A4E"/><circle cx="73.9" cy="256.1" r="17" fill="#D99A4E"/><circle cx="65.0" cy="228.7" r="17" fill="#D99A4E"/><circle cx="62.0" cy="200.0" r="17" fill="#D99A4E"/><circle cx="65.0" cy="171.3" r="17" fill="#D99A4E"/><circle cx="73.9" cy="143.9" r="17" fill="#D99A4E"/><circle cx="88.4" cy="118.9" r="17" fill="#D99A4E"/><circle cx="107.7" cy="97.4" r="17" fill="#D99A4E"/><circle cx="131.0" cy="80.5" r="17" fill="#D99A4E"/><circle cx="157.4" cy="68.8" r="17" fill="#D99A4E"/><circle cx="185.6" cy="62.8" r="17" fill="#D99A4E"/><circle cx="214.4" cy="62.8" r="17" fill="#D99A4E"/><circle cx="242.6" cy="68.8" r="17" fill="#D99A4E"/><circle cx="269.0" cy="80.5" r="17" fill="#D99A4E"/><circle cx="292.3" cy="97.4" r="17" fill="#D99A4E"/><circle cx="311.6" cy="118.9" r="17" fill="#D99A4E"/><circle cx="326.1" cy="143.9" r="17" fill="#D99A4E"/><circle cx="335.0" cy="171.3" r="17" fill="#D99A4E"/><circle cx="200" cy="200" r="138" fill="#E5AE63"/><circle cx="200" cy="200" r="122" fill="#FBE3A2"/><circle cx="119.7" cy="143.8" r="20" fill="#B21C3C"/><circle cx="113.7" cy="137.8" r="5" fill="#fff" fill-opacity=".55"/><circle cx="152.0" cy="114.5" r="20" fill="#B21C3C"/><circle cx="146.0" cy="108.5" r="5" fill="#fff" fill-opacity=".55"/><circle cx="193.9" cy="102.2" r="20" fill="#B21C3C"/><circle cx="187.9" cy="96.2" r="5" fill="#fff" fill-opacity=".55"/><circle cx="236.9" cy="109.2" r="20" fill="#B21C3C"/><circle cx="230.9" cy="103.2" r="5" fill="#fff" fill-opacity=".55"/><circle cx="272.6" cy="134.2" r="20" fill="#B21C3C"/><circle cx="266.6" cy="128.2" r="5" fill="#fff" fill-opacity=".55"/><circle cx="294.0" cy="172.3" r="20" fill="#B21C3C"/><circle cx="288.0" cy="166.3" r="5" fill="#fff" fill-opacity=".55"/><circle cx="296.7" cy="215.8" r="20" fill="#B21C3C"/><circle cx="290.7" cy="209.8" r="5" fill="#fff" fill-opacity=".55"/><circle cx="280.3" cy="256.2" r="20" fill="#B21C3C"/><circle cx="274.3" cy="250.2" r="5" fill="#fff" fill-opacity=".55"/><circle cx="248.0" cy="285.5" r="20" fill="#B21C3C"/><circle cx="242.0" cy="279.5" r="5" fill="#fff" fill-opacity=".55"/><circle cx="206.1" cy="297.8" r="20" fill="#B21C3C"/><circle cx="200.1" cy="291.8" r="5" fill="#fff" fill-opacity=".55"/><circle cx="163.1" cy="290.8" r="20" fill="#B21C3C"/><circle cx="157.1" cy="284.8" r="5" fill="#fff" fill-opacity=".55"/><circle cx="127.4" cy="265.8" r="20" fill="#B21C3C"/><circle cx="121.4" cy="259.8" r="5" fill="#fff" fill-opacity=".55"/><circle cx="106.0" cy="227.7" r="20" fill="#B21C3C"/><circle cx="100.0" cy="221.7" r="5" fill="#fff" fill-opacity=".55"/><circle cx="103.3" cy="184.2" r="20" fill="#B21C3C"/><circle cx="97.3" cy="178.2" r="5" fill="#fff" fill-opacity=".55"/><circle cx="142.9" cy="181.7" r="20" fill="#B21C3C"/><circle cx="136.9" cy="175.7" r="5" fill="#fff" fill-opacity=".55"/><circle cx="168.0" cy="149.3" r="20" fill="#B21C3C"/><circle cx="162.0" cy="143.3" r="5" fill="#fff" fill-opacity=".55"/><circle cx="208.1" cy="140.5" r="20" fill="#B21C3C"/><circle cx="202.1" cy="134.5" r="5" fill="#fff" fill-opacity=".55"/><circle cx="244.4" cy="159.7" r="20" fill="#B21C3C"/><circle cx="238.4" cy="153.7" r="5" fill="#fff" fill-opacity=".55"/><circle cx="260.0" cy="197.6" r="20" fill="#B21C3C"/><circle cx="254.0" cy="191.6" r="5" fill="#fff" fill-opacity=".55"/><circle cx="247.4" cy="236.7" r="20" fill="#B21C3C"/><circle cx="241.4" cy="230.7" r="5" fill="#fff" fill-opacity=".55"/><circle cx="212.7" cy="258.6" r="20" fill="#B21C3C"/><circle cx="206.7" cy="252.6" r="5" fill="#fff" fill-opacity=".55"/><circle cx="172.1" cy="253.1" r="20" fill="#B21C3C"/><circle cx="166.1" cy="247.1" r="5" fill="#fff" fill-opacity=".55"/><circle cx="144.5" cy="222.7" r="20" fill="#B21C3C"/><circle cx="138.5" cy="216.7" r="5" fill="#fff" fill-opacity=".55"/><circle cx="210.2" cy="178.3" r="20" fill="#B21C3C"/><circle cx="204.2" cy="172.3" r="5" fill="#fff" fill-opacity=".55"/><circle cx="221.7" cy="210.2" r="20" fill="#B21C3C"/><circle cx="215.7" cy="204.2" r="5" fill="#fff" fill-opacity=".55"/><circle cx="189.8" cy="221.7" r="20" fill="#B21C3C"/><circle cx="183.8" cy="215.7" r="5" fill="#fff" fill-opacity=".55"/><circle cx="178.3" cy="189.8" r="20" fill="#B21C3C"/><circle cx="172.3" cy="183.8" r="5" fill="#fff" fill-opacity=".55"/></svg><strong>Pastries</strong></li>
+   <li class="cook"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><circle cx="134" cy="127" r="82" fill="#E0A0A5"/><circle cx="130" cy="120" r="82" fill="#D9A05B"/><circle cx="144.5" cy="120.0" r="7.7" fill="#4A2012"/><circle cx="111.5" cy="137.0" r="8.6" fill="#4A2012"/><circle cx="132.8" cy="87.7" r="8.1" fill="#4A2012"/><circle cx="153.4" cy="150.5" r="8.8" fill="#4A2012"/><circle cx="87.1" cy="112.4" r="8.9" fill="#4A2012"/><circle cx="170.6" cy="94.2" r="7.2" fill="#4A2012"/><circle cx="116.4" cy="170.5" r="7.0" fill="#4A2012"/><circle cx="104.1" cy="70.1" r="9.5" fill="#4A2012"/><circle cx="186.2" cy="140.5" r="7.8" fill="#4A2012"/><circle cx="71.5" cy="144.1" r="7.7" fill="#4A2012"/><circle cx="158.2" cy="59.8" r="10.0" fill="#4A2012"/><circle cx="294" cy="167" r="78" fill="#E0A0A5"/><circle cx="290" cy="160" r="78" fill="#8A4B2A"/><circle cx="303.8" cy="160.0" r="8.4" fill="#FBEAD0"/><circle cx="272.4" cy="176.1" r="9.5" fill="#FBEAD0"/><circle cx="292.7" cy="129.3" r="8.4" fill="#FBEAD0"/><circle cx="312.2" cy="189.0" r="8.9" fill="#FBEAD0"/><circle cx="249.2" cy="152.8" r="7.5" fill="#FBEAD0"/><circle cx="328.6" cy="135.4" r="8.9" fill="#FBEAD0"/><circle cx="277.1" cy="208.1" r="9.6" fill="#FBEAD0"/><circle cx="265.4" cy="112.6" r="8.6" fill="#FBEAD0"/><circle cx="343.5" cy="179.5" r="9.2" fill="#FBEAD0"/><circle cx="234.4" cy="182.9" r="9.0" fill="#FBEAD0"/><circle cx="316.8" cy="102.7" r="7.2" fill="#FBEAD0"/><circle cx="194" cy="297" r="80" fill="#E0A0A5"/><circle cx="190" cy="290" r="80" fill="#EBC27F"/><circle cx="190" cy="290" r="44" fill="#9A1632"/><circle cx="176" cy="276" r="8" fill="#fff" fill-opacity=".5"/><circle cx="252.0" cy="290.0" r="5" fill="#FFFDFC"/><circle cx="237.4" cy="329.9" r="5" fill="#FFFDFC"/><circle cx="200.5" cy="351.1" r="5" fill="#FFFDFC"/><circle cx="158.7" cy="343.5" r="5" fill="#FFFDFC"/><circle cx="131.6" cy="310.8" r="5" fill="#FFFDFC"/><circle cx="131.9" cy="268.3" r="5" fill="#FFFDFC"/><circle cx="159.6" cy="236.0" r="5" fill="#FFFDFC"/><circle cx="201.6" cy="229.1" r="5" fill="#FFFDFC"/><circle cx="238.1" cy="250.9" r="5" fill="#FFFDFC"/></svg><strong>Cookies</strong></li>
+  </ul>
+  <p class="after">Want to know what’s in the case, or need a cake for a certain day? <a class="tap" href="tel:+19472571291">Call the bakery</a> and ask.</p>
+ </div>
+</section>
+
+<section class="find">
+ <div class="wrap">
+  <img src="img/storefront.jpg" width="408" height="550" alt="The Dolce Vita Bakery sign on the front of the building">
+  <div>
+   <h2>Look for this sign on Walton</h2>
+   <address>1368 Walton Blvd<br>Rochester Hills, MI 48309</address>
+   <p>Call for today’s hours before you drive over.</p>
+   <div class="cta"><a class="btn fill" href="tel:+19472571291">Call the bakery</a><a class="btn line" href="https://www.google.com/maps/place/Dolce+Vita+Bakery/@42.6822653,-83.1561479,17z/data=!3m1!4b1!4m6!3m5!1s0x8824e954fedeeca3:0xb0466860a2853833!8m2!3d42.6822653!4d-83.1561479!16s%2Fg%2F11yr8hk0jh">Open in Google Maps</a></div>
+   <p class="mail">Or write to <a href="mailto:dolcevitapasticceria.inc@gmail.com">dolcevitapasticceria.inc@gmail.com</a></p>
+  </div>
+ </div>
+</section>
+
+<section class="said">
+ <div class="wrap">
+  <p>161 Google reviews, averaging 4.9 stars.</p>
+  <p class="fb">On Facebook, 100% recommend it (10 reviews). <a class="tap" href="https://www.facebook.com/p/Dolce-Vita-Bakery-Rochester-61586201567386">See the Facebook page</a></p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">
+ <span>Dolce Vita Bakery, 1368 Walton Blvd, Rochester Hills</span>
+ <a href="https://www.facebook.com/p/Dolce-Vita-Bakery-Rochester-61586201567386">Facebook</a>
+ <span class="demo">Demo preview built for Dolce Vita Bakery by Najor Sites — not affiliated until approved.</span>
+</div></footer>
+<nav class="bar" aria-label="Quick contact"><a class="btn fill" href="tel:+19472571291">Call</a><a class="btn line" href="https://www.google.com/maps/place/Dolce+Vita+Bakery/@42.6822653,-83.1561479,17z/data=!3m1!4b1!4m6!3m5!1s0x8824e954fedeeca3:0xb0466860a2853833!8m2!3d42.6822653!4d-83.1561479!16s%2Fg%2F11yr8hk0jh">Directions</a></nav>
+</body>
+</html>

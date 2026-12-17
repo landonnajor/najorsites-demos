@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MVP Grooming | Dog grooming on W Maple Rd</title>
+<meta name="description" content="MVP Grooming, 4078 W Maple Rd, Bloomfield Hills, MI. Call (248) 480-4987 to book a groom.">
+<meta name="theme-color" content="#14603f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23dcec4b'/%3E%3Cpath d='M5 5q9 11 0 22M27 5q-9 11 0 22' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--court:#14603f;--deep:#0c3d28;--ball:#dcec4b;--line:#f6faf4;--out:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:500 1.0938rem/1.55 "Nunito Sans",sans-serif;background:var(--deep);color:#fff;padding-bottom:66px}
+a{color:inherit}::selection{background:var(--ball);color:var(--deep)}
+/* layered ring so focus shows on every section color */
+:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px #06291a,0 0 0 5px #fff,0 0 0 8px #06291a!important}
+.bar a:focus-visible{box-shadow:inset 0 0 0 3px #06291a,inset 0 0 0 6px #fff,inset 0 0 0 9px #06291a!important}
+h1,h2{font-family:"Bowlby One",sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:16px;font-weight:800;text-decoration:none;transition:transform .16s var(--out),background-color .16s ease}
+.btn:active{transform:scale(.96)}
+.btn.y{background:var(--ball);color:var(--deep)}.btn.o{box-shadow:inset 0 0 0 3px var(--line)}.btn.d{background:var(--deep);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero,.court{background:var(--court)}
+.hero{display:grid}
+.copy{padding:22px var(--pad) 34px}
+.name{font-weight:800;font-size:1.0625rem;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+h1{font-size:clamp(2.75rem,12.6vw,4.6rem);margin:18px 0 16px}
+h1 em{font-style:normal;color:var(--ball)}
+.copy p{font-size:1.1875rem;max-width:27em;margin-bottom:24px}
+/* groomed dog, with the work labelled on it */
+.dog{position:relative;border-top:8px solid var(--line)}
+.dog img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.tags{list-style:none;padding:0}
+.tags li{position:absolute;left:var(--x);top:var(--y);background:var(--ball);color:var(--deep);font-weight:800;font-size:clamp(.94rem,1.5vw,1.2rem);line-height:1;padding:11px 14px;border-radius:12px;white-space:nowrap}
+.tags li::after{content:"";position:absolute;width:3px;background:var(--ball);height:var(--h,34px);left:var(--s,50%);top:99%}
+.tags li::before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--ball);left:calc(var(--s,50%) - 5px);top:calc(100% + var(--h,34px) - 6px);box-shadow:0 0 0 3px var(--deep)}
+.tags .up::after{top:auto;bottom:99%}.tags .up::before{top:auto;bottom:calc(100% + var(--h,34px) - 6px)}
+@media(prefers-reduced-motion:no-preference){
+ .tags li{animation:pop .45s var(--out) backwards}
+ .tags li:nth-child(1){animation-delay:.25s}.tags li:nth-child(2){animation-delay:.33s}.tags li:nth-child(3){animation-delay:.39s}.tags li:nth-child(4){animation-delay:.47s}
+ @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}}
+}
+
+/* tennis ball */
+.ball{position:relative;background:var(--ball);color:var(--deep);padding:clamp(64px,9vw,130px) var(--pad);overflow:hidden}
+.ball>svg{position:absolute;top:0;left:-7%;width:114%;height:100%;pointer-events:none}
+.ball .in{position:relative;max-width:980px;margin:auto}
+.ball h2{font-size:clamp(2rem,6vw,4.2rem);max-width:15ch}
+.ask{list-style:none;padding:0;margin:30px 0 32px;font-size:clamp(1.15rem,2.3vw,1.6rem);font-weight:700;line-height:1.35}
+.ask li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:12px 0;max-width:30em}
+.ask svg{width:28px;height:28px;margin-top:.1em}
+
+/* court with painted lines */
+.court{padding:clamp(24px,4vw,56px)}
+.court .box{border:8px solid var(--line);display:grid}
+.court .box>div{padding:clamp(26px,4.5vw,64px) clamp(20px,4vw,56px)}
+.court .box>div+div{border-top:8px solid var(--line)}
+.court address{font:400 clamp(2.1rem,7.2vw,5rem)/1.02 "Bowlby One",sans-serif;letter-spacing:-.02em}
+.court h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:14px}
+.court p{margin:14px 0 22px;max-width:26em}
+.court .col{display:grid;gap:12px;align-content:start}
+.court .col a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px;overflow-wrap:anywhere}
+footer{background:var(--deep);padding:26px var(--pad);font-size:.875rem;display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.bar{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:var(--deep)}
+.bar .btn{min-height:50px;border-radius:12px}
+@media(min-width:900px){
+ body{padding-bottom:0}.bar{display:none}
+ .hero{grid-template-columns:1fr min(50vw,100svh);min-height:min(100svh,50vw)}
+ .copy{display:flex;flex-direction:column;padding-bottom:clamp(36px,5vw,72px)}
+ .copy .mid{margin:auto 0 0}
+ h1{font-size:clamp(3.4rem,6.3vw,6rem)}
+ .dog{border-top:0;border-left:8px solid var(--line)}
+ .dog img{height:100%;aspect-ratio:auto}
+ .court .box{grid-template-columns:1.55fr 1fr}
+ .court .box>div+div{border-top:0;border-left:8px solid var(--line)}
+}
+@media(hover:hover) and (pointer:fine){.btn.y:hover{background:#eef88a}.btn.o:hover{background:rgba(255,255,255,.14)}.btn.d:hover{background:#06291a}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="copy">
+    <div class="name"><span>MVP Grooming</span><a href="https://www.facebook.com/p/MVP-Grooming-100084133772766" style="display:inline-flex;align-items:center;min-height:44px">Facebook</a></div>
+    <div class="mid">
+      <h1>Your dog is the <em>MVP.</em></h1>
+      <p>Dog grooming at 4078 W Maple Rd. Call and tell us who's coming in.</p>
+      <div class="btns"><a class="btn y" href="tel:+12484804987">Call (248) 480-4987</a><a class="btn o" href="https://www.google.com/maps/place/MVP+Grooming/@42.5451007,-83.2836831,17z/data=!3m1!4b1!4m6!3m5!1s0x8824b97b9a518685:0x6aaad7cb6d8b23d2!8m2!3d42.5451007!4d-83.2836831!16s%2Fg%2F11j91zs6cz">Get directions</a></div>
+    </div>
+  </div>
+  <figure class="dog">
+    <img src="img/groomed-dog.jpg" width="800" height="800" alt="Freshly groomed black poodle-type dog with a small bow tie, lying on a fluffy white rug">
+    <ul class="tags" aria-label="Grooming services">
+      <li style="--x:50%;--y:4%;--s:40%;--h:44px">Ear cleaning</li>
+      <li style="--x:4%;--y:13%;--s:70%;--h:52px">Face trim</li>
+      <li class="up" style="--x:5%;--y:70%;--s:72%;--h:40px">Bath and haircut</li>
+      <li class="up" style="left:auto;right:3%;--y:86%;--s:62%;--h:44px">Nail trim</li>
+    </ul>
+  </figure>
+</section>
+
+<section class="ball" aria-labelledby="t">
+  <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 60Q190 300 -40 560M1040 20Q700 300 1040 620" fill="none" stroke="#fff" stroke-width="14" vector-effect="non-scaling-stroke"/></svg>
+  <div class="in">
+    <h2 id="t">What to tell us when you call</h2>
+    <ul class="ask">
+      <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0c3d28"/><path d="m8 14.500 4 4 8-9" fill="none" stroke="#dcec4b" stroke-width="3"/></svg>Breed and rough weight.</li>
+      <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0c3d28"/><path d="m8 14.500 4 4 8-9" fill="none" stroke="#dcec4b" stroke-width="3"/></svg>When the last groom was, and whether there are mats.</li>
+      <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0c3d28"/><path d="m8 14.500 4 4 8-9" fill="none" stroke="#dcec4b" stroke-width="3"/></svg>Anything your dog hates: dryers, clippers, other dogs.</li>
+    </ul>
+    <a class="btn d" href="tel:+12484804987">Call (248) 480-4987</a>
+  </div>
+</section>
+
+<section class="court" aria-label="Visit MVP Grooming">
+  <div class="box">
+    <div><address>4078 W<br>Maple Rd</address><p>Bloomfield Hills, MI 48301. Our Facebook page says West Bloomfield Township. It's the same shop.</p>
+      <a class="btn y" href="https://www.google.com/maps/place/MVP+Grooming/@42.5451007,-83.2836831,17z/data=!3m1!4b1!4m6!3m5!1s0x8824b97b9a518685:0x6aaad7cb6d8b23d2!8m2!3d42.5451007!4d-83.2836831!16s%2Fg%2F11j91zs6cz">Get directions</a></div>
+    <div class="col"><h2>Before you drive over</h2><a class="btn o" href="tel:+12484804987">Call for today's hours</a><a href="mailto:mvpgroomingbloomfield@gmail.com">mvpgroomingbloomfield@<wbr>gmail.com</a><a href="https://www.facebook.com/p/MVP-Grooming-100084133772766">MVP Grooming on Facebook</a></div>
+  </div>
+</section>
+</main>
+<footer><span>Demo preview built for MVP Grooming by Najor Sites — not affiliated until approved.</span><a href="https://www.facebook.com/p/MVP-Grooming-100084133772766">Facebook</a></footer>
+<nav class="bar" aria-label="Quick contact"><a class="btn y" href="tel:+12484804987">Call</a><a class="btn o" href="https://www.google.com/maps/place/MVP+Grooming/@42.5451007,-83.2836831,17z/data=!3m1!4b1!4m6!3m5!1s0x8824b97b9a518685:0x6aaad7cb6d8b23d2!8m2!3d42.5451007!4d-83.2836831!16s%2Fg%2F11j91zs6cz">Directions</a></nav>
+</body>
+</html>
