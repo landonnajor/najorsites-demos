@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Baked by Lindsay | Sourdough micro bakery in Birmingham</title>
+<meta name="description" content="Baked by Lindsay is a sourdough micro bakery in Birmingham. Call (586) 925-6771 to ask about bread.">
+<meta name="theme-color" content="#4b2a18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--rye:#3b2013;--crust:#4b2a18;--bake:#b9733a;--flour:#f6eddc;--crumb:#fbf5e8;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--flour);color:var(--rye);font:400 1.125rem/1.6 Figtree,sans-serif}
+h1,h2,.say{font-family:Newsreader,serif;font-weight:500;text-wrap:balance;letter-spacing:-.025em}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--bake);outline-offset:3px}
+::selection{background:var(--bake);color:var(--crumb)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 1.6rem;border-radius:26px 26px 12px 12px;font-weight:600;text-decoration:none;transition:transform .16s var(--out),background-color .2s}
+.btn:active{transform:scale(.97)}
+.fill{background:var(--rye);color:var(--crumb)}
+.line{box-shadow:inset 0 0 0 2px var(--rye)}
+@media(hover:hover){.fill:hover{background:#5d351f}.line:hover{background:#ead9bb}}
+
+.crust{position:relative;min-height:max(620px,94svh);background:var(--crust);overflow:hidden;display:grid;align-items:center}
+.crust svg{position:absolute;inset:0;width:100%;height:100%}
+.crust .narrow{display:none}
+.cut{transform-box:fill-box;transform-origin:50% 50%;animation:open .8s var(--out)}
+@keyframes open{from{transform:scaleY(.85)}}
+.in{position:relative;width:min(100% - 3rem,1180px);margin:0 auto;padding:2.5rem 0 0 20%;animation:rise .9s .15s var(--out) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+h1{font-size:clamp(3.4rem,9.2vw,8.6rem);line-height:.88;letter-spacing:-.04em}
+.in p{margin:1.4rem 0 1.5rem;font-size:1.25rem;max-width:26em}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+
+.words{width:min(100% - 3rem,1180px);margin:0 auto;padding:clamp(5rem,12vw,10rem) 0}
+.say{font-size:clamp(2.3rem,6vw,5.4rem);line-height:1.02;max-width:15ch;font-weight:400}
+.say + p{margin:2rem 0 0 auto;max-width:30em}
+
+.bake{background:#e9d6b3}
+.bake>div{width:min(100% - 3rem,1180px);margin:0 auto;padding:clamp(4rem,9vw,7.5rem) 0;display:grid;grid-template-columns:1fr 1fr;gap:3rem 6rem}
+h2{font-size:clamp(2.1rem,4.2vw,3.6rem);line-height:1.02;margin-bottom:1rem}
+.bake p{max-width:32em}
+.bake ul{list-style:none;padding:0}
+.bake li{display:flex;gap:1rem;padding:1rem 0;align-items:flex-start;font-size:1.25rem;line-height:1.4}
+.bake li svg{flex:none;width:44px;height:22px;margin-top:.2rem}
+
+.end{padding:clamp(5rem,11vw,9rem) 0 0;overflow:hidden}
+.loaf{position:relative;width:min(100% - 2rem,1180px);margin:0 auto;background:var(--crust);color:var(--crumb);border-radius:46% 46% 5% 5%/78% 78% 9% 9%;padding:clamp(6.5rem,15vw,12rem) 1.5rem clamp(3rem,6vw,5rem);text-align:center}
+.loaf svg{position:absolute;left:18%;top:7%;width:64%;height:auto}
+.loaf .tel{display:inline-block;font:500 clamp(2.35rem,8.4vw,7rem)/1 Newsreader,serif;letter-spacing:-.04em;text-decoration:none;padding:.3rem 0;font-variant-numeric:lining-nums}
+.loaf p{margin:.9rem auto 1.4rem;max-width:26em}
+.loaf .links{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.75rem}
+.loaf .links a{min-height:44px;display:inline-flex;align-items:center}
+footer{width:min(100% - 3rem,1180px);margin:0 auto;padding:2.5rem 0;font-size:.9rem;display:flex;flex-wrap:wrap;gap:.25rem 2rem;justify-content:space-between;align-items:center}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.bar{display:none}
+@media(max-width:760px){
+ .crust{min-height:max(630px,calc(100svh - 68px));align-items:center}
+ .crust .wide{display:none}.crust .narrow{display:block}
+ .in{padding:4.5rem 0 0;width:calc(100% - 3rem)}
+ h1{font-size:clamp(3.9rem,20.5vw,5.6rem)}
+ .in p{font-size:1.125rem;max-width:17em}
+ .row{flex-direction:column;align-items:flex-start}
+ .bake>div{grid-template-columns:1fr}
+ .say + p{margin-left:0}
+ .loaf{border-radius:50% 50% 5% 5%/36% 36% 6% 6%;padding-top:8rem}
+ .loaf svg{left:12%;width:76%;top:6%}
+ .bar{display:grid;grid-template-columns:1.4fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--flour);padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -6px 20px rgb(59 32 19/.16)}
+ body{padding-bottom:76px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="crust">
+ <svg class="wide" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+   <filter id="dust" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .98  0 0 0 0 .93  0 0 0 0 .82  0 0 0 5 -2.7"/></filter>
+   <filter id="flour" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26"/></filter>
+   <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22"/></filter>
+  </defs>
+  <g fill="none" stroke="#f0dcb6" stroke-opacity=".42" stroke-width="9" filter="url(#flour)"><path d="M-40 250C260 20 620-60 1010-60M-40 130C120 20 260-40 420-70M-40 30C20-10 60-30 110-60M560 860C980 800 1260 640 1480 400M820 860C1120 780 1320 680 1480 540M1080 860C1260 800 1380 740 1480 670M1300 860C1380 830 1430 810 1480 780"/></g>
+  <rect width="1440" height="800" filter="url(#dust)" opacity=".34"/>
+  <g class="cut" filter="url(#rough)">
+   <path fill="#2a150b" d="M-120 800C60 170 800-30 1580 40 1480 560 720 900-120 800Z"/>
+   <path fill="#b9733a" d="M-120 786C80 190 810 0 1580 40 1460 540 715 872-120 786Z"/>
+   <path fill="#e3b877" d="M-110 768C110 224 830 36 1560 56 1430 520 715 840-110 768Z"/>
+   <path fill="#fbf5e8" d="M-100 752C130 250 845 66 1540 72 1400 500 715 812-100 752Z"/>
+  </g>
+ </svg>
+ <svg class="narrow" viewBox="0 0 390 740" preserveAspectRatio="none" aria-hidden="true">
+  <g fill="none" stroke="#f0dcb6" stroke-opacity=".42" stroke-width="7" filter="url(#flour)"><path d="M-20 130C50 50 130 0 220-30M-20 60C20 20 50 0 90-20M170 760C290 710 360 630 410 520M260 760C330 720 380 680 410 620"/></g>
+  <rect width="390" height="740" filter="url(#dust)" opacity=".34"/>
+  <g class="cut" filter="url(#rough)">
+   <path fill="#2a150b" d="M-160 735C-150 190 110 10 520 20 530 450 300 780-160 735Z"/>
+   <path fill="#b9733a" d="M-160 722C-145 205 120 30 520 30 525 440 295 760-160 722Z"/>
+   <path fill="#e3b877" d="M-160 708C-140 222 130 52 520 46 515 430 290 738-160 708Z"/>
+   <path fill="#fbf5e8" d="M-160 694C-135 236 140 70 520 60 505 420 285 718-160 694Z"/>
+  </g>
+ </svg>
+ <div class="in">
+  <h1>Baked by<br>Lindsay</h1>
+  <p>A sourdough micro bakery in Birmingham.</p>
+  <div class="row"><a class="btn fill" href="tel:+15869256771">Call (586) 925-6771</a><a class="btn line" href="mailto:bakedbylindsayllc@gmail.com">Email an order</a></div>
+ </div>
+</section>
+
+<section class="words">
+ <p class="say">“Baking has always been my passion. Inspiration brings flavor.”</p>
+ <p>That’s Lindsay, in the bakery’s own words on Facebook. Micro bakery means small: one home business, and a person you can call about your bread.</p>
+</section>
+
+<section class="bake">
+ <div>
+  <div><h2>Sourdough first, and desserts too</h2><p>Call and ask what’s baking this week. If you’re after something for a certain day, say so early. Sourdough takes its time.</p></div>
+  <ul aria-label="What to mention when you order">
+   <li><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M1 17C10 3 28 0 43 5 34 18 15 24 1 17Z" fill="#b9733a"/></svg>Bread, dessert, or both</li>
+   <li><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M1 17C10 3 28 0 43 5 34 18 15 24 1 17Z" fill="#b9733a"/></svg>How many you’d like</li>
+   <li><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M1 17C10 3 28 0 43 5 34 18 15 24 1 17Z" fill="#b9733a"/></svg>The day you need it</li>
+   <li><svg viewBox="0 0 44 22" aria-hidden="true"><path d="M1 17C10 3 28 0 43 5 34 18 15 24 1 17Z" fill="#b9733a"/></svg>Any allergies at your table</li>
+  </ul>
+ </div>
+</section>
+
+<section class="end">
+ <div class="loaf">
+  <svg viewBox="0 0 640 110" aria-hidden="true"><g fill="#e3b877"><path d="M40 96C70 50 120 34 176 34 160 70 100 98 40 96Z"/><path d="M190 76C222 32 280 16 340 18 320 56 256 82 190 76Z"/><path d="M352 72C384 28 440 20 496 34 474 68 412 86 352 72Z"/><path d="M500 88C526 54 566 52 606 78 582 98 540 104 500 88Z"/></g></svg>
+  <h2>Order by phone</h2>
+  <a class="tel" href="tel:+15869256771">(586) 925-6771</a>
+  <p>Baked in Birmingham. Ask about pickup when you call.</p>
+  <div class="links"><a href="mailto:bakedbylindsayllc@gmail.com">bakedbylindsayllc@gmail.com</a><a href="https://www.facebook.com/p/Baked-by-Lindsay-LLC-61557134471233/">Facebook</a></div>
+ </div>
+</section>
+</main>
+<footer><span>Demo preview built for Baked by Lindsay LLC by Najor Sites — not affiliated until approved.</span><a href="https://www.facebook.com/p/Baked-by-Lindsay-LLC-61557134471233/">Baked by Lindsay on Facebook</a></footer>
+<nav class="bar" aria-label="Contact"><a class="btn fill" href="tel:+15869256771">Call Lindsay</a><a class="btn line" href="mailto:bakedbylindsayllc@gmail.com">Email</a></nav>
+</body>
+</html>

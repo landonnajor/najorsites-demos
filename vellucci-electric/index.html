@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Vellucci Electric | Electrician in Lake Orion, MI</title>
+<meta name="description" content="Licensed and insured electrician in Lake Orion. Residential, commercial and generators. Call (248) 431-1506.">
+<meta name="theme-color" content="#0c0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blk:#0c0c0b;--volt:#ffe500;--wht:#f5f4ec;--dim:#b4b2a6;--off:#55544d;--g:clamp(20px,4.6vw,72px);--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--blk);color:var(--wht);font:400 1.15rem/1.55 Rubik,sans-serif;overflow-x:hidden}
+::selection{background:var(--volt);color:var(--blk)}
+a{color:inherit}
+:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff!important}
+h1,h2{font-family:"Rubik Mono One",monospace;font-weight:400;text-transform:uppercase}
+main{position:relative}
+#wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+#wire path{fill:none;stroke-width:4;stroke-linecap:round}
+#wire .base{stroke:#3b3a35}#wire .live{stroke:var(--volt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-radius:4px;font-weight:700;font-size:1.12rem;text-decoration:none;background:var(--volt);color:var(--blk);transition:transform .16s var(--out),background-color .2s,color .2s}
+.btn.two{background:none;color:var(--wht);box-shadow:inset 0 0 0 2px var(--wht)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#fff}.btn.two:hover{background:var(--wht);color:var(--blk)}}
+
+.hero{min-height:min(100svh,900px);padding:clamp(28px,4vw,56px) var(--g) 64px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+h1{color:var(--volt);font-size:14.1vw;line-height:.93;letter-spacing:-.045em;margin-left:-.04em}
+h1 span{display:block}
+.hero .low{display:grid;gap:22px;max-width:34rem}
+.hero p{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.4}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+.rate{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--volt);font-weight:500;text-underline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+ h1 span{animation:on .9s steps(1) backwards}
+ h1 span+span{animation-delay:.22s}
+ @keyframes on{0%{color:#2a2921}35%{color:#8f8208}45%{color:#2a2921}60%{color:var(--volt)}}
+}
+
+.job{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;padding:clamp(60px,7vw,110px) var(--g);column-gap:24px}
+.job .art{grid-column:1/7;grid-row:1}
+.job .txt{grid-column:8/13}
+.job.flip .art{grid-column:7/13}
+.job.flip .txt{grid-column:1/6;grid-row:1}
+.job h2{font-size:clamp(1.75rem,3.35vw,3.3rem);line-height:1.02;letter-spacing:-.05em}
+.job p{margin-top:18px;color:var(--dim);max-width:26rem}
+.art svg{display:block;width:100%;height:auto;fill:none;stroke:var(--wht);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.art .lit{fill:var(--volt);stroke:var(--volt);transition:fill .12s,stroke .12s}
+.art .t{fill:var(--blk)}
+.js .job:not(.on) .lit{fill:#1a1a18;stroke:var(--off)}
+.job h2{transition:color .25s}
+.job.on h2{color:var(--volt)}
+.js .job:not(.on) h2{color:var(--wht)}
+
+.lic{padding:clamp(70px,9vw,140px) var(--g);text-align:center}
+.lic h2{font-size:clamp(2rem,7vw,6.8rem);line-height:.98;letter-spacing:-.055em;display:inline-block}
+.lic.on h2{color:var(--volt)}
+.js .lic:not(.on) h2{color:var(--wht)}
+
+.call{background:var(--volt);color:var(--blk);padding:clamp(150px,16vw,230px) var(--g) clamp(60px,7vw,110px);transition:background-color .18s,color .18s;position:relative}
+.js .call:not(.on){background:#171715;color:var(--wht)}
+.call h2{font-size:clamp(1.5rem,3.2vw,3rem);line-height:1.05;letter-spacing:-.045em}
+.num{display:block;font:400 clamp(1.9rem,8.6vw,8.4rem)/1.1 "Rubik Mono One",monospace;letter-spacing:-.07em;text-decoration:none;white-space:nowrap;margin:.18em 0 .3em -.06em}
+.call .row{display:flex;flex-wrap:wrap;gap:20px 56px;align-items:center;justify-content:space-between}
+.call p{max-width:32rem}
+.call .btn{background:var(--blk);color:#fff}
+.js .call:not(.on) .btn{background:var(--volt);color:var(--blk)}
+.call .btn.two{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.js .call:not(.on) .btn.two{background:none;color:var(--wht)}
+.plug{position:absolute;top:0;left:50%;width:84px;margin-left:-42px;z-index:3}
+.plug svg{display:block;width:100%;height:auto}
+footer{font-size:.9rem;color:var(--dim);padding:22px var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--wht)}
+.bar{display:none}
+@media(max-width:820px){
+ body{padding-bottom:64px}
+ .hero{min-height:0;padding-top:34px;padding-bottom:56px;gap:26px}
+ h1{font-size:13vw;line-height:1}
+ .hero .low{display:block;padding:0 0 0 28px}
+ .hero .act{margin-top:24px;flex-direction:column}
+ .job{display:block;padding:52px 20px 44px 48px}
+ .job .txt{margin-top:26px}
+ .job h2{font-size:8.3vw}
+ .lic{padding:60px 20px 70px 48px;text-align:left}
+ .lic h2{font-size:10.4vw}
+ .call{padding-top:150px}
+ .num{font-size:9.3vw;line-height:48px}
+ .lead{display:none}
+ .call .act{width:100%;flex-direction:column}
+ .plug{left:20px;margin:0;width:64px}
+ .bar{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:1.6fr 1fr;border-top:2px solid var(--blk);padding-bottom:env(safe-area-inset-bottom);background:var(--volt);color:var(--blk)}
+ .bar a{min-height:62px;display:grid;place-items:center;font-weight:700;text-decoration:none}
+ .bar a+a{background:var(--blk);color:var(--wht);border-top:1px solid #3b3a35}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main id="m">
+<svg id="wire" aria-hidden="true"><defs><clipPath id="lit"><rect id="tip" x="-10" y="0" width="10000" height="0"/></clipPath></defs><path class="base"/><path class="live" clip-path="url(#lit)"/></svg>
+<section class="hero">
+ <h1><span>Vellucci</span> <span id="start">Electric</span></h1>
+ <div class="low">
+  <div><p>Licensed and insured electrician in Lake Orion. Homes, businesses and generators.</p>
+  <a class="rate" href="https://www.google.com/maps/place/Vellucci+Electric/@42.6901635,-83.3321529,10z/data=!3m1!4b1!4m6!3m5!1s0x6a733578e49365af:0xc309b0db343cd4b6!8m2!3d42.6901634!4d-83.3321529!16s%2Fg%2F11vwm924sk">5.0 on Google</a></div>
+  <div class="act"><a class="btn" href="tel:+12484311506">Call (248) 431-1506</a><a class="btn two" href="mailto:velluccielectric@gmail.com">Email the job</a></div>
+ </div>
+</section>
+
+<section class="job flip">
+ <div class="art"><svg viewBox="0 0 600 440" aria-hidden="true">
+  <path class="lead" d="M300 0V62"/><path d="M40 214L300 62l260 152"/><path d="M84 190v226h432V190"/><path d="M420 132V74h50v88"/><path d="M20 416h560"/>
+  <rect class="lit" x="128" y="246" width="92" height="84"/><rect class="lit" x="380" y="246" width="92" height="84"/><circle class="lit" cx="300" cy="158" r="26"/>
+  <path d="M174 246v84M128 288h92M426 246v84M380 288h92"/><path class="t" d="M258 416V264h84v152z"/><circle class="lit" cx="326" cy="344" r="5"/><path d="M300 132v52M274 158h52"/>
+ </svg></div>
+ <div class="txt"><h2>Residential</h2><p>A dead outlet, a new light, a panel you have questions about. Say what the house is doing and since when.</p></div>
+</section>
+
+<section class="job">
+ <div class="art"><svg viewBox="0 0 600 440" aria-hidden="true">
+  <path class="lead" d="M300 0v56"/><path d="M60 416V56h480v360"/><path d="M20 416h560"/>
+  <rect class="lit" x="110" y="84" width="380" height="58"/>
+  <path class="t" d="M84 176h432l26 56H58z"/><path d="M156 176l-18 56M228 176l-10 56M300 176v56M372 176l10 56M444 176l18 56"/>
+  <rect class="lit" x="96" y="264" width="196" height="112"/><path d="M194 264v112"/><path class="t" d="M336 416V264h152v152z"/><rect class="lit" x="354" y="282" width="46" height="112"/><rect class="lit" x="424" y="282" width="46" height="112"/><path d="M412 264v152"/>
+ </svg></div>
+ <div class="txt"><h2>Commercial</h2><p>Shops, offices and other work spaces. Mention the building’s opening times so the visit can be planned around them.</p></div>
+</section>
+
+<section class="job flip">
+ <div class="art"><svg viewBox="0 0 600 440" aria-hidden="true">
+  <path class="lead" d="M300 0v112"/><path class="t" d="M76 150c0-22 14-38 38-38h372c24 0 38 16 38 38v36H76z"/><path d="M92 186v196h416V186"/><path d="M60 382h480v34H60z"/>
+  <path d="M128 222h150M128 250h150M128 278h150M128 306h150M128 334h150"/>
+  <rect x="322" y="218" width="146" height="124" rx="6"/><path class="lit" d="M404 232l-38 54h26l-10 42 40-56h-26z"/>
+  <circle class="lit" cx="486" cy="148" r="8"/>
+ </svg></div>
+ <div class="txt"><h2>Generators</h2><p>For the next time the power goes out. Know what you need to keep running: the furnace, the fridge, the sump pump.</p></div>
+</section>
+
+<section class="lic"><h2>Licensed<br>and insured</h2></section>
+
+<section class="call">
+ <div class="plug"><svg viewBox="0 0 84 120" aria-hidden="true"><path d="M42 0v26" stroke="#0c0c0b" stroke-width="6"/><path d="M12 26h60v34c0 14-12 24-30 24S12 74 12 60z" fill="#0c0c0b" stroke="#f5f4ec" stroke-width="2"/><path d="M28 84v26M56 84v26" stroke="currentColor" stroke-width="8"/></svg></div>
+ <h2>Call Vellucci</h2>
+ <a class="num" href="tel:+12484311506">248-431-1506</a>
+ <div class="row"><p>Call for today’s hours. If it’s easier to show than explain, email a photo of the problem.</p>
+ <div class="act"><a class="btn" href="tel:+12484311506">Call now</a><a class="btn two" href="mailto:velluccielectric@gmail.com">Email a photo</a></div></div>
+</section>
+</main>
+<footer><p>Demo preview built for Vellucci Electric by Najor Sites — not affiliated until approved.</p><a href="https://www.facebook.com/Velluccielectric">Vellucci on Facebook</a></footer>
+<nav class="bar" aria-label="Quick contact"><a href="tel:+12484311506">Call (248) 431-1506</a><a href="mailto:velluccielectric@gmail.com">Email</a></nav>
+<script>
+(function(){
+ var m=document.getElementById('m'),w=document.getElementById('wire'),base=w.querySelector('.base'),live=w.querySelector('.live'),lit=document.getElementById('tip');
+ var start=document.getElementById('start'),jobs=[].slice.call(document.querySelectorAll('.job')),lic=document.querySelector('.lic'),call=document.querySelector('.call'),plug=document.querySelector('.plug');
+ var still=matchMedia('(prefers-reduced-motion: reduce)').matches,marks=[];
+ function box(e){var r=e.getBoundingClientRect(),o=m.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,w:r.width,h:r.height}}
+ function curve(a,b){var k=(b[1]-a[1])*.55;return 'C'+a[0]+' '+(a[1]+k)+' '+b[0]+' '+(b[1]-k)+' '+b[0]+' '+b[1]}
+ function build(){
+  var small=innerWidth<=820,s=box(start),d,p,q,c=box(plug);marks=[];
+  if(small){
+   var gx=20;p=[gx+4,s.y+s.h];d='M'+p[0]+' '+p[1];
+   jobs.forEach(function(j){var a=box(j.querySelector('.art')),y=a.y+a.h*.45;q=[gx,y];d+=curve(p,q);p=q;marks.push([j,y]);
+     d+='M'+gx+' '+y+'H'+(a.x+a.w*.12)+'M'+gx+' '+y});
+   var l=box(lic);marks.push([lic,l.y+l.h*.45]);q=[gx,l.y+l.h-40];d+=curve(p,q);p=q;q=[c.x+c.w/2,c.y+4];d+=curve(p,q);
+  }else{
+   p=[innerWidth-Math.max(40,innerWidth*.075),s.y+s.h*.86];d='M'+p[0]+' '+p[1];
+   jobs.forEach(function(j){var a=box(j.querySelector('.art')),sc=a.h;q=[a.x+a.w/2,a.y+2];d+=curve(p,q);marks.push([j,q[1]+sc*.1]);p=[a.x+a.w/2,a.y+a.h*(416/440)];d+='M'+p[0]+' '+p[1]});
+   var h,cx;h=box(lic.querySelector('h2')),cx=c.x+c.w/2;q=[h.x+h.w*.7,h.y-14];d+=curve(p,q);marks.push([lic,q[1]]);d+='M'+cx+' '+(h.y+h.h+14)+'V'+(c.y+4);
+  }
+  marks.push([call,c.y+2]);
+  base.setAttribute('d',d);live.setAttribute('d',d);draw();
+ }
+ function draw(){
+  var tip=still?1e9:scrollY+innerHeight*.66-m.offsetTop;
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-90)tip=1e9;
+  lit.setAttribute('height',Math.max(0,tip));
+  marks.forEach(function(k){k[0].classList.toggle('on',tip>=k[1])});
+ }
+ var tick=false;
+ addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;draw()})}},{passive:true});
+ new ResizeObserver(build).observe(m);
+ if(document.fonts)document.fonts.ready.then(build);
+ build();
+})();
+</script>
+</body>
+</html>

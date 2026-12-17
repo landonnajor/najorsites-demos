@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Strobes Studio | Nicole’s hair studio, Suite 119, Novi, MI</title>
+<meta name="description" content="Strobes Studio is Nicole’s own salon suite at 31170 Beck Rd #119 in Novi. Call (248) 421-5656.">
+<meta name="theme-color" content="#f0dfc0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--root:#33261c;--ash:#6d5846;--cham:#f0dfc0;--pale:#fdf8ec;--gold:#d9b67c;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--pale);color:var(--root);font:400 1.125rem/1.6 "Hanken Grotesk",sans-serif}
+h1,h2{font-family:Gloock,serif;font-weight:400;line-height:1.02;text-wrap:balance;letter-spacing:-.025em}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--root);outline-offset:4px}
+::selection{background:var(--root);color:var(--pale)}
+.wrap{width:min(100% - 3rem,1240px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7rem;border-radius:3px;font-weight:600;text-decoration:none;transition:transform .16s var(--out),background-color .2s}
+.btn:active{transform:scale(.97)}
+.a{background:var(--root);color:var(--pale)}.b{background:var(--pale);color:var(--root);box-shadow:inset 0 0 0 1.5px var(--root)}
+@media(hover:hover){.a:hover{background:#55402f}.b:hover{background:var(--cham)}}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+
+.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:var(--cham);display:flex;flex-direction:column;justify-content:space-between}
+.streaks{position:absolute;inset:-12% -22%;z-index:-1;transform:skewX(-13deg);background:
+ linear-gradient(90deg,transparent 0 6%,#fffaf0 7.5%,transparent 9% 17%,#d9b67c99 20%,transparent 23% 31%,#fffdf6 33%,#fff6e2 36%,transparent 39% 45%,#c79f6688 47%,transparent 48.5% 55%,#fffaf0 57%,transparent 60% 66%,#e2c48f 70%,transparent 74% 77%,#fffdf6 79%,transparent 83% 89%,#d0aa7099 91%,transparent 94%);
+ animation:light 1.6s var(--out)}
+@keyframes light{from{transform:skewX(-13deg) translateX(-9%);opacity:.2}}
+.head{display:grid;grid-template-columns:1fr auto;gap:2rem 4rem;align-items:end;padding-top:clamp(2rem,5vh,4rem)}
+h1{font-size:clamp(2.9rem,6.4vw,6.2rem)}
+.head p{max-width:25em;margin-bottom:1.2rem}
+.num{font:400 min(60vw,100svh)/.74 Gloock,serif;letter-spacing:-.055em;display:block;width:100%;text-align:center;white-space:nowrap;color:var(--ash);background:linear-gradient(rgb(51 38 28/.34),rgb(51 38 28/.34)),url(img/hair-close.jpg) 50% 40%/cover;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.09em .05em .03em 0;margin-bottom:-.035em}
+
+.hair{background:var(--root);color:var(--cham)}
+.hair .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:100svh}
+.hair img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:872/1490;max-height:1100px}
+.hair .t{align-self:center;padding:4rem max(1.5rem,calc(50vw - 620px)) 4rem clamp(2rem,6vw,6rem)}
+.hair h2{font-size:clamp(2.6rem,5.2vw,5rem)}
+.hair p{margin-top:1.2rem;max-width:30em}
+.hair ul{list-style:none;padding:0;margin-top:2.2rem;font:400 clamp(1.5rem,2.3vw,2.1rem)/1.6 Gloock,serif;color:#fff3d9}
+
+.find{padding:clamp(5rem,10vw,8.5rem) 0 0;overflow:hidden}
+.find .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem 5rem;align-items:end}
+.find h2{font-size:clamp(2.5rem,5.4vw,5.2rem)}
+.find address{font-style:normal;font-size:1.25rem;margin-bottom:1.4rem}
+.more{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;align-items:center}
+.more a{min-height:44px;display:inline-flex;align-items:center}
+.hall{display:block;width:100%;height:clamp(300px,36vw,520px);margin-top:clamp(3rem,6vw,5rem)}
+footer{background:var(--root);color:var(--cham);font-size:.9rem;padding:1.6rem 0 2.2rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 2rem}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.bar{display:none}
+@media(max-width:760px){
+ .hero{min-height:calc(100svh - 68px)}
+ .head{grid-template-columns:1fr;gap:1rem}
+ h1{font-size:clamp(3.1rem,15.5vw,4.4rem)}
+ .row{flex-direction:column}.row .btn{width:100%}
+ .num{font-size:min(78vw,46svh);margin-top:1.5rem}
+ .hair .g{grid-template-columns:1fr;min-height:0}
+ .hair img{aspect-ratio:4/5;object-position:60% 40%}
+ .hair .t{padding:3.2rem 1.5rem 4rem}
+ .find .wrap{grid-template-columns:1fr}
+ .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--cham);gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgb(51 38 28/.2)}
+ .bar .btn{min-height:52px}
+ body{padding-bottom:68px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="streaks" aria-hidden="true"></div>
+ <div class="wrap head">
+  <h1>Strobes Studio</h1>
+  <div><p>Nicole’s own salon suite on Beck Road in Novi. 5.0 stars on Google.</p>
+  <div class="row"><a class="btn a" href="tel:+12484215656">Call (248) 421-5656</a><a class="btn b" href="https://www.google.com/maps/place/Strobes+Studio/@42.5228789,-83.5167173,17z/data=!3m1!4b1!4m6!3m5!1s0x8824a94cc2a18beb:0x5db2c71b0ae392a2!8m2!3d42.5228789!4d-83.5167173!16s%2Fg%2F11nxslqj6d">Get directions</a></div></div>
+ </div>
+ <div class="num" role="img" aria-label="Suite 119">119</div>
+</section>
+
+<section class="hair">
+ <div class="g">
+  <img src="img/highlights.jpg" width="872" height="1490" loading="lazy" alt="Long hair with fine blonde highlights catching the sun">
+  <div class="t"><h2>Highlights that show up in daylight</h2><p>Thinking about going lighter? Tell Nicole what color is in your hair now and send her a picture of where you’d like it to end up.</p>
+  <ul><li>Highlights</li><li>Hair color</li><li>Haircuts</li><li>Styling</li></ul></div>
+ </div>
+</section>
+
+<section class="find">
+ <div class="wrap">
+  <h2>Look for the door marked 119</h2>
+  <div><address>31170 Beck Rd #119<br>Novi, MI 48377</address>
+  <div class="row"><a class="btn a" href="tel:+12484215656">Call Nicole</a><a class="btn b" href="https://www.google.com/maps/place/Strobes+Studio/@42.5228789,-83.5167173,17z/data=!3m1!4b1!4m6!3m5!1s0x8824a94cc2a18beb:0x5db2c71b0ae392a2!8m2!3d42.5228789!4d-83.5167173!16s%2Fg%2F11nxslqj6d">Get directions</a></div>
+  <div class="more"><span>Call for today’s hours.</span><a href="mailto:nstrobel85@gmail.com">Email Nicole</a></div></div>
+ </div>
+ <svg class="hall" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3d2"/><stop offset="1" stop-color="#fff3d2" stop-opacity=".12"/></linearGradient><linearGradient id="room" x1="0" x2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".3" stop-color="#f3dcae"/><stop offset=".42" stop-color="#fffdf6"/><stop offset=".68" stop-color="#e7c88f"/><stop offset=".8" stop-color="#fffaf0"/><stop offset="1" stop-color="#f0d7a6"/></linearGradient></defs>
+  <rect width="1440" height="370" fill="#8a725b"/><rect y="370" width="1440" height="150" fill="#5b4737"/>
+  <g fill="#6d5846"><rect x="-70" y="60" width="180" height="310"/><rect x="180" y="60" width="180" height="310"/><rect x="430" y="60" width="180" height="310"/><rect x="930" y="60" width="180" height="310"/><rect x="1180" y="60" width="180" height="310"/><rect x="1430" y="60" width="180" height="310"/></g>
+  <g fill="#d9b67c"><circle cx="340" cy="224" r="6"/><circle cx="590" cy="224" r="6"/><circle cx="1090" cy="224" r="6"/><circle cx="1340" cy="224" r="6"/><circle cx="90" cy="224" r="6"/></g>
+  <path d="M680 370H860L1010 520H530Z" fill="url(#spill)"/>
+  <rect x="668" y="48" width="204" height="322" fill="#33261c"/><rect x="680" y="60" width="180" height="310" fill="url(#room)"/>
+  <path d="M680 60 634 34V404L680 370Z" fill="#4a382a"/>
+  <rect x="884" y="158" width="36" height="28" rx="2" fill="#fdf8ec"/><text x="902" y="178" text-anchor="middle" font-family="Gloock,serif" font-size="17" fill="#33261c">119</text>
+ </svg>
+</section>
+</main>
+<footer><div class="wrap"><span>Demo preview built for Strobes Studio by Najor Sites — not affiliated until approved.</span><a href="https://www.facebook.com/StrobesStudio">Strobes Studio on Facebook</a></div></footer>
+<nav class="bar" aria-label="Contact"><a class="btn a" href="tel:+12484215656">Call</a><a class="btn b" href="https://www.google.com/maps/place/Strobes+Studio/@42.5228789,-83.5167173,17z/data=!3m1!4b1!4m6!3m5!1s0x8824a94cc2a18beb:0x5db2c71b0ae392a2!8m2!3d42.5228789!4d-83.5167173!16s%2Fg%2F11nxslqj6d">Directions</a></nav>
+</body>
+</html>

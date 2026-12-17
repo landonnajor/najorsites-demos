@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Cookie Jar | Custom decorated cookies in West Bloomfield Township</title>
+<meta name="description" content="Custom decorated cookies in West Bloomfield Township, Michigan. Email The Cookie Jar with your idea and date.">
+<meta name="theme-color" content="#b99be8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23e9bf85'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffb3cb'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{--lilac:#b99be8;--pale:#e9defb;--pink:#ffb3cb;--butter:#ffe392;--ink:#36194f;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:400 1.0625rem/1.55 "Nunito Sans",sans-serif}
+::selection{background:var(--ink);color:var(--butter)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+h1,h2,p,fieldset{margin:0}
+h1,h2,.ck text,.btn,legend,.handle{font-family:Grandstander,sans-serif}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+main{background:var(--lilac)}
+.hero{padding:clamp(20px,3vh,36px) 0 clamp(44px,7vh,80px);overflow:hidden}
+h1 .the{display:block;font-weight:800;font-size:clamp(1.9rem,4.4vw,3.8rem);line-height:1;margin:0 0 .1em .15em}
+.row{display:flex;justify-content:center}
+.row .ck{flex:0 1 auto;min-width:0;width:16.66%;height:auto;margin:0 -.35%}
+.jar{display:grid;grid-template-columns:1fr 50%;align-items:center;margin-top:-.6%}
+.jar .row{grid-column:2;grid-row:1}
+.jar .row .ck{width:33.33%}
+.ck{display:block;overflow:visible;filter:drop-shadow(0 5px 4px rgba(64,28,96,.28))}
+.ck text{font-weight:800}
+.s1,.s4,.s7{rotate:7deg}.s0,.s3,.s8{rotate:-6deg}.s2,.s5{rotate:3deg}.s6{rotate:5deg}
+.pitch{grid-row:1;grid-column:1;padding-right:28px}
+.pitch p{font-size:clamp(1.15rem,1.75vw,1.45rem);font-weight:600;line-height:1.4;max-width:23ch;text-wrap:pretty}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:4px 26px 0;border-radius:18px;font-weight:700;font-size:1.1rem;text-decoration:none;border:0;cursor:pointer;transition:transform 160ms var(--out),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.ink{background:var(--ink);color:#fff}.butter{background:var(--butter)}
+/* decorate one */
+.make{background:#fff;padding:clamp(52px,8vw,104px) 0;position:relative}
+h2{font-weight:800;font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.bench{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 72px;align-items:center}
+.sheet{background:var(--pale);border-radius:32px;display:grid;place-items:center;padding:6%}
+.big{width:100%;height:auto;max-width:520px}
+.big .ic,.big .pp{transition:fill 220ms ease,stroke 220ms ease}
+.make p.lead{margin-top:14px;max-width:44ch}
+form{margin-top:28px;display:grid;gap:24px}
+fieldset{border:0;padding:0;min-width:0}
+legend,.lab{font:700 1.1rem/1.2 Grandstander,sans-serif;padding:0;margin-bottom:10px;display:block}
+.cuts{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cut,.ice{position:relative;cursor:pointer;text-align:center;font-size:.875rem;font-weight:600;border-radius:14px;padding:6px 2px 8px}
+.cut input,.ice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cut svg{display:block;width:100%;max-width:64px;height:auto;margin:0 auto 2px;overflow:visible}
+.cut path{fill:none;stroke:#9a86b4;stroke-width:5;stroke-linejoin:round;transition:fill 160ms ease,stroke 160ms ease}
+.cut:has(:checked) path{stroke:var(--ink);fill:var(--butter)}
+.cut:has(:checked),.ice:has(:checked){background:var(--pale)}
+.cut:has(:focus-visible),.ice:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
+.ices{display:flex;gap:8px}
+.ice{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 18px 6px 10px;font-size:1rem}
+.ice i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(54,25,79,.2)}
+.ice:has(:checked) i{box-shadow:inset 0 0 0 3px var(--ink)}
+input[type=text]{width:100%;min-height:56px;border:2px solid #9a86b4;border-radius:16px;padding:4px 18px 0;font:700 1.25rem Grandstander,sans-serif;color:var(--ink);background:#fff;caret-color:#d95f8b}
+input[type=text]:focus{border-color:var(--ink);outline:3px solid var(--pink);outline-offset:0}
+.fine{font-size:.9375rem;margin-top:10px}
+/* order */
+.order{background:var(--butter);padding:clamp(52px,8vw,100px) 0}
+.order .wrap{display:grid;grid-template-columns:5fr 6fr;gap:36px 72px}
+.order ol{margin:0;padding:0;list-style:none;font-size:clamp(1.15rem,1.7vw,1.35rem);line-height:1.4}
+.order li{padding:18px 0 18px 46px;position:relative}
+.order li+li{border-top:4px dotted #d9ab39}
+.order li svg{position:absolute;left:0;top:19px;width:28px;height:28px;overflow:visible}
+.order b{font-weight:700}
+.reach{background:var(--pink);padding:clamp(48px,7vw,88px) 0}
+.handle{display:inline-flex;align-items:center;min-height:56px;font-weight:800;font-size:clamp(1.6rem,6.6vw,5.4rem);line-height:1.1;letter-spacing:-.03em;text-decoration-thickness:.06em}
+.reach .acts{margin-top:26px}
+footer :focus-visible{outline-color:currentColor}
+footer{background:var(--ink);color:#e3d3f5;padding:28px 0 36px;font-size:.875rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:4px 32px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.bar{display:none}
+@media (hover:hover) and (pointer:fine){
+ .ink:hover{background:#4d2a6d}.butter:hover{background:#ffd866}
+ .cut:hover path{stroke:var(--ink)}
+ .hero .ck{transition:transform 260ms var(--out)}.hero .ck:hover{transform:translateY(-6px) rotate(-5deg)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .hero .ck{animation:lay 560ms var(--out) backwards}
+ .s1{animation-delay:40ms!important}.s2{animation-delay:90ms!important}.s3{animation-delay:120ms!important}.s4{animation-delay:170ms!important}.s5{animation-delay:210ms!important}.s6{animation-delay:270ms!important}.s7{animation-delay:310ms!important}.s8{animation-delay:360ms!important}
+ @keyframes lay{from{opacity:0;scale:1.14}}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+@media (max-width:860px){
+ .bench,.order .wrap{grid-template-columns:minmax(0,1fr)}
+ .bench .sheet{order:0}
+}
+@media (max-width:640px){
+ .wrap{width:calc(100% - 32px)}
+ .hero .row{width:calc(100% + 16px);margin-left:-8px}
+ .jar{display:block;margin-top:0}
+ .jar .row .ck{width:33.33%}
+ .pitch{padding:22px 0 0}.pitch p{max-width:30ch}
+ .acts .btn{flex:1 1 100%}
+ .cuts{grid-template-columns:repeat(3,1fr)}.cut svg{max-width:56px}
+ .ices{justify-content:space-between;gap:4px}.ice{padding-right:12px;gap:7px}
+ form .btn{width:100%}
+ .ices{flex-wrap:wrap}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -4px 18px rgba(54,25,79,.18)}
+ .bar .btn{flex:1;min-height:56px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="wrap">
+ <h1 aria-label="The Cookie Jar"><span class="the">The</span><span class="row"><svg class="ck s0" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M0-36A36 36 0 1 1 0 36A36 36 0 1 1 0-36Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M0-36A36 36 0 1 1 0 36A36 36 0 1 1 0-36Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M0-36A36 36 0 1 1 0 36A36 36 0 1 1 0-36Z" fill="#ffb3cb" stroke="#ffb3cb" stroke-width="3"/><path class="pp" d="M0-36A36 36 0 1 1 0 36A36 36 0 1 1 0-36Z" fill="none" stroke="#fff" stroke-width="3.4" transform="scale(.9)"/><text y="17.0" font-size="50" text-anchor="middle" fill="#fff" stroke="#d95f8b" stroke-width="5" paint-order="stroke">C</text></svg><svg class="ck s1" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M0.0 -33.0A11.5 11.5 0 0 1 19.4 -26.7A11.5 11.5 0 0 1 31.4 -10.2A11.5 11.5 0 0 1 31.4 10.2A11.5 11.5 0 0 1 19.4 26.7A11.5 11.5 0 0 1 0.0 33.0A11.5 11.5 0 0 1 -19.4 26.7A11.5 11.5 0 0 1 -31.4 10.2A11.5 11.5 0 0 1 -31.4 -10.2A11.5 11.5 0 0 1 -19.4 -26.7A11.5 11.5 0 0 1 0.0 -33.0Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M0.0 -33.0A11.5 11.5 0 0 1 19.4 -26.7A11.5 11.5 0 0 1 31.4 -10.2A11.5 11.5 0 0 1 31.4 10.2A11.5 11.5 0 0 1 19.4 26.7A11.5 11.5 0 0 1 0.0 33.0A11.5 11.5 0 0 1 -19.4 26.7A11.5 11.5 0 0 1 -31.4 10.2A11.5 11.5 0 0 1 -31.4 -10.2A11.5 11.5 0 0 1 -19.4 -26.7A11.5 11.5 0 0 1 0.0 -33.0Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M0.0 -33.0A11.5 11.5 0 0 1 19.4 -26.7A11.5 11.5 0 0 1 31.4 -10.2A11.5 11.5 0 0 1 31.4 10.2A11.5 11.5 0 0 1 19.4 26.7A11.5 11.5 0 0 1 0.0 33.0A11.5 11.5 0 0 1 -19.4 26.7A11.5 11.5 0 0 1 -31.4 10.2A11.5 11.5 0 0 1 -31.4 -10.2A11.5 11.5 0 0 1 -19.4 -26.7A11.5 11.5 0 0 1 0.0 -33.0Z" fill="#ffe392" stroke="#ffe392" stroke-width="3"/><path class="pp" d="M0.0 -33.0A11.5 11.5 0 0 1 19.4 -26.7A11.5 11.5 0 0 1 31.4 -10.2A11.5 11.5 0 0 1 31.4 10.2A11.5 11.5 0 0 1 19.4 26.7A11.5 11.5 0 0 1 0.0 33.0A11.5 11.5 0 0 1 -19.4 26.7A11.5 11.5 0 0 1 -31.4 10.2A11.5 11.5 0 0 1 -31.4 -10.2A11.5 11.5 0 0 1 -19.4 -26.7A11.5 11.5 0 0 1 0.0 -33.0Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-dasharray="0 6.4" transform="scale(.9)"/><text y="17.0" font-size="50" text-anchor="middle" fill="#fff" stroke="#d09a1f" stroke-width="5" paint-order="stroke">O</text></svg><svg class="ck s2" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M0.0 -29.0A17 17 0 0 1 25.1 -14.5A17 17 0 0 1 25.1 14.5A17 17 0 0 1 0.0 29.0A17 17 0 0 1 -25.1 14.5A17 17 0 0 1 -25.1 -14.5A17 17 0 0 1 0.0 -29.0Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M0.0 -29.0A17 17 0 0 1 25.1 -14.5A17 17 0 0 1 25.1 14.5A17 17 0 0 1 0.0 29.0A17 17 0 0 1 -25.1 14.5A17 17 0 0 1 -25.1 -14.5A17 17 0 0 1 0.0 -29.0Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M0.0 -29.0A17 17 0 0 1 25.1 -14.5A17 17 0 0 1 25.1 14.5A17 17 0 0 1 0.0 29.0A17 17 0 0 1 -25.1 14.5A17 17 0 0 1 -25.1 -14.5A17 17 0 0 1 0.0 -29.0Z" fill="#cdb6f2" stroke="#cdb6f2" stroke-width="3"/><path class="pp" d="M0.0 -29.0A17 17 0 0 1 25.1 -14.5A17 17 0 0 1 25.1 14.5A17 17 0 0 1 0.0 29.0A17 17 0 0 1 -25.1 14.5A17 17 0 0 1 -25.1 -14.5A17 17 0 0 1 0.0 -29.0Z" fill="none" stroke="#fff" stroke-width="3.4" transform="scale(.9)"/><text y="17.0" font-size="50" text-anchor="middle" fill="#fff" stroke="#8d6bc9" stroke-width="5" paint-order="stroke">O</text></svg><svg class="ck s3" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M-31-31H31V31H-31Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M-31-31H31V31H-31Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M-31-31H31V31H-31Z" fill="#ffb3cb" stroke="#ffb3cb" stroke-width="3"/><path class="pp" d="M-31-31H31V31H-31Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-dasharray="0 6.4" transform="scale(.9)"/><text y="17.0" font-size="50" text-anchor="middle" fill="#fff" stroke="#d95f8b" stroke-width="5" paint-order="stroke">K</text></svg><svg class="ck s4" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M0.0 -41.0L13.5 -18.6L39.0 -12.7L21.9 7.1L24.1 33.2L0.0 23.0L-24.1 33.2L-21.9 7.1L-39.0 -12.7L-13.5 -18.6Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M0.0 -41.0L13.5 -18.6L39.0 -12.7L21.9 7.1L24.1 33.2L0.0 23.0L-24.1 33.2L-21.9 7.1L-39.0 -12.7L-13.5 -18.6Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M0.0 -41.0L13.5 -18.6L39.0 -12.7L21.9 7.1L24.1 33.2L0.0 23.0L-24.1 33.2L-21.9 7.1L-39.0 -12.7L-13.5 -18.6Z" fill="#ffe392" stroke="#ffe392" stroke-width="3"/><path class="pp" d="M0.0 -41.0L13.5 -18.6L39.0 -12.7L21.9 7.1L24.1 33.2L0.0 23.0L-24.1 33.2L-21.9 7.1L-39.0 -12.7L-13.5 -18.6Z" fill="none" stroke="#fff" stroke-width="3.4" transform="scale(.9)"/><text y="15.3" font-size="42" text-anchor="middle" fill="#fff" stroke="#d09a1f" stroke-width="5" paint-order="stroke">I</text></svg><svg class="ck s5" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M0 36C-14 24-39 8-39-13C-39-28-28-36-17-36C-9-36-3-32 0-25C3-32 9-36 17-36C28-36 39-28 39-13C39 8 14 24 0 36Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M0 36C-14 24-39 8-39-13C-39-28-28-36-17-36C-9-36-3-32 0-25C3-32 9-36 17-36C28-36 39-28 39-13C39 8 14 24 0 36Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M0 36C-14 24-39 8-39-13C-39-28-28-36-17-36C-9-36-3-32 0-25C3-32 9-36 17-36C28-36 39-28 39-13C39 8 14 24 0 36Z" fill="#ffb3cb" stroke="#ffb3cb" stroke-width="3"/><path class="pp" d="M0 36C-14 24-39 8-39-13C-39-28-28-36-17-36C-9-36-3-32 0-25C3-32 9-36 17-36C28-36 39-28 39-13C39 8 14 24 0 36Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-dasharray="0 6.4" transform="scale(.9)"/><text y="10.3" font-size="42" text-anchor="middle" fill="#fff" stroke="#d95f8b" stroke-width="5" paint-order="stroke">E</text></svg></span></h1>
+ <div class="jar"><div class="row"><svg class="ck s6" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M0.0 -33.0A11.5 11.5 0 0 1 19.4 -26.7A11.5 11.5 0 0 1 31.4 -10.2A11.5 11.5 0 0 1 31.4 10.2A11.5 11.5 0 0 1 19.4 26.7A11.5 11.5 0 0 1 0.0 33.0A11.5 11.5 0 0 1 -19.4 26.7A11.5 11.5 0 0 1 -31.4 10.2A11.5 11.5 0 0 1 -31.4 -10.2A11.5 11.5 0 0 1 -19.4 -26.7A11.5 11.5 0 0 1 0.0 -33.0Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M0.0 -33.0A11.5 11.5 0 0 1 19.4 -26.7A11.5 11.5 0 0 1 31.4 -10.2A11.5 11.5 0 0 1 31.4 10.2A11.5 11.5 0 0 1 19.4 26.7A11.5 11.5 0 0 1 0.0 33.0A11.5 11.5 0 0 1 -19.4 26.7A11.5 11.5 0 0 1 -31.4 10.2A11.5 11.5 0 0 1 -31.4 -10.2A11.5 11.5 0 0 1 -19.4 -26.7A11.5 11.5 0 0 1 0.0 -33.0Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M0.0 -33.0A11.5 11.5 0 0 1 19.4 -26.7A11.5 11.5 0 0 1 31.4 -10.2A11.5 11.5 0 0 1 31.4 10.2A11.5 11.5 0 0 1 19.4 26.7A11.5 11.5 0 0 1 0.0 33.0A11.5 11.5 0 0 1 -19.4 26.7A11.5 11.5 0 0 1 -31.4 10.2A11.5 11.5 0 0 1 -31.4 -10.2A11.5 11.5 0 0 1 -19.4 -26.7A11.5 11.5 0 0 1 0.0 -33.0Z" fill="#ffb3cb" stroke="#ffb3cb" stroke-width="3"/><path class="pp" d="M0.0 -33.0A11.5 11.5 0 0 1 19.4 -26.7A11.5 11.5 0 0 1 31.4 -10.2A11.5 11.5 0 0 1 31.4 10.2A11.5 11.5 0 0 1 19.4 26.7A11.5 11.5 0 0 1 0.0 33.0A11.5 11.5 0 0 1 -19.4 26.7A11.5 11.5 0 0 1 -31.4 10.2A11.5 11.5 0 0 1 -31.4 -10.2A11.5 11.5 0 0 1 -19.4 -26.7A11.5 11.5 0 0 1 0.0 -33.0Z" fill="none" stroke="#fff" stroke-width="3.4" transform="scale(.9)"/><text y="17.0" font-size="50" text-anchor="middle" fill="#fff" stroke="#d95f8b" stroke-width="5" paint-order="stroke">J</text></svg><svg class="ck s7" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M-24 25A16 16 0 0 1-28-6A17 17 0 0 1-10-24A20 20 0 0 1 22-15A17 17 0 0 1 27 25Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M-24 25A16 16 0 0 1-28-6A17 17 0 0 1-10-24A20 20 0 0 1 22-15A17 17 0 0 1 27 25Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M-24 25A16 16 0 0 1-28-6A17 17 0 0 1-10-24A20 20 0 0 1 22-15A17 17 0 0 1 27 25Z" fill="#ffe392" stroke="#ffe392" stroke-width="3"/><path class="pp" d="M-24 25A16 16 0 0 1-28-6A17 17 0 0 1-10-24A20 20 0 0 1 22-15A17 17 0 0 1 27 25Z" fill="none" stroke="#fff" stroke-width="3.4" stroke-dasharray="0 6.4" transform="scale(.9)"/><text y="16.3" font-size="42" text-anchor="middle" fill="#fff" stroke="#d09a1f" stroke-width="5" paint-order="stroke">A</text></svg><svg class="ck s8" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M0-36A36 36 0 1 1 0 36A36 36 0 1 1 0-36Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M0-36A36 36 0 1 1 0 36A36 36 0 1 1 0-36Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M0-36A36 36 0 1 1 0 36A36 36 0 1 1 0-36Z" fill="#ffb3cb" stroke="#ffb3cb" stroke-width="3"/><path class="pp" d="M0-36A36 36 0 1 1 0 36A36 36 0 1 1 0-36Z" fill="none" stroke="#fff" stroke-width="3.4" transform="scale(.9)"/><text y="17.0" font-size="50" text-anchor="middle" fill="#fff" stroke="#d95f8b" stroke-width="5" paint-order="stroke">R</text></svg></div>
+  <div class="pitch"><p>Custom decorated cookies in West Bloomfield Township.</p>
+  <div class="acts"><a class="btn ink" href="mailto:thecookiejardet@gmail.com?subject=Cookie%20order">Email your idea</a><a class="btn butter" href="https://www.facebook.com/p/The-Cookie-Jar-100094413322975/">Facebook</a></div></div>
+ </div>
+</div></header>
+<section class="make"><div class="wrap bench">
+ <div class="sheet"><svg class="ck big" viewBox="-52 -52 104 104" width="104" height="104" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Preview of your cookie"><path d="M-27-30H27A11 11 0 0 0 38-19V19A11 11 0 0 0 27 30H-27A11 11 0 0 0-38 19V-19A11 11 0 0 0-27-30Z" fill="#b9793a" stroke="#b9793a" stroke-width="17" transform="translate(0 3.5)"/><path d="M-27-30H27A11 11 0 0 0 38-19V19A11 11 0 0 0 27 30H-27A11 11 0 0 0-38 19V-19A11 11 0 0 0-27-30Z" fill="#e9bf85" stroke="#e9bf85" stroke-width="16"/><path class="ic" d="M-27-30H27A11 11 0 0 0 38-19V19A11 11 0 0 0 27 30H-27A11 11 0 0 0-38 19V-19A11 11 0 0 0-27-30Z" fill="#ffb3cb" stroke="#ffb3cb" stroke-width="3"/><path class="pp" d="M-27-30H27A11 11 0 0 0 38-19V19A11 11 0 0 0 27 30H-27A11 11 0 0 0-38 19V-19A11 11 0 0 0-27-30Z" fill="none" stroke="#fff" stroke-width="3.4" transform="scale(.9)"/><text id="say" y="7.5" font-size="22" text-anchor="middle" fill="#fff" stroke="#36194f" stroke-width="5" paint-order="stroke">Hello</text></svg></div>
+ <div>
+  <h2>Sketch a cookie</h2>
+  <p class="lead">Choose a shape, an icing color and a word. The button puts it all in an email to The Cookie Jar.</p>
+  <form id="f">
+   <fieldset><legend>Cutter</legend><div class="cuts"><label class="cut"><input type="radio" name="shape" value="Plaque" checked><svg viewBox="-50 -50 100 100" width="64" height="64" aria-hidden="true"><path d="M-27-30H27A11 11 0 0 0 38-19V19A11 11 0 0 0 27 30H-27A11 11 0 0 0-38 19V-19A11 11 0 0 0-27-30Z"/></svg><span>Plaque</span></label><label class="cut"><input type="radio" name="shape" value="Heart"><svg viewBox="-50 -50 100 100" width="64" height="64" aria-hidden="true"><path d="M0 36C-14 24-39 8-39-13C-39-28-28-36-17-36C-9-36-3-32 0-25C3-32 9-36 17-36C28-36 39-28 39-13C39 8 14 24 0 36Z"/></svg><span>Heart</span></label><label class="cut"><input type="radio" name="shape" value="Star"><svg viewBox="-50 -50 100 100" width="64" height="64" aria-hidden="true"><path d="M0.0 -41.0L13.5 -18.6L39.0 -12.7L21.9 7.1L24.1 33.2L0.0 23.0L-24.1 33.2L-21.9 7.1L-39.0 -12.7L-13.5 -18.6Z"/></svg><span>Star</span></label><label class="cut"><input type="radio" name="shape" value="Flower"><svg viewBox="-50 -50 100 100" width="64" height="64" aria-hidden="true"><path d="M0.0 -29.0A17 17 0 0 1 25.1 -14.5A17 17 0 0 1 25.1 14.5A17 17 0 0 1 0.0 29.0A17 17 0 0 1 -25.1 14.5A17 17 0 0 1 -25.1 -14.5A17 17 0 0 1 0.0 -29.0Z"/></svg><span>Flower</span></label><label class="cut"><input type="radio" name="shape" value="Cloud"><svg viewBox="-50 -50 100 100" width="64" height="64" aria-hidden="true"><path d="M-24 25A16 16 0 0 1-28-6A17 17 0 0 1-10-24A20 20 0 0 1 22-15A17 17 0 0 1 27 25Z"/></svg><span>Cloud</span></label><label class="cut"><input type="radio" name="shape" value="Onesie"><svg viewBox="-50 -50 100 100" width="64" height="64" aria-hidden="true"><path d="M-14-34Q0-22 14-34L38-19L29-3L21-8V20Q10 22 8 35H-8Q-10 22-21 20V-8L-29-3L-38-19Z"/></svg><span>Onesie</span></label></div></fieldset>
+   <fieldset><legend>Icing</legend><div class="ices"><label class="ice"><input type="radio" name="icing" value="Lilac"><i style="background:#cdb6f2"></i><span>Lilac</span></label><label class="ice"><input type="radio" name="icing" value="Pink" checked><i style="background:#ffb3cb"></i><span>Pink</span></label><label class="ice"><input type="radio" name="icing" value="Butter"><i style="background:#ffe392"></i><span>Butter</span></label></div></fieldset>
+   <div><label class="lab" for="w">Word on the cookie</label><input type="text" id="w" name="word" maxlength="10" value="Hello" autocomplete="off"></div>
+   <div><a class="btn ink" id="send" href="mailto:thecookiejardet@gmail.com?subject=Cookie%20idea">Email this cookie</a><p class="fine">It’s only a sketch. Any shape or theme is worth asking about.</p></div>
+  </form>
+ </div>
+</div></section>
+<section class="order"><div class="wrap">
+ <h2>What to put in your cookie email</h2>
+ <ol>
+  <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0 36C-14 24-39 8-39-13C-39-28-28-36-17-36C-9-36-3-32 0-25C3-32 9-36 17-36C28-36 39-28 39-13C39 8 14 24 0 36Z" fill="none" stroke="#36194f" stroke-width="9" stroke-linejoin="round"/></svg><b>The occasion.</b> A birthday, a shower, a team, a Tuesday.</li>
+  <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-31-31H31V31H-31Z" fill="none" stroke="#36194f" stroke-width="9" stroke-linejoin="round"/></svg><b>The date</b> you need them, and how many.</li>
+  <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="36" fill="none" stroke="#36194f" stroke-width="9"/></svg><b>Colors and pictures.</b> Attach the invitation if you have one.</li>
+  <li><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-24 25A16 16 0 0 1-28-6A17 17 0 0 1-10-24A20 20 0 0 1 22-15A17 17 0 0 1 27 25Z" fill="none" stroke="#36194f" stroke-width="9" stroke-linejoin="round"/></svg><b>Cupcakes or delivery,</b> if you want to ask about either.</li>
+ </ol>
+</div></section>
+<section class="reach"><div class="wrap">
+ <h2>See the cookies on Instagram</h2>
+ <a class="handle" href="https://www.instagram.com/thecookiejar.mi/">@thecookiejar.mi</a>
+ <div class="acts"><a class="btn ink" href="mailto:thecookiejardet@gmail.com?subject=Cookie%20order">Email your idea</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Demo preview built for The Cookie Jar by Najor Sites — not affiliated until approved.</span><a href="https://www.facebook.com/p/The-Cookie-Jar-100094413322975/">The Cookie Jar on Facebook</a></div></footer>
+<nav class="bar" aria-label="Contact"><a class="btn ink" href="mailto:thecookiejardet@gmail.com?subject=Cookie%20order">Email</a><a class="btn butter" href="https://www.facebook.com/p/The-Cookie-Jar-100094413322975/">Facebook</a></nav>
+<script>
+(function(){
+var S={"Plaque": "M-27-30H27A11 11 0 0 0 38-19V19A11 11 0 0 0 27 30H-27A11 11 0 0 0-38 19V-19A11 11 0 0 0-27-30Z", "Heart": "M0 36C-14 24-39 8-39-13C-39-28-28-36-17-36C-9-36-3-32 0-25C3-32 9-36 17-36C28-36 39-28 39-13C39 8 14 24 0 36Z", "Star": "M0.0 -41.0L13.5 -18.6L39.0 -12.7L21.9 7.1L24.1 33.2L0.0 23.0L-24.1 33.2L-21.9 7.1L-39.0 -12.7L-13.5 -18.6Z", "Flower": "M0.0 -29.0A17 17 0 0 1 25.1 -14.5A17 17 0 0 1 25.1 14.5A17 17 0 0 1 0.0 29.0A17 17 0 0 1 -25.1 14.5A17 17 0 0 1 -25.1 -14.5A17 17 0 0 1 0.0 -29.0Z", "Cloud": "M-24 25A16 16 0 0 1-28-6A17 17 0 0 1-10-24A20 20 0 0 1 22-15A17 17 0 0 1 27 25Z", "Onesie": "M-14-34Q0-22 14-34L38-19L29-3L21-8V20Q10 22 8 35H-8Q-10 22-21 20V-8L-29-3L-38-19Z"},I={"Lilac": ["#cdb6f2", "#8d6bc9"], "Pink": ["#ffb3cb", "#d95f8b"], "Butter": ["#ffe392", "#d09a1f"]},f=document.getElementById('f'),b=document.querySelector('.big'),p=b.querySelectorAll('path'),t=document.getElementById('say'),a=document.getElementById('send');
+var dy={Heart:-5,Star:2,Cloud:2,Onesie:0},room={Plaque:62,Heart:54,Star:40,Flower:60,Cloud:52,Onesie:34};
+function go(){
+ var s=f.elements.shape.value,c=f.elements.icing.value,w=f.elements.word.value.trim();
+ p.forEach(function(x){x.setAttribute('d',S[s])});
+ p[2].setAttribute('fill',I[c][0]);p[2].setAttribute('stroke',I[c][0]);
+ t.textContent=w;var z=Math.min(30,room[s]/Math.max(1,w.length)*1.75);
+ t.setAttribute('font-size',z);t.setAttribute('stroke-width',Math.max(2.2,z*.14));t.setAttribute('y',(dy[s]||0)+z*.34);
+ a.href='mailto:thecookiejardet@gmail.com?subject='+encodeURIComponent('Cookie idea')+'&body='+encodeURIComponent('Shape: '+s+'\nIcing: '+c+'\nWord: '+(w||'none')+'\n\nOccasion:\nDate needed:\nHow many:\n');
+}
+f.addEventListener('input',go);f.addEventListener('submit',function(e){e.preventDefault();a.click()});go();
+})();
+</script>
+</body>
+</html>

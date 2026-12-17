@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Olivia’s Bakery | Cupcakes and cakes to order in Troy, MI</title>
+<meta name="description" content="Olivia is a self taught baker in Troy, Michigan. Send a message to place an order.">
+<meta name="theme-color" content="#fffdf6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#23336f;--soft:#4a5687;--rule:#bcd7ee;--margin:#f08a9b;--paper:#fffdf6;--legal:#fff2a3;--pink:#f2557f;--L:40px;--m:132px;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:500 18px/40px Quicksand,sans-serif;overflow-x:hidden}
+::selection{background:#ffd1dc}
+a{color:inherit}
+:focus-visible{outline:3px solid #000;outline-offset:3px;box-shadow:0 0 0 3px #fff!important}
+h1,h2,.hand{font-family:Caveat,cursive;font-weight:700}
+.sheet{position:relative;padding:calc(var(--L)*2) 5vw calc(var(--L)*2) calc(var(--m) + 32px);background-image:linear-gradient(90deg,transparent var(--m),var(--margin) var(--m),var(--margin) calc(var(--m) + 2px),transparent calc(var(--m) + 2px)),linear-gradient(transparent 38px,var(--rule) 38px);background-size:100% 100%,100% 40px}
+.holes{position:absolute;left:44px;top:0;bottom:0;width:30px;background:radial-gradient(circle at 15px 60px,#dfe3ea 0 12.5px,#b9c0cc 13px 14px,transparent 14.6px) 0 0/30px 240px repeat-y}
+
+.hero{min-height:min(100svh,880px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start;overflow:hidden}
+h1{font-size:34px;line-height:40px}
+.hero .hi{max-width:none;font:700 clamp(60px,calc(17vw - 88px),160px)/120px Caveat,cursive;letter-spacing:-.02em;margin-top:40px;position:relative;top:5px}
+.hi b{color:var(--pink)}
+.hero p{font-size:20px;max-width:27em;margin-top:40px;position:relative;top:5px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:30px 26px 32px 24px;background:var(--ink);color:#fff;font-weight:700;line-height:1.2;text-decoration:none;border:2.5px solid var(--ink);transition:transform .16s var(--out),background-color .2s}
+.btn.two{background:var(--paper);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#34499a}.btn.two:hover{background:#ffe3ea}}
+.cup{position:relative;border:0;background:none;padding:0;cursor:pointer;width:100%;max-width:520px;justify-self:center;align-self:center;color:var(--ink);font:700 30px/40px Caveat,cursive;touch-action:manipulation}
+.cup svg{display:block;width:100%;height:auto;overflow:visible}
+.cup span{display:block;margin-top:6px}
+.cup:active svg{transform:scale(.985)}
+.cup svg{transition:transform .16s var(--out)}
+
+.bakes{padding-bottom:calc(var(--L)*3)}
+h2{font-size:clamp(52px,6vw,80px);line-height:80px;position:relative;top:11px}
+.bakes ul{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.bakes svg{display:block;height:160px;width:auto}
+.bakes h3{font:700 44px/40px Caveat,cursive;margin-top:40px;position:relative;top:3px}
+.bakes li p{position:relative;top:5px;max-width:18em}
+
+.order{--rule:#d9c25a;--margin:#e8877c;background-color:var(--legal)}
+.order .holes{display:none}
+.order form{margin-top:40px;font:700 clamp(32px,3.5vw,44px)/80px Caveat,cursive;max-width:21em;position:relative;top:-14px}
+.order select,.order input{font:inherit;line-height:1.2;color:#c41f50;background:rgba(255,255,255,.55);border:0;border-bottom:3px solid var(--ink);border-radius:8px 8px 0 0;height:56px;padding:0 12px;vertical-align:baseline;max-width:100%}
+.order input::placeholder{color:#8b5a35;opacity:1}
+.order input{width:8.6em}
+.order input[type=date]{width:7.2em}
+.order .btn{font:700 18px/1.2 Quicksand,sans-serif;cursor:pointer}
+.order .btn.two{background:transparent}
+.order form .act{margin-bottom:24px}
+.order .fine{margin-top:40px;max-width:36em;position:relative;top:5px}
+
+.fine a{display:inline-flex;align-items:center;min-height:44px}
+
+footer{background:var(--ink);color:#dfe6ff;font-size:14px;line-height:22px;padding:22px 5vw 22px calc(var(--m) + 32px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 28px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.bar{display:none}
+@media(max-width:1000px){
+ :root{--m:30px}
+ body{padding-bottom:72px}
+ .holes{display:none}
+ .sheet{padding:40px 20px 80px 46px}
+ footer{padding-left:46px;padding-right:20px}
+ .hero{display:block;min-height:0}
+ .hero .hi{font-size:min(23.5vw,96px);line-height:80px;margin-top:40px}
+ .hero p{font-size:18px}
+ .act{flex-direction:column}
+ .cup{margin:40px auto 0;max-width:290px;display:block}
+ .bakes ul{grid-template-columns:1fr}
+ .bakes svg{height:120px}
+ .order form{line-height:80px;font-size:33px}
+ .order select,.order input,.order input[type=date]{width:100%;display:block;margin:12px 0}
+ .order form span{display:none}
+ .order form .act{margin:40px 0 36px}
+ .order .fine{margin-top:0}
+ .bar{position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-top:2.5px solid var(--ink);padding-bottom:env(safe-area-inset-bottom);font:700 28px/1 Caveat,cursive}
+ .bar a{min-height:62px;display:grid;place-items:center;text-decoration:none}
+ .bar a:first-child{background:var(--ink);color:#fff}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="sheet hero"><i class="holes"></i>
+ <div>
+  <h1>Olivia’s Bakery, Troy, Michigan</h1>
+  <p class="hi">Hi! My name is <b>Olivia!</b></p>
+  <p>“I am a self taught baker. Message me if you would like to place an order.”</p>
+  <div class="act"><a class="btn" href="https://www.facebook.com/p/Olivias-Bakery-100072338434420/">Message Olivia on Facebook</a><a class="btn two" href="mailto:ofotiu@gmail.com?subject=Order%20for%20Olivia%E2%80%99s%20Bakery">Send an email</a></div>
+ </div>
+ <button class="cup" type="button">
+  <svg viewBox="0 0 500 520" aria-hidden="true" fill="none" stroke="#23336f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M118 300C150 400 160 450 168 502C220 514 286 514 334 501C342 450 356 396 386 298" fill="#ffe08a"/>
+   <path d="M172 318C186 380 194 440 200 500M222 326C230 390 234 450 236 506M278 326C276 390 272 450 270 506M332 318C320 380 310 440 304 502" stroke-width="4.5"/>
+   <path d="M86 296C40 270 62 212 112 214C96 168 136 134 180 146C178 98 214 84 236 46C262 78 324 96 322 148C366 136 404 170 388 214C440 214 456 272 412 297C380 330 338 306 318 312C292 336 246 330 228 314C196 334 160 328 150 310C128 318 102 312 86 296Z" fill="#ff9fb7"/>
+   <path d="M112 214C150 244 200 246 246 230M180 146C214 172 262 172 300 158M388 214C364 232 336 240 306 238" stroke-width="4.5"/>
+   <circle cx="238" cy="36" r="23" fill="#f2557f"/><path d="M242 14C250-6 268-16 288-18" />
+   <g id="spr" stroke-width="10"></g>
+  </svg>
+  <span>Tap for more sprinkles</span>
+ </button>
+</section>
+
+<section class="sheet bakes"><i class="holes"></i>
+ <h2>Things to ask for</h2>
+ <ul>
+  <li><svg viewBox="0 0 200 160" width="200" height="160" aria-hidden="true" fill="none" stroke="#23336f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 92l12 60c12 4 30 4 42 0l12-60" fill="#ffe08a"/><path d="M12 92C0 70 20 58 28 60 28 40 48 40 52 24c6 16 26 16 26 36 12-2 28 12 16 32-20 10-62 10-82 0z" fill="#9fdcc8"/><path d="M112 92l12 60c12 4 30 4 42 0l12-60" fill="#ffe08a"/><path d="M104 92c-12-22 8-34 16-32 0-20 20-20 24-36 6 16 26 16 26 36 12-2 28 12 16 32-20 10-62 10-82 0z" fill="#ff9fb7"/><path d="M42 100l4 50M64 100l-4 50M134 100l4 50M156 100l-4 50" stroke-width="3"/></svg><h3>Cupcakes</h3><p>Say how many, and which flavors you like.</p></li>
+  <li><svg viewBox="0 0 200 160" width="200" height="160" aria-hidden="true" fill="none" stroke="#23336f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70v62c20 14 124 14 144 0V70" fill="#ff9fb7"/><path d="M28 72c0-20 144-20 144 0 0 8-6 20-14 20s-10-10-18-10-8 20-18 20-10-16-20-16-12 20-22 20-8-18-18-18-10 12-18 10S28 82 28 72z" fill="#fff"/><path d="M100 56V30" /><path d="M100 24c-8-8 0-14 0-20 6 6 8 14 0 20z" fill="#ffd24a"/><path d="M10 148h180"/></svg><h3>Cakes</h3><p>Say the occasion and how many slices.</p></li>
+  <li><svg viewBox="0 0 200 160" width="200" height="160" aria-hidden="true" fill="none" stroke="#23336f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 148L50 40h100l16 108z" fill="#fff"/><path d="M50 40l12-22h76l12 22" fill="#a9d4f5"/><path d="M72 18v22M128 18v22" stroke-width="3"/><path d="M66 92c8-8 14 6 22-2s14 6 22-2 14 6 24-2" stroke="#f2557f"/><path d="M62 114h78" stroke-width="3"/></svg><h3>Something else</h3><p>Got an idea for a party? Write it down and ask.</p></li>
+ </ul>
+</section>
+
+<section class="sheet order" id="order">
+ <h2>Write your order</h2>
+ <form id="f" action="mailto:ofotiu@gmail.com" method="get">
+  Hi Olivia! I’d like
+  <select id="what" aria-label="What you’d like"><option>cupcakes</option><option>a cake</option><option>something sweet</option></select>
+  for <input id="occ" aria-label="What it’s for" placeholder="a birthday" autocomplete="off">
+  on <input id="day" type="date" aria-label="Date you need it"><span>.</span>
+  My name is <input id="nm" aria-label="Your name" placeholder="your name" autocomplete="name"><span>.</span>
+  <div class="act"><button class="btn" type="submit">Open this as an email</button><a class="btn two" href="https://www.facebook.com/p/Olivias-Bakery-100072338434420/">Use Facebook instead</a></div>
+ </form>
+ <p class="fine">It opens in your own email app, so you can change anything before you send it to <a href="mailto:ofotiu@gmail.com">ofotiu@gmail.com</a>.</p>
+</section>
+</main>
+<footer><p>Demo preview built for Olivia’s Bakery by Najor Sites — not affiliated until approved.</p><a href="https://www.facebook.com/p/Olivias-Bakery-100072338434420/">Olivia’s Bakery on Facebook</a></footer>
+<nav class="bar" aria-label="Quick contact"><a href="https://www.facebook.com/p/Olivias-Bakery-100072338434420/">Message</a><a href="mailto:ofotiu@gmail.com?subject=Order%20for%20Olivia%E2%80%99s%20Bakery">Email</a></nav>
+<script>
+(function(){
+ var g=document.getElementById('spr'),C=['#23336f','#ffd24a','#2fa88a','#ffffff','#f2557f','#3f8fe0'],NS='http://www.w3.org/2000/svg',n=0;
+ var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // rows of frosting where a sprinkle can land: [y, left, right]
+ var rows=[[92,212,262],[118,200,300],[140,200,306],[188,130,366],[206,136,370],[262,96,400],[284,104,396]];
+ function drop(anim,i){
+  n++;
+  var r=rows[Math.floor(Math.random()*rows.length)],x=r[1]+Math.random()*(r[2]-r[1]),y=r[0]+Math.random()*16-8,a=Math.random()*Math.PI;
+  var l=document.createElementNS(NS,'path');
+  l.setAttribute('d','M'+(x-Math.cos(a)*7)+' '+(y-Math.sin(a)*7)+'L'+(x+Math.cos(a)*7)+' '+(y+Math.sin(a)*7));
+  l.setAttribute('stroke',C[n%C.length]); g.appendChild(l);
+  if(anim&&!still&&l.animate)l.animate([{transform:'translateY(-190px)',opacity:0},{opacity:1,offset:.25},{transform:'none',opacity:1}],{duration:480,delay:i*28,easing:'cubic-bezier(.4,0,.7,1)',fill:'backwards'});
+ }
+ for(var i=0;i<26;i++)drop(true,i);
+ document.querySelector('.cup').addEventListener('click',function(){if(n>=98){g.textContent='';n=0}for(var i=0;i<12;i++)drop(true,i)});
+ document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var v=function(id){return document.getElementById(id).value.trim()},d=v('day');
+  if(d){var p=d.split('-');d=new Date(p[0],p[1]-1,p[2]).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}
+  var b='Hi Olivia!\n\nI’d like '+v('what')+(v('occ')?' for '+v('occ'):'')+(d?' on '+d:'')+'.\n\n'+(v('nm')?'My name is '+v('nm')+'.\n':'');
+  location.href='mailto:ofotiu@gmail.com?subject='+encodeURIComponent('Order for Olivia’s Bakery')+'&body='+encodeURIComponent(b);
+ });
+})();
+</script>
+</body>
+</html>

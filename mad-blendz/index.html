@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MAD BLENDZ Barbershop | West Huron Street, Pontiac, MI</title>
+<meta name="description" content="MAD BLENDZ Barbershop on West Huron Street in Pontiac. Book online or call (248) 574-2526.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cy:#19e3ff;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:#000}
+body{background:#000;color:#f3f6f7;font:400 1.0625rem/1.6 Sora,sans-serif}
+h1,h2,.cell{font-family:"Chakra Petch",sans-serif;font-weight:700;line-height:.95;text-wrap:balance;letter-spacing:-.03em}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--cy);outline-offset:4px}
+::selection{background:var(--cy);color:#000}
+.wrap{width:min(100% - 3rem,1240px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 2rem;font-weight:600;text-decoration:none;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);transition:transform .16s var(--out),background-color .2s}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{clip-path:none}
+.go{background:var(--cy);color:#001417}.wh{background:#fff;color:#000}.dim{background:#262b2d}
+@media(hover:hover){.go:hover{background:#8ff2ff}.wh:hover{background:#d3dadc}.dim:hover{background:#3b4346}}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .narrow{display:none}
+.hero path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hero .led{stroke:#fff;stroke-width:7}.hero .halo{stroke:#cfeef5;stroke-width:24;opacity:.2}
+.hero .off{stroke:#2a3032;stroke-width:5}
+.hero .cy{stroke:var(--cy);stroke-width:8}
+.hero clipPath path{stroke:none;fill:#000}
+.led,.halo{animation:power 1.1s ease-out}.cy{animation:power 1.1s .45s ease-out backwards}
+@keyframes power{from{opacity:0}}
+.hero .wrap{position:relative;padding:4rem 0}
+h1{font-size:clamp(4.2rem,10.6vw,10.4rem);line-height:.8;letter-spacing:-.04em}
+h1 small{display:block;font-size:.3em;line-height:1;letter-spacing:-.02em;margin-top:.6em;font-weight:600}
+.hero p{margin:1.3rem 0 1.6rem;font-size:1.15rem;max-width:21em}
+
+.cuts{padding:clamp(5rem,10vw,9rem) 0;overflow:hidden}
+h2{font-size:clamp(2.4rem,5.4vw,4.8rem)}
+.comb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:3rem auto 0;padding:0 3.2% 13%}
+.cell{position:relative;aspect-ratio:200/174;display:grid;place-items:center;text-align:center;font-size:clamp(1.3rem,2.7vw,2.3rem);width:128%;margin-left:-14%;letter-spacing:-.02em}
+.cell:nth-child(even){transform:translateY(50%)}
+.cell svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cell path{fill:#0b0d0e;stroke:#fff;stroke-width:3.5;stroke-linejoin:round;transition:stroke .25s,fill .25s}
+.cell span{position:relative}
+@media(hover:hover){.cell:hover path{stroke:var(--cy);fill:#03272d}}
+
+.shop{position:relative}
+.shop img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 60%}
+.supply{background:#f3f6f7;color:#000}
+.supply .wrap{padding:clamp(4rem,8vw,7rem) 0;display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem 5rem;align-items:end}
+
+.find .wrap{padding:clamp(5rem,10vw,9rem) 0 clamp(4rem,8vw,7rem)}
+.find h2{font-size:clamp(3rem,9.6vw,9rem);line-height:.86}
+.find p{margin:1.4rem 0 1.8rem;font-size:1.15rem}
+footer{font-size:.875rem;color:#b5bfc2;padding:1.4rem 0 2rem;border-top:3px solid #262b2d}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 2rem}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.bar{display:none}
+@media(min-width:761px) and (max-width:1050px){
+ .hero{display:block;min-height:0}
+ .hero>svg.wide{position:relative;display:block;height:auto;aspect-ratio:1440/860}
+ .hero .wrap{padding:1.5rem 0 1rem}
+ h1{font-size:15vw}
+}
+@media(max-width:760px){
+ .hero{display:block;min-height:0}
+ .hero .wide{display:none}.hero .narrow{display:block;position:relative;height:auto;aspect-ratio:390/392}
+ .hero .led{stroke-width:5}.hero .halo{stroke-width:16}.hero .cy{stroke-width:6}.hero .off{stroke-width:4}
+ .hero .wrap{padding:0 0 2.5rem;margin-top:.2rem}
+ h1{font-size:clamp(3.8rem,20vw,6rem)}
+ .hero p{margin:1rem 0 1.2rem;font-size:1.0625rem}
+ .row .btn{flex:1 1 42%;padding:0 1rem}.row .go,.find .row .btn{flex-basis:100%}
+ .comb{grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px;padding:0 6% 24%;margin-top:2rem}
+ .cell{font-size:1.5rem}
+ .shop img{aspect-ratio:4/3.4;object-position:100% 50%}
+ .supply .wrap{grid-template-columns:1fr}
+ .bar{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;position:fixed;inset:auto 0 0;z-index:9;background:#000;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:2px;border-top:2px solid #fff}
+ .bar .btn{padding:0 .6rem;min-height:50px;font-size:.95rem}
+ body{padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <svg class="wide" viewBox="0 0 1440 860" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Inside MAD BLENDZ: white hexagon lights on a black ceiling above a row of barber chairs">
+  <clipPath id="widec"><path d="M1045 439L950 604L760 604L665 439L760 275L950 275ZM1330 275L1235 439L1045 439L950 275L1045 110L1235 110ZM1330 604L1235 768L1045 768L950 604L1045 439L1235 439ZM1615 110L1520 275L1330 275L1235 110L1330 -55L1520 -55ZM1615 439L1520 604L1330 604L1235 439L1330 275L1520 275ZM1615 768L1520 933L1330 933L1235 768L1330 604L1520 604ZM1330 -55L1235 110L1045 110L950 -55L1045 -219L1235 -219ZM1900 275L1805 439L1615 439L1520 275L1615 110L1805 110ZM1900 604L1805 768L1615 768L1520 604L1615 439L1805 439ZM1045 110L950 275L760 275L665 110L760 -55L950 -55Z"/></clipPath>
+  <image href="img/shop.jpg" x="660" y="-130" width="830" height="1107" preserveAspectRatio="xMidYMid slice" clip-path="url(#widec)"/>
+  <path class="off" d="M760 275L665 439M665 439L475 439M475 439L380 275M380 275L475 110M475 110L665 110M665 110L760 275M760 604L665 768M665 768L475 768M475 768L380 604M380 604L475 439M665 439L760 604M1045 768L950 933M950 933L760 933M760 933L665 768M760 604L950 604M950 604L1045 768M380 604L190 604M190 604L95 439M95 439L190 275M190 275L380 275M760 -55L665 110M475 110L380 -55M380 -55L475 -219M475 -219L665 -219M665 -219L760 -55M475 768L380 933M380 933L190 933M190 933L95 768M95 768L190 604M1330 933L1235 1097M1235 1097L1045 1097M1045 1097L950 933M1045 768L1235 768M1235 768L1330 933M1900 933L1805 1097M1805 1097L1615 1097M1615 1097L1520 933M1520 933L1615 768M1615 768L1805 768M1805 768L1900 933M1900 -55L1805 110M1805 110L1615 110M1615 110L1520 -55M1520 -55L1615 -219M1615 -219L1805 -219M1805 -219L1900 -55M1520 -55L1330 -55M1330 -55L1235 -219M1235 -219L1330 -384M1330 -384L1520 -384M1520 -384L1615 -219"/>
+  <path class="halo" d="M1045 439L950 604M950 604L760 604M760 604L665 439M665 439L760 275M760 275L950 275M950 275L1045 439M1330 275L1235 439M1235 439L1045 439M950 275L1045 110M1045 110L1235 110M1235 110L1330 275M1330 604L1235 768M1235 768L1045 768M1045 768L950 604M1235 439L1330 604M1615 110L1520 275M1520 275L1330 275M1235 110L1330 -55M1330 -55L1520 -55M1520 -55L1615 110M1615 439L1520 604M1520 604L1330 604M1520 275L1615 439M1615 768L1520 933M1520 933L1330 933M1330 933L1235 768M1520 604L1615 768M1045 110L950 -55M950 -55L1045 -219M1045 -219L1235 -219M1235 -219L1330 -55M1900 275L1805 439M1805 439L1615 439M1615 110L1805 110M1805 110L1900 275M1900 604L1805 768M1805 768L1615 768M1805 439L1900 604M760 275L665 110M665 110L760 -55M760 -55L950 -55"/><path class="led" d="M1045 439L950 604M950 604L760 604M760 604L665 439M665 439L760 275M760 275L950 275M950 275L1045 439M1330 275L1235 439M1235 439L1045 439M950 275L1045 110M1045 110L1235 110M1235 110L1330 275M1330 604L1235 768M1235 768L1045 768M1045 768L950 604M1235 439L1330 604M1615 110L1520 275M1520 275L1330 275M1235 110L1330 -55M1330 -55L1520 -55M1520 -55L1615 110M1615 439L1520 604M1520 604L1330 604M1520 275L1615 439M1615 768L1520 933M1520 933L1330 933M1330 933L1235 768M1520 604L1615 768M1045 110L950 -55M950 -55L1045 -219M1045 -219L1235 -219M1235 -219L1330 -55M1900 275L1805 439M1805 439L1615 439M1615 110L1805 110M1805 110L1900 275M1900 604L1805 768M1805 768L1615 768M1805 439L1900 604M760 275L665 110M665 110L760 -55M760 -55L950 -55"/>
+  <path class="cy" d="M1045 439L950 604L760 604L665 439L760 275L950 275Z"/>
+ </svg>
+ <svg class="narrow" viewBox="0 0 390 406" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Inside MAD BLENDZ: white hexagon lights on a black ceiling above a row of barber chairs">
+  <clipPath id="narrowc"><path d="M143 40L91 130L-13 130L-65 40L-13 -50L91 -50ZM299 130L247 220L143 220L91 130L143 40L247 40ZM299 310L247 400L143 400L91 310L143 220L247 220ZM455 40L403 130L299 130L247 40L299 -50L403 -50ZM455 220L403 310L299 310L247 220L299 130L403 130ZM299 -50L247 40L143 40L91 -50L143 -140L247 -140ZM143 220L91 310L-13 310L-65 220L-13 130L91 130Z"/></clipPath>
+  <image href="img/shop.jpg" x="-70" y="-90" width="530" height="707" preserveAspectRatio="xMidYMid slice" clip-path="url(#narrowc)"/>
+  <path class="off" d="M143 400L91 490M91 490L-13 490M-13 490L-65 400M-65 400L-13 310M-13 310L91 310M91 310L143 400M455 400L403 490M403 490L299 490M299 490L247 400M247 400L299 310M299 310L403 310M403 310L455 400"/>
+  <path class="halo" d="M143 40L91 130M91 130L-13 130M-13 130L-65 40M-65 40L-13 -50M-13 -50L91 -50M91 -50L143 40M299 130L247 220M247 220L143 220M143 220L91 130M143 40L247 40M247 40L299 130M299 310L247 400M247 400L143 400M143 400L91 310M91 310L143 220M247 220L299 310M455 40L403 130M403 130L299 130M247 40L299 -50M299 -50L403 -50M403 -50L455 40M455 220L403 310M403 310L299 310M403 130L455 220M91 -50L143 -140M143 -140L247 -140M247 -140L299 -50M91 310L-13 310M-13 310L-65 220M-65 220L-13 130"/><path class="led" d="M143 40L91 130M91 130L-13 130M-13 130L-65 40M-65 40L-13 -50M-13 -50L91 -50M91 -50L143 40M299 130L247 220M247 220L143 220M143 220L91 130M143 40L247 40M247 40L299 130M299 310L247 400M247 400L143 400M143 400L91 310M91 310L143 220M247 220L299 310M455 40L403 130M403 130L299 130M247 40L299 -50M299 -50L403 -50M403 -50L455 40M455 220L403 310M403 310L299 310M403 130L455 220M91 -50L143 -140M143 -140L247 -140M247 -140L299 -50M91 310L-13 310M-13 310L-65 220M-65 220L-13 130"/>
+  <path class="cy" d="M299 310L247 400L143 400L91 310L143 220L247 220Z"/>
+ </svg>
+ <div class="wrap">
+  <h1>MAD<br>BLENDZ<small>Barbershop in Pontiac</small></h1>
+  <p>West Huron Street. 4.9 stars on Google.</p>
+  <div class="row"><a class="btn go" href="https://getsquire.com/booking/book/madblendz-barbershop-pontiac">Book a chair</a><a class="btn wh" href="tel:+12485742526">Call the shop</a><a class="btn dim" href="https://www.google.com/maps/search/?api=1&amp;query=392+West+Huron+Street%2C+Pontiac%2C+MI">Directions</a></div>
+ </div>
+</section>
+
+<section class="cuts">
+ <div class="wrap">
+  <h2>Pick your cut, then pick a time</h2>
+  <div class="comb" role="list">
+   <div class="cell" role="listitem"><svg viewBox="0 0 200 174" aria-hidden="true"><path d="M50 2H150L198 87 150 172H50L2 87Z"/></svg><span>Haircuts</span></div>
+   <div class="cell" role="listitem"><svg viewBox="0 0 200 174" aria-hidden="true"><path d="M50 2H150L198 87 150 172H50L2 87Z"/></svg><span>Fades</span></div>
+   <div class="cell" role="listitem"><svg viewBox="0 0 200 174" aria-hidden="true"><path d="M50 2H150L198 87 150 172H50L2 87Z"/></svg><span>Beard<br>trims</span></div>
+   <div class="cell" role="listitem"><svg viewBox="0 0 200 174" aria-hidden="true"><path d="M50 2H150L198 87 150 172H50L2 87Z"/></svg><span>Line-ups</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="shop"><img src="img/chairs.jpg" width="1200" height="800" loading="lazy" alt="The shop floor: black barber chairs and lit mirrors down both walls"></section>
+
+<section class="supply"><div class="wrap"><h2>Barber supply under the same roof</h2><p>MAD BLENDZ is a barbershop and a barber supply. Looking for something specific? Call and ask if it’s on the shelf: <a style="white-space:nowrap" href="tel:+12485742526">(248) 574-2526</a>.</p></div></section>
+
+<section class="find">
+ <div class="wrap">
+  <h2>392 West Huron Street</h2>
+  <p>Pontiac, Michigan. Call for today’s hours.</p>
+  <div class="row"><a class="btn go" href="https://getsquire.com/booking/book/madblendz-barbershop-pontiac">Book a chair</a><a class="btn wh" href="tel:+12485742526">Call (248) 574-2526</a><a class="btn dim" href="https://www.google.com/maps/search/?api=1&amp;query=392+West+Huron+Street%2C+Pontiac%2C+MI">Get directions</a></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Demo preview built for MAD BLENDZ Barbershop by Najor Sites — not affiliated until approved.</span><a href="https://www.facebook.com/people/MAD-BLENDZ-Barbershop/100095093777272/">MAD BLENDZ on Facebook</a></div></footer>
+<nav class="bar" aria-label="Contact"><a class="btn go" href="https://getsquire.com/booking/book/madblendz-barbershop-pontiac">Book</a><a class="btn wh" href="tel:+12485742526">Call</a><a class="btn dim" href="https://www.google.com/maps/search/?api=1&amp;query=392+West+Huron+Street%2C+Pontiac%2C+MI">Directions</a></nav>
+</body>
+</html>

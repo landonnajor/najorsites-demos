@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>K’s Auto Spa | Car detailing in Novi, MI</title>
+<meta name="description" content="K’s Auto Spa details cars in Novi, Michigan. Call (248) 513-5168.">
+<meta name="theme-color" content="#050b1c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#050b1c;--navy:#0a1736;--paint:#132a5e;--silver:#dde5f1;--mist:#a9b8d3;--chrome:linear-gradient(#fdfeff 0,#cfd8e6 46%,#93a2bb 50%,#d5deeb 78%,#f6f9fd);--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{background:var(--ink);color:var(--silver);font:400 1.0625rem/1.65 Sora,sans-serif}
+h1,h2,.mark{font-family:Michroma,sans-serif;font-weight:400;text-wrap:balance;letter-spacing:-.035em;line-height:1.14}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+::selection{background:#c9d6ec;color:#050b1c}
+.wrap{width:min(100% - 3rem,1200px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.7rem;border-radius:27px;font-weight:600;text-decoration:none;transition:transform .16s var(--out),filter .2s,background-color .2s}
+.btn:active{transform:scale(.97)}
+.chrome{background:var(--chrome);color:#06102a;box-shadow:0 10px 24px rgb(0 0 0/.45)}
+.dark{background:#10214a;box-shadow:inset 0 0 0 1px #5a6f9c}
+@media(hover:hover){.chrome:hover{filter:brightness(1.08)}.dark:hover{background:#1a3370}}
+
+.hero{position:relative;min-height:100svh;overflow:hidden;background:linear-gradient(180deg,#0c1d47 0,#071230 46%,#040918 72%,#071331);display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 0;position:relative}
+.mark{font-size:1.05rem}
+.top a{min-height:44px;display:inline-flex;align-items:center}
+.copy{position:relative;margin-top:clamp(1rem,5vh,3.5rem);display:grid;grid-template-columns:1.5fr 1fr;gap:2rem 4rem;align-items:end}
+h1{font-size:clamp(2.2rem,5.2vw,4.9rem)}
+.copy p{margin-bottom:1.4rem;color:#c8d4e8;max-width:26em}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+.car{position:relative;margin-top:auto;width:100%;height:auto;display:block}
+.glint{stroke-dasharray:170 2400;stroke-dashoffset:170;animation:glint 2.6s .3s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes glint{to{stroke-dashoffset:-1750}}
+
+.work{background:linear-gradient(#071331,var(--navy))}
+.work .wrap{padding:clamp(4rem,9vw,8rem) 0}
+.photo{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:14px;box-shadow:0 30px 70px rgb(0 0 0/.5)}
+.work .cols{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem 5rem;margin-bottom:clamp(2.5rem,5vw,4rem);align-items:end}
+h2{font-size:clamp(1.7rem,3.6vw,3.2rem)}
+.cols p{max-width:34em;color:#c8d4e8}
+
+.list{background:linear-gradient(103deg,#dfe7f2 0,#f7fafd 24%,#b9c6da 50%,#eef3f9 58%,#cdd8e7 100%);color:#081433}
+.list .wrap{padding:clamp(4rem,9vw,7.5rem) 0}
+.list dl{margin-top:2.5rem;display:grid;gap:1.9rem}
+.list dl div{display:grid;grid-template-columns:1fr 1.1fr;gap:.4rem 5rem;align-items:baseline}
+.list dt{font:400 clamp(1.2rem,2.3vw,2rem)/1.2 Michroma,sans-serif;letter-spacing:-.03em}
+.list dd{margin:0;max-width:34em}
+
+.call{position:relative;overflow:hidden;background:linear-gradient(170deg,#173272 0,#0b1b45 38%,#040918 39%,#081536)}
+.call .wrap{padding:clamp(5rem,11vw,9.5rem) 0}
+.call .tel{display:inline-block;font:400 clamp(1.72rem,7.2vw,6.1rem)/1.15 Michroma,sans-serif;letter-spacing:-.06em;text-decoration:none;margin:.7rem 0 1rem;padding:.4rem 0;color:#fff;white-space:nowrap}
+.call p{max-width:34em;margin-bottom:1.6rem;color:#d3ddee}
+footer{font-size:.875rem;color:var(--mist);padding:1.6rem 0 2.2rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 2rem}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.bar{display:none}
+@media(max-width:760px){
+ .hero{min-height:calc(100svh - 74px)}
+ .copy,.work .cols,.list dl div{grid-template-columns:1fr}
+ .copy{margin-top:1.5rem}
+ .row{flex-direction:column}.row .btn{width:100%}
+ .car{width:178%;margin-left:-78%}
+ .photo{width:calc(100% + 3rem);margin:0 -1.5rem;border-radius:0;aspect-ratio:4/3;object-position:40% 50%}
+ .bar{display:grid;grid-template-columns:1.5fr 1fr;position:fixed;inset:auto 0 0;z-index:9;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#071230;box-shadow:0 -1px 0 #3c5081}
+ body{padding-bottom:74px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.glint{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="wrap top"><span class="mark">K’s Auto Spa</span><a href="https://www.facebook.com/people/Ks-Auto-Spa/100069179403171/">Facebook</a></div>
+ <div class="wrap copy">
+  <h1>Car detailing in Novi</h1>
+  <div><p>Inside, outside, or both. Tell K’s what you drive and what shape it’s in.</p>
+  <div class="row"><a class="btn chrome" href="tel:+12485135168">Call (248) 513-5168</a><a class="btn dark" href="mailto:ksautospadetailing@gmail.com">Email K’s</a></div></div>
+ </div>
+ <svg class="car" viewBox="0 0 1440 560" aria-hidden="true">
+  <defs>
+   <linearGradient id="rim" x1="0" x2="1"><stop offset="0" stop-color="#6f86b5" stop-opacity=".15"/><stop offset=".3" stop-color="#dfe9fa"/><stop offset=".55" stop-color="#fff"/><stop offset=".8" stop-color="#c3d1ea"/><stop offset="1" stop-color="#6f86b5" stop-opacity=".2"/></linearGradient>
+   <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4b94"/><stop offset=".42" stop-color="#132a5e"/><stop offset=".47" stop-color="#081536"/><stop offset="1" stop-color="#050c20"/></linearGradient>
+   <linearGradient id="glass" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#b9c9e6" stop-opacity=".75"/><stop offset=".45" stop-color="#3a528a" stop-opacity=".6"/><stop offset=".46" stop-color="#0a1533"/><stop offset="1" stop-color="#050c20"/></linearGradient>
+   <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/></linearGradient>
+   <radialGradient id="pool"><stop offset="0" stop-color="#4d72c4" stop-opacity=".5"/><stop offset="1" stop-color="#4d72c4" stop-opacity="0"/></radialGradient>
+   <filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+   <mask id="mk"><rect x="0" y="0" width="1440" height="440" fill="url(#fade)"/></mask>
+   <g id="auto">
+    <path fill="url(#body)" d="M112 330C112 270 190 232 372 214 476 136 600 92 762 92 914 92 1004 138 1092 208 1226 222 1318 250 1334 306 1340 334 1330 352 1308 354L1192 356A88 88 0 0 0 1018 356L452 356A88 88 0 0 0 278 356L140 354C120 352 112 346 112 330Z"/>
+    <path fill="url(#glass)" d="M452 212C540 152 636 122 742 121L742 212ZM764 121C878 122 954 156 1018 212L764 212Z"/>
+    <path fill="none" stroke="url(#rim)" stroke-width="3.5" d="M112 330C112 270 190 232 372 214 476 136 600 92 762 92 914 92 1004 138 1092 208 1226 222 1318 250 1334 306"/>
+    <path fill="none" stroke="url(#rim)" stroke-width="2" opacity=".75" d="M150 268C480 236 960 232 1312 268"/>
+    <path fill="none" stroke="#8fa6d4" stroke-width="2" opacity=".6" d="M452 356A88 88 0 0 0 278 356M1192 356A88 88 0 0 0 1018 356M470 340C640 334 840 334 1002 340"/>
+    <path fill="#eaf1ff" d="M1262 262C1296 266 1318 276 1326 292 1300 290 1274 280 1262 262Z"/><path fill="#d2343f" d="M122 286C130 270 148 260 172 256 168 272 150 284 122 286Z"/>
+    <g fill="#060c1e"><circle cx="365" cy="362" r="70"/><circle cx="1105" cy="362" r="70"/></g>
+    <g fill="none" stroke="#cdd9ee" stroke-width="3"><circle cx="365" cy="362" r="48"/><circle cx="1105" cy="362" r="48"/></g>
+    <g stroke="#9fb1d2" stroke-width="7" stroke-linecap="round"><path d="M365 362V320M365 362l40-13M365 362l25 34M365 362l-25 34M365 362l-40-13M1105 362V320M1105 362l40-13M1105 362l25 34M1105 362l-25 34M1105 362l-40-13"/></g>
+   </g>
+  </defs>
+  <ellipse cx="720" cy="430" rx="760" ry="90" fill="url(#pool)"/>
+  <g transform="matrix(1 0 0 -1 0 864)" ><g mask="url(#mk)" opacity=".75"><use href="#auto"/></g></g>
+  <use href="#auto"/>
+  <path class="glint" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" filter="url(#soft)" d="M112 330C112 270 190 232 372 214 476 136 600 92 762 92 914 92 1004 138 1092 208 1226 222 1318 250 1334 306"/>
+ </svg>
+</section>
+
+<section class="work">
+ <div class="wrap">
+  <div class="cols"><h2>The inside counts as much as the paint</h2><p>Dash, vents, cup holders, floor mats. You sit in there every day, so it’s a good place to start.</p></div>
+  <img class="photo" src="img/interior.jpg" width="960" height="540" loading="lazy" alt="Clean Jeep interior with the dash lit up, seen from the driver’s seat">
+ </div>
+</section>
+
+<section class="list">
+ <div class="wrap">
+  <h2>What to ask for</h2>
+  <dl>
+   <div><dt>Interior detail</dt><dd>Seats, carpets, mats, dash and glass.</dd></div>
+   <div><dt>Exterior detail</dt><dd>Paint, wheels, trim and windows.</dd></div>
+   <div><dt>Full detail</dt><dd>Both at once. Ask how long to plan for.</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="call">
+ <div class="wrap">
+  <h2>Set up a detail</h2>
+  <a class="tel" href="tel:+12485135168">(248) 513-5168</a>
+  <p>Have the year, make and model handy, and mention pet hair, spills or smells up front. Call for today’s hours and where to bring the car.</p>
+  <div class="row"><a class="btn chrome" href="tel:+12485135168">Call K’s</a><a class="btn dark" href="mailto:ksautospadetailing@gmail.com">Email K’s</a></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Demo preview built for K’s Auto Spa by Najor Sites — not affiliated until approved.</span><a href="https://www.facebook.com/people/Ks-Auto-Spa/100069179403171/">K’s Auto Spa on Facebook</a></div></footer>
+<nav class="bar" aria-label="Contact"><a class="btn chrome" href="tel:+12485135168">Call K’s</a><a class="btn dark" href="mailto:ksautospadetailing@gmail.com">Email</a></nav>
+</body>
+</html>

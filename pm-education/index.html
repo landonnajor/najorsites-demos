@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>PM Education Services, LLC | Ferndale, MI</title>
+<meta name="description" content="Therapy, health education and consulting in Ferndale, Michigan. Call (248) 270-8720.">
+<meta name="theme-color" content="#f3eff1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,350..600,50&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eff1;--card:#fffdfc;--plum:#5a3550;--deep:#3d2237;--mauve:#d8c6d2;--rose:#b98ea6;--rule:#d9d3de;--body:#4a3a46;--out:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,6vw,104px);--tab:54px}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--body);font:400 1.1875rem/1.6 "Source Sans 3",sans-serif;overflow-x:clip}
+::selection{background:var(--plum);color:#fff}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:3px}
+a{color:var(--plum);text-underline-offset:.22em;text-decoration-thickness:1px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;color:var(--deep);letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:8px;background:var(--plum);color:#fff;font-weight:600;text-decoration:none;border:1.5px solid var(--plum);transition:transform .16s var(--out),background-color .2s ease,color .2s ease}
+.btn.alt{background:var(--paper);color:var(--plum)}
+.btn:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--deep);color:#fff}}
+
+/* notebook page */
+.page{--l:44px;position:relative;padding:calc(var(--l)*2) var(--pad) calc(var(--l)*2);padding-left:calc(var(--pad) + clamp(34px,9vw,150px));background:repeating-linear-gradient(transparent 0 calc(var(--l) - 1px),var(--rule) calc(var(--l) - 1px) var(--l))}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--pad) + clamp(10px,5vw,92px));width:1.5px;background:var(--rose)}
+h1{font-size:clamp(3.1rem,8.2vw,7.4rem);line-height:calc(var(--l)*2.6);letter-spacing:-.04em}
+h1 small{display:block;font:400 1.1875rem/var(--l) "Source Sans 3",sans-serif;letter-spacing:0;color:var(--body)}
+.page p{font-family:Fraunces,Georgia,serif;font-size:clamp(1.4rem,2.5vw,2rem);line-height:var(--l);color:var(--plum);margin:var(--l) 0;max-width:30ch}
+
+/* card file */
+.file{background:var(--plum);padding:clamp(56px,8vw,110px) var(--pad) clamp(64px,9vw,130px)}
+.card{position:sticky;top:calc(24px + var(--i)*var(--tab));padding-top:var(--tab);margin-bottom:34px}
+.card:last-child{margin-bottom:0}
+.tab{position:absolute;top:0;left:calc(var(--i)*33.333%);width:33.334%;height:calc(var(--tab) + 1px);background:var(--bg);border-radius:12px 12px 0 0;display:flex;align-items:center;padding:0 22px;font-weight:600;color:var(--deep);font-size:1.05rem;line-height:1.1}
+.card:focus-within{z-index:5}
+.sheet{background:var(--bg);border-radius:12px;padding:clamp(30px,5vw,68px);min-height:370px;display:grid;grid-template-columns:1.1fr 1fr;gap:20px 6vw;align-items:end;box-shadow:0 -8px 24px rgb(40 14 34/.16)}
+.card:first-child .sheet{border-top-left-radius:0}.card:last-child .sheet{border-top-right-radius:0}
+.sheet h2{font-size:clamp(2.7rem,6.6vw,5.8rem);align-self:start;letter-spacing:-.035em}
+.sheet p{max-width:42ch;margin-bottom:14px}
+.sheet a{display:inline-flex;min-height:44px;align-items:center;font-weight:600;color:var(--deep)}
+
+.reach{padding:clamp(60px,9vw,130px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:34px 8vw}
+.reach h2{font-size:clamp(2.3rem,4.6vw,4rem)}
+dl{display:grid;gap:0}
+dl div{display:grid;grid-template-columns:7rem 1fr;gap:12px;align-items:center;min-height:62px;border-bottom:1px solid #c9bccb}
+dt{font-weight:600;color:var(--deep)}dd{overflow-wrap:anywhere}
+dd a{display:inline-flex;align-items:center;min-height:44px}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-left:14px}
+footer{padding:22px var(--pad) 34px;font-size:.98rem;border-top:1px solid #c9bccb}
+.bar{display:none}
+@media(max-width:760px){
+ .page{--l:38px;padding-top:var(--l);padding-bottom:calc(var(--l)*1.5);padding-left:54px;padding-right:20px}
+ .page::before{left:34px}
+ h1{font-size:clamp(2.9rem,14.4vw,4.4rem);line-height:calc(var(--l)*1.5)}
+ .page p{margin:var(--l) 0}
+ .btn{flex:1 1 100%}
+ .file{padding-left:12px;padding-right:12px}
+ .tab{padding:0 10px;justify-content:center;text-align:center;font-size:.98rem}
+ .sheet{grid-template-columns:minmax(0,1fr);min-height:330px;align-content:space-between}
+ .reach{grid-template-columns:minmax(0,1fr)}
+ dl div{grid-template-columns:4.7rem 1fr}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-top:1px solid var(--rose);padding-bottom:env(safe-area-inset-bottom)}
+ .bar a{display:grid;place-items:center;min-height:58px;font-weight:600;text-decoration:none}
+ .bar a:first-child{background:var(--plum);color:#fff}
+ dd{font-size:1.06rem;letter-spacing:-.01em}
+ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media(max-height:640px){.card{position:relative;top:0}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="page">
+ <h1>PM Education Services, LLC<small>Ferndale, Michigan</small></h1>
+ <p>Therapy, health education and consulting.</p>
+ <div class="btns"><a class="btn" href="tel:+12482708720">Call (248) 270-8720</a><a class="btn alt" href="mailto:pmeducationservices@gmail.com">Send an email</a></div>
+</section>
+<section class="file" aria-label="Services">
+ <article class="card" style="--i:0;--bg:#fffdfc"><span class="tab" aria-hidden="true">Therapy</span><div class="sheet"><h2>Therapy</h2><div><p>Call to ask about a first appointment. You can keep it short: what you’d like help with, and the best way to reach you.</p><a href="tel:+12482708720">Call about therapy</a></div></div></article>
+ <article class="card" style="--i:1;--bg:#e6d8e1"><span class="tab" aria-hidden="true">Health Education</span><div class="sheet"><h2>Health Education</h2><div><p>Tell us who it’s for, the topic, and roughly how many people. That’s enough to start.</p><a href="mailto:pmeducationservices@gmail.com?subject=Health%20education">Email about health education</a></div></div></article>
+ <article class="card" style="--i:2;--bg:#cdb3c4"><span class="tab" aria-hidden="true">Consulting</span><div class="sheet"><h2>Consulting</h2><div><p>Send a few lines about your organization and the question you’re working on.</p><a href="mailto:pmeducationservices@gmail.com?subject=Consulting">Email about consulting</a></div></div></article>
+</section>
+<section class="reach">
+ <h2>Not sure which one you need? Call and ask.</h2>
+ <dl>
+  <div><dt>Phone</dt><dd><a href="tel:+12482708720">(248) 270-8720</a></dd></div>
+  <div><dt>Email</dt><dd><a href="mailto:pmeducationservices@gmail.com">pmeducationservices@gmail.com</a></dd></div>
+  <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/PMEducationServices">PMEducationServices</a></dd></div>
+  <div><dt>City</dt><dd>Ferndale, Michigan</dd></div>
+ </dl>
+</section>
+</main>
+<footer>Demo preview built for PM Education Services, LLC by Najor Sites — not affiliated until approved. <a href="https://www.facebook.com/PMEducationServices">Facebook</a></footer>
+<nav class="bar" aria-label="Contact"><a href="tel:+12482708720">Call</a><a href="mailto:pmeducationservices@gmail.com">Email</a></nav>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Johnny’s Family Salon | Hair salon in Rochester Hills, MI</title>
+<meta name="description" content="Johnny’s Family Salon, 1417 N Rochester Rd, Rochester Hills. Call (248) 608-1234.">
+<meta name="theme-color" content="#1d1512">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;700&family=Righteous&display=swap" rel="stylesheet">
+<style>
+:root{--wall:#1d1512;--box:#0f0b09;--red:#ff2a2f;--lit:#fff58c;--white:#fbf6f2;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--wall)}
+body{background:var(--wall);color:var(--white);font:400 1.125rem/1.6 Mulish,sans-serif}
+h1,h2,.big{font-family:Righteous,sans-serif;font-weight:400;line-height:1.04;text-wrap:balance;letter-spacing:-.01em}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:3px solid var(--lit);outline-offset:4px}
+::selection{background:var(--red);color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.6rem;border-radius:8px;font-weight:700;text-decoration:none;transition:transform .16s var(--out),background-color .2s}
+.btn:active{transform:scale(.97)}
+.lit{background:var(--lit);color:#1a1200}.tube{box-shadow:inset 0 0 0 2px var(--red);background:#2a0f0e}
+@media(hover:hover){.lit:hover{background:#fffbd0}.tube:hover{background:#51100f}}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow:hidden;isolation:isolate;padding:1.5rem 0 4rem}
+.hero:before{content:"";position:absolute;z-index:-1;left:50%;top:-12%;width:max(1500px,130vw);height:110%;transform:translateX(-50%);background:radial-gradient(closest-side,rgb(232 24 28/.5),rgb(180 14 18/.2) 48%,transparent)}
+.sign{display:block;width:min(100%,1080px);height:auto;aspect-ratio:1015/322;margin:0 auto;
+ -webkit-mask:linear-gradient(90deg,transparent,#000 15%,#000 78%,transparent 85%),linear-gradient(transparent,#000 17%,#000 82%,transparent);-webkit-mask-composite:source-in;
+ mask:linear-gradient(90deg,transparent,#000 15%,#000 78%,transparent 85%),linear-gradient(transparent,#000 17%,#000 82%,transparent);mask-composite:intersect;
+ animation:on 1.3s ease-out}
+.hero:before{animation:glow 1.5s ease-out}
+@keyframes on{0%{filter:brightness(.25)}35%{filter:brightness(.4)}100%{filter:none}}
+@keyframes glow{0%,30%{opacity:.1}}
+.hero div{width:min(100% - 3rem,860px);margin:1rem auto 0}
+h1{font-size:clamp(2.3rem,5.4vw,4.5rem)}
+.hero p{margin:1rem 0 1.6rem;font-size:1.2rem}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}
+
+.do{background:var(--lit);color:#1a1200;padding:clamp(4.5rem,9vw,8rem) 0}
+.wrap{width:min(100% - 3rem,1160px);margin:0 auto}
+.do .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:3rem 5rem;align-items:center}
+.do h2{font-size:clamp(2.3rem,4.6vw,4rem);margin-bottom:1rem}
+.do p{max-width:30em}
+.do .scis{width:100%;max-width:330px;height:auto;display:block;margin-top:2.5rem}
+.do ul{list-style:none;padding:0}
+.do li{font:400 clamp(2.6rem,7.4vw,6.2rem)/1.12 Righteous,sans-serif;letter-spacing:-.015em}
+.do li:nth-child(2){color:#c20d17}
+
+.visit{padding:clamp(5rem,11vw,9rem) 0}
+.boxsign{background:var(--box);border-radius:10px;padding:clamp(2.2rem,6vw,5rem) clamp(1.4rem,5vw,4.5rem);box-shadow:0 10px 90px 12px rgb(255 30 34/.5),0 2px 22px 3px rgb(255 70 60/.85)}
+.boxsign h2{font-size:clamp(2.7rem,9vw,7.4rem);color:var(--lit);letter-spacing:-.02em}
+.boxsign address{font-style:normal;font-size:1.35rem;margin:.8rem 0 2rem}
+.boxsign .row{justify-content:flex-start}
+.after{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:1.6rem}
+.after a{min-height:44px;display:inline-flex;align-items:center}
+footer{padding:1.5rem 0 2.5rem;font-size:.9rem;color:#d9ccc4}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.25rem 2rem}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.bar{display:none}
+@media(max-width:760px){
+ .hero{min-height:calc(100svh - 72px);padding:0 0 2rem}
+ .sign{width:128%;margin-left:-13%;max-width:none}
+ .hero:before{top:-20%;width:900px;height:100%}
+ .row{flex-direction:column}.row .btn{width:100%}
+ .do .wrap{grid-template-columns:1fr}.do .scis{max-width:220px;margin-top:1.5rem}
+ .bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:9;background:var(--box);padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:9px;border-top:2px solid var(--red)}
+ body{padding-bottom:74px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <img class="sign" src="img/sign.jpg" width="1015" height="322" alt="The lit Johnny’s Family Salon sign at night, with a red glow around it">
+ <div>
+  <h1>Hair for the whole family on North Rochester Road</h1>
+  <p>In Rochester Hills. 4.5 stars on Google.</p>
+  <div class="row"><a class="btn lit" href="tel:+12486081234">Call (248) 608-1234</a><a class="btn tube" href="https://www.google.com/maps/place/Johnny%27s+Family+Salon/@42.6937739,-83.1349343,17z/data=!3m1!4b1!4m6!3m5!1s0x8824e9caed92386b:0x9486ad0c9f663564!8m2!3d42.6937739!4d-83.1349343!16s%2Fg%2F11hhtwb_tx">Get directions</a></div>
+ </div>
+</section>
+
+<section class="do">
+ <div class="wrap">
+  <div>
+   <h2>One salon for everybody at home</h2>
+   <p>It says family on the sign. Call with who’s coming and what each person needs, and ask for times close together.</p>
+   <svg class="scis" viewBox="0 0 330 150" fill="none" stroke="#1a1200" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="46" cy="38" rx="36" ry="25" transform="rotate(18 46 38)"/><ellipse cx="46" cy="112" rx="36" ry="25" transform="rotate(-18 46 112)"/><path d="M80 50 320 116C270 122 210 108 150 84M80 100 320 34C270 28 210 42 150 66"/><circle cx="150" cy="75" r="3" fill="#1a1200"/></svg>
+  </div>
+  <ul><li>Haircuts</li><li>Color</li><li>Styling</li><li>Kids’ cuts</li></ul>
+ </div>
+</section>
+
+<section class="visit">
+ <div class="wrap">
+  <div class="boxsign">
+   <h2>1417 N Rochester Rd</h2>
+   <address>Rochester Hills, MI 48307</address>
+   <div class="row"><a class="btn lit" href="tel:+12486081234">Call the salon</a><a class="btn tube" href="https://www.google.com/maps/place/Johnny%27s+Family+Salon/@42.6937739,-83.1349343,17z/data=!3m1!4b1!4m6!3m5!1s0x8824e9caed92386b:0x9486ad0c9f663564!8m2!3d42.6937739!4d-83.1349343!16s%2Fg%2F11hhtwb_tx">Get directions</a></div>
+   <div class="after"><span style="align-self:center">Call for today’s hours.</span><a href="mailto:sabrinayounan@yahoo.com">Email the salon</a></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Demo preview built for Johnny’s Family Salon by Najor Sites — not affiliated until approved.</span><a href="https://www.facebook.com/p/Johnnys-Family-Salon-100063819102527/">Johnny’s on Facebook</a></div></footer>
+<nav class="bar" aria-label="Contact"><a class="btn lit" href="tel:+12486081234">Call</a><a class="btn tube" href="https://www.google.com/maps/place/Johnny%27s+Family+Salon/@42.6937739,-83.1349343,17z/data=!3m1!4b1!4m6!3m5!1s0x8824e9caed92386b:0x9486ad0c9f663564!8m2!3d42.6937739!4d-83.1349343!16s%2Fg%2F11hhtwb_tx">Directions</a></nav>
+</body>
+</html>

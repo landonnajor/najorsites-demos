@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Troy Green's Painting Service | House painting in Troy</title>
+<meta name="description" content="All aspects of painting, 30 years experience, free quotes.">
+<meta name="theme-color" content="#e2d5bd">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#e2d5bd;--tape:#2f7fc4;--tape-d:#1a5a94;--green:#1f5a3f;--ink:#23231d;--out:cubic-bezier(.23,1,.32,1);--pad:clamp(20px,6vw,96px);--t:clamp(34px,4vw,54px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{color:var(--ink);font:400 1.15rem/1.6 Lora,Georgia,serif;overflow-x:clip;background-color:var(--canvas);background-image:repeating-linear-gradient(0deg,rgb(110 84 44/.09) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgb(255 255 255/.22) 0 1px,transparent 1px 4px)}
+::selection{background:var(--tape-d);color:#fff}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3,.fg{font-family:"Familjen Grotesk",sans-serif;font-weight:700;letter-spacing:-.035em;line-height:.96;text-wrap:balance}
+h2{font-size:clamp(2.5rem,6vw,5rem)}
+/* tape: torn ends, faint crepe ridges */
+.tape{background:repeating-linear-gradient(93deg,rgb(255 255 255/.1) 0 2px,transparent 2px 5px,rgb(0 30 70/.06) 5px 6px,transparent 6px 11px),var(--tape);clip-path:polygon(0 0,calc(100% - 5px) 0,100% 14%,calc(100% - 6px) 27%,calc(100% - 1px) 41%,calc(100% - 7px) 56%,calc(100% - 2px) 70%,calc(100% - 6px) 84%,calc(100% - 1px) 100%,6px 100%,1px 87%,7px 72%,2px 58%,6px 43%,0 29%,5px 15%)}
+.nb{white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--ink);color:#fff;font:600 1.12rem/1 "Familjen Grotesk",sans-serif;text-decoration:none;border:2px solid var(--ink);transition:transform .16s var(--out),background-color .2s ease,color .2s ease}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--green);border-color:var(--green);color:#fff}}
+
+.hero{overflow-x:clip;padding:clamp(24px,3.4vw,48px) var(--pad) clamp(50px,7vw,90px)}
+.top{display:grid;grid-template-columns:1.2fr 1fr;gap:20px 6vw;align-items:end;margin-bottom:clamp(52px,6vw,88px)}
+h1{font-size:clamp(2.7rem,5.3vw,4.7rem)}
+.top p{font-size:1.2rem;margin-bottom:18px;max-width:38ch}
+.wall{position:relative;height:clamp(330px,50vh,520px)}
+.paint{position:absolute;inset:0;background:var(--green);display:flex;align-items:center;justify-content:center;gap:.14em;overflow:hidden;color:var(--canvas);font-size:clamp(7rem,min(26vw,56vh),25rem)}
+.paint b{font:700 1em/.8 "Familjen Grotesk",sans-serif;letter-spacing:-.07em}
+.paint span{font:700 .28em/.86 "Familjen Grotesk",sans-serif;letter-spacing:-.04em}
+.wall .tape{position:absolute}
+.tt,.tb{left:calc(var(--t)*-1.35);right:calc(var(--t)*-1.1);height:var(--t)}
+.tt{top:calc(var(--t)*-.6);transform:rotate(-.5deg)}
+.tb{bottom:calc(var(--t)*-.6);transform:rotate(.4deg);left:calc(var(--t)*-.95);right:calc(var(--t)*-1.4)}
+/* vertical pieces are horizontal tape turned a quarter */
+.tl,.tr{width:calc(clamp(330px,50vh,520px) + var(--t)*2.4);height:var(--t);top:50%;margin-top:calc(var(--t)/-2)}
+.tl{left:calc(var(--t)*-.1);transform:translateX(-50%) rotate(90.5deg)}
+.tr{right:calc(var(--t)*-.1);transform:translateX(50%) rotate(89.4deg)}
+@media(prefers-reduced-motion:no-preference){
+ .paint{animation:roll 1.5s .15s cubic-bezier(.77,0,.175,1) backwards}
+ @keyframes roll{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+}
+.does{padding:clamp(50px,7vw,100px) 0 clamp(50px,8vw,110px)}
+.does h2,.does>p{margin-left:var(--pad);margin-right:var(--pad)}
+.does>p{margin-top:16px;font-size:1.25rem;max-width:44ch}
+.strips{list-style:none;padding:0;margin-top:clamp(30px,4vw,54px);display:grid;gap:clamp(12px,1.4vw,20px);justify-items:start}
+.strips li{--bgc:0;min-height:clamp(60px,7.4vw,104px);display:flex;align-items:center;padding:0 clamp(26px,4vw,60px) 0 calc(var(--pad) + 8px);margin-left:-8px;font:600 clamp(1.5rem,4vw,3.3rem)/1 "Familjen Grotesk",sans-serif;letter-spacing:-.03em;color:#fff;background-color:var(--tape-d)}
+.strips li:nth-child(1){width:74%;transform:rotate(-.35deg)}
+.strips li:nth-child(2){width:57%;transform:rotate(.3deg)}
+.strips li:nth-child(3){width:88%;transform:rotate(-.2deg)}
+.strips li:nth-child(4){width:66%;transform:rotate(.35deg)}
+
+.say{background:var(--green);color:#f5eddc;padding:clamp(56px,8vw,120px) var(--pad)}
+.say :focus-visible{outline-color:#fff}
+.say p{font:600 clamp(2.3rem,6.6vw,6rem)/.98 "Familjen Grotesk",sans-serif;letter-spacing:-.04em;max-width:17ch}
+.say a{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;font-size:1.2rem}
+
+.quote{padding:clamp(56px,8vw,120px) var(--pad);display:grid;grid-template-columns:1fr 1.1fr;gap:28px 7vw}
+.quote ul{padding:0;list-style:none;margin:0 0 28px;font-size:1.3rem;line-height:1.4}
+.quote li{padding:14px 0;border-bottom:1.5px solid rgb(35 35 29/.3)}
+footer{padding:22px var(--pad) 34px;font-size:.96rem;display:flex;flex-wrap:wrap;gap:2px 28px;align-items:center;background:var(--ink);color:#e9dfcb}
+footer a:focus-visible{outline-color:currentColor}
+footer a{display:inline-flex;min-height:44px;align-items:center}
+.bar{display:none}
+@media(max-width:760px){
+ .top,.quote{grid-template-columns:minmax(0,1fr)}
+ .top{margin-bottom:58px}
+ h1{font-size:clamp(2.75rem,13.4vw,4.1rem)}
+ .btn{flex:1 1 100%}
+ .wall{height:250px;margin:0 12px}
+ .tl,.tr{width:calc(250px + var(--t)*2.2)}
+ .paint{font-size:min(27vw,190px)}
+ .strips li{width:auto!important;padding-right:34px}
+ .strips li:nth-child(odd){min-width:84%}.strips li:nth-child(even){min-width:66%}
+ .bar{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1.2fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:var(--tape-d)}
+ .bar a{display:grid;place-items:center;min-height:58px;color:#fff;font:600 1.08rem "Familjen Grotesk",sans-serif;text-decoration:none}
+ .bar a:first-child{background:var(--ink)}
+ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <div class="top">
+  <h1>Troy Green’s Painting Service</h1>
+  <div><p>House painting in Troy. Quotes are free.</p>
+  <div class="btns"><a class="btn" href="mailto:greenman4171@hotmail.com?subject=Free%20painting%20quote">Email for a free quote</a><a class="btn alt" href="https://www.facebook.com/TroyGreensPaintingService">Visit us on Facebook</a></div></div>
+ </div>
+ <div class="wall">
+  <div class="paint" role="img" aria-label="30 years experience"><b>30</b><span>years<br>experience</span></div>
+  <i class="tape tl"></i><i class="tape tr"></i><i class="tape tt"></i><i class="tape tb"></i>
+ </div>
+</section>
+<section class="does">
+ <h2>All aspects of painting</h2>
+ <p>If it’s part of a house and it takes paint, ask about it.</p>
+ <ul class="strips"><li class="tape">Walls and ceilings</li><li class="tape">Trim and doors</li><li class="tape">Outside walls and siding</li><li class="tape">Patching and prep</li></ul>
+</section>
+<section class="say">
+ <p>100% recommend on Facebook <span class="nb">(15 reviews)</span></p>
+ <a href="https://www.facebook.com/TroyGreensPaintingService">See the Facebook page</a>
+</section>
+<section class="quote">
+ <h2>Getting a free quote</h2>
+ <div>
+  <ul><li>Say which rooms, or which sides of the house.</li><li>Attach a few photos, including any cracks or peeling.</li><li>Add your street and the best way to reach you.</li></ul>
+  <div class="btns"><a class="btn" href="mailto:greenman4171@hotmail.com?subject=Free%20painting%20quote">Email for a free quote</a><a class="btn alt" href="https://www.facebook.com/TroyGreensPaintingService">Visit us on Facebook</a></div>
+ </div>
+</section>
+</main>
+<footer><span>Troy Green’s Painting Service, Troy</span><a href="https://www.facebook.com/TroyGreensPaintingService">Facebook</a><span>Demo preview built for Troy Green’s Painting Service by Najor Sites — not affiliated until approved.</span></footer>
+<nav class="bar" aria-label="Contact"><a href="mailto:greenman4171@hotmail.com?subject=Free%20painting%20quote">Free quote</a><a href="https://www.facebook.com/TroyGreensPaintingService">Facebook</a></nav>
+</body>
+</html>
