@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>270 Park Avenue — Interactive 3D Architectural Model</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: rgba(11, 13, 17, 0.78);
+      --bg-obsidian-strong: rgba(10, 12, 16, 0.9);
+      --bronze: #c7a273;
+      --bronze-soft: rgba(199, 162, 115, 0.34);
+      --bronze-hairline: rgba(199, 162, 115, 0.22);
+      --text-primary: #f4f1ea;
+      --text-secondary: rgba(244, 241, 234, 0.68);
+      --text-muted: rgba(244, 241, 234, 0.44);
+      --lot-red: #e8453c;
+      --radius-pill: 999px;
+      --radius-panel: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0d11;
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* Loading overlay */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: #0b0d11;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .loader-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+      letter-spacing: 0.14em;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .loader-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--bronze);
+      text-transform: uppercase;
+    }
+    .loader-bar {
+      width: 160px;
+      height: 1px;
+      background: rgba(255,255,255,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .loader-bar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: var(--bronze);
+      animation: loadslide 1.1s infinite ease-in-out;
+    }
+    @keyframes loadslide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(320%); }
+    }
+
+    /* HUD Glass Base */
+    .glass {
+      background: var(--bg-obsidian);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--bronze-hairline);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Top Left Title Block */
+    .hud-header {
+      position: fixed;
+      top: 20px;
+      left: 22px;
+      z-index: 20;
+      padding: 14px 18px;
+      border-radius: var(--radius-panel);
+      max-width: 340px;
+      pointer-events: auto;
+    }
+    .hud-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 4px;
+    }
+    .hud-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--bronze);
+      box-shadow: 0 0 8px var(--bronze);
+    }
+    .hud-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 27px;
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+    .hud-subtitle {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+    .hud-metrics {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--bronze-hairline);
+      display: flex;
+      gap: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+    }
+    .hud-metrics strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Top Right Controls */
+    .hud-top-right {
+      position: fixed;
+      top: 20px;
+      right: 22px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .top-action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--bronze);
+      background: rgba(199, 162, 115, 0.14);
+    }
+    .icon-btn.active {
+      border-color: var(--bronze);
+      background: rgba(199, 162, 115, 0.22);
+      color: #fff;
+    }
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--bronze);
+      flex-shrink: 0;
+    }
+
+    /* Sun Time-of-Day Control */
+    .sun-pill {
+      padding: 10px 15px;
+      border-radius: var(--radius-panel);
+      width: 268px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sun-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+    }
+    .sun-label {
+      color: var(--bronze);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .sun-time {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    input[type="range"].sun-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #8ab4d8 0%, #f0e3c6 30%, #e8a45c 62%, #5c5a8a 82%, #1d243b 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].sun-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      border: 2px solid var(--bronze);
+      box-shadow: 0 0 10px rgba(199, 162, 115, 0.7);
+      cursor: pointer;
+    }
+    .sun-stops {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .sun-stops button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      cursor: pointer;
+      padding: 1px 2px;
+      transition: color 0.15s ease;
+    }
+    .sun-stops button:hover,
+    .sun-stops button.active {
+      color: var(--bronze);
+    }
+
+    /* Collapsible Right Drawer (Zones & Photos) */
+    .side-drawer {
+      position: fixed;
+      top: 158px;
+      right: 22px;
+      bottom: 88px;
+      width: 318px;
+      z-index: 24;
+      border-radius: var(--radius-panel);
+      background: var(--bg-obsidian-strong);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--bronze-hairline);
+      box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(calc(100% + 36px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    .side-drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--bronze-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .drawer-close {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .drawer-close:hover { color: var(--text-primary); background: rgba(255,255,255,0.06); }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-body::-webkit-scrollbar { width: 4px; }
+    .drawer-body::-webkit-scrollbar-thumb { background: var(--bronze-soft); border-radius: 4px; }
+
+    /* Zone Cards */
+    .zone-card {
+      padding: 12px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.025);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+    }
+    .zone-card:hover {
+      border-color: var(--bronze-soft);
+      background: rgba(199, 162, 115, 0.08);
+    }
+    .zone-card.active {
+      border-color: var(--bronze);
+      background: rgba(199, 162, 115, 0.15);
+    }
+    .zone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .zone-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--bronze);
+      letter-spacing: 0.1em;
+    }
+    .zone-elev {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .zone-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .zone-desc {
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--text-secondary);
+    }
+    .zone-specs {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .spec-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(199, 162, 115, 0.12);
+      color: #e2c7a2;
+    }
+
+    /* Reference Photos */
+    .photo-card {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .photo-card:hover {
+      border-color: var(--bronze);
+      transform: translateY(-1px);
+    }
+    .photo-card img {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      display: block;
+      background: #141821;
+    }
+    .photo-meta {
+      padding: 9px 11px;
+    }
+    .photo-caption {
+      font-size: 11.5px;
+      color: var(--text-primary);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .photo-credit {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(6, 8, 12, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    #lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 10px;
+      border: 1px solid var(--bronze-hairline);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.65);
+    }
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Bottom Floating Camera & Toggle Bar */
+    .hud-bottom {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      max-width: calc(100vw - 28px);
+      padding: 6px 8px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .hud-bottom::-webkit-scrollbar { display: none; }
+
+    .cam-btn {
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cam-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.06);
+    }
+    .cam-btn.active {
+      color: #0b0d11;
+      background: var(--bronze);
+      border-color: var(--bronze);
+      font-weight: 600;
+    }
+    .bar-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--bronze-hairline);
+      margin: 0 5px;
+      flex-shrink: 0;
+    }
+    .toggle-btn {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-secondary);
+      font-family: 'Inter', sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .toggle-btn .pip {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.28);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .toggle-btn.on {
+      color: var(--text-primary);
+      border-color: var(--bronze-soft);
+      background: rgba(199, 162, 115, 0.14);
+    }
+    .toggle-btn.on .pip {
+      background: var(--bronze);
+      box-shadow: 0 0 7px var(--bronze);
+    }
+    .toggle-btn.lot-btn.on {
+      border-color: rgba(232, 69, 60, 0.55);
+      background: rgba(232, 69, 60, 0.14);
+    }
+    .toggle-btn.lot-btn.on .pip {
+      background: var(--lot-red);
+      box-shadow: 0 0 8px var(--lot-red);
+    }
+
+    /* Orbit Hint */
+    .orbit-hint {
+      position: fixed;
+      bottom: 28px;
+      left: 22px;
+      z-index: 15;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .orbit-hint.faded { opacity: 0.48; }
+
+    /* Site Plan Projected Labels */
+    #plan-labels {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #plan-labels.visible { opacity: 1; }
+    .street-label {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.88);
+      background: rgba(11, 13, 17, 0.72);
+      border: 1px solid var(--bronze-hairline);
+      padding: 4px 9px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .street-label.lot-badge {
+      color: #ff9c96;
+      border-color: rgba(232, 69, 60, 0.55);
+      background: rgba(24, 10, 10, 0.82);
+    }
+
+    @media (max-width: 900px) {
+      .hud-header {
+        top: 12px;
+        left: 12px;
+        padding: 10px 13px;
+        max-width: 215px;
+      }
+      .hud-title { font-size: 20px; }
+      .hud-subtitle { font-size: 10.5px; }
+      .hud-metrics { display: none; }
+      .hud-top-right {
+        top: 12px;
+        right: 12px;
+      }
+      .sun-pill { width: 210px; padding: 8px 11px; }
+      .side-drawer {
+        top: auto;
+        bottom: 78px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-height: 52vh;
+      }
+      .orbit-hint { display: none; }
+      .hud-bottom { bottom: 12px; }
+      .cam-btn { padding: 7px 11px; font-size: 11px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-title">270 PARK AVENUE</div>
+    <div class="loader-sub">Loading Architectural Model</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <!-- Projected Site Plan Labels -->
+  <div id="plan-labels">
+    <div class="street-label" id="lbl-park">PARK AVENUE</div>
+    <div class="street-label" id="lbl-madison">MADISON AVENUE</div>
+    <div class="street-label" id="lbl-48">E 48TH STREET</div>
+    <div class="street-label" id="lbl-47">E 47TH STREET</div>
+    <div class="street-label lot-badge" id="lbl-lot">400' × 200' FULL BLOCK · 80,000 SQ FT LOT</div>
+  </div>
+
+  <!-- Top Left Architectural Header -->
+  <header class="hud-header glass">
+    <div class="hud-eyebrow">
+      <span class="hud-dot"></span>
+      <span>Interactive 3D Model · Midtown Manhattan</span>
+    </div>
+    <h1 class="hud-title">270 Park Avenue</h1>
+    <p class="hud-subtitle">JPMorgan Chase Global HQ · Foster + Partners</p>
+    <div class="hud-metrics">
+      <span><strong>1,388 ft</strong> Height</span>
+      <span><strong>60</strong> Stories</span>
+      <span><strong>2.5M</strong> Sq Ft</span>
+    </div>
+  </header>
+
+  <!-- Top Right Controls -->
+  <div class="hud-top-right">
+    <div class="top-action-row">
+      <button class="icon-btn glass" id="btn-zones" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        Zones
+      </button>
+      <button class="icon-btn glass" id="btn-photos" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+        Photos
+      </button>
+    </div>
+
+    <div class="sun-pill glass">
+      <div class="sun-header">
+        <span class="sun-label">Solar Study</span>
+        <span class="sun-time" id="sun-time-readout">17:30 · Golden Hour</span>
+      </div>
+      <input type="range" class="sun-slider" id="sun-slider" min="7" max="22" step="0.05" value="17.5" aria-label="Time of day" />
+      <div class="sun-stops">
+        <button data-hour="7.5">Morning</button>
+        <button data-hour="12.5">Noon</button>
+        <button data-hour="17.5" class="active">Golden</button>
+        <button data-hour="19.5">Dusk</button>
+        <button data-hour="21.5">Night</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible Zone Explorer Drawer -->
+  <aside class="side-drawer" id="drawer-zones" aria-label="Architectural Zones">
+    <div class="drawer-head">
+      <span class="drawer-title">Architectural Tiers &amp; Zones</span>
+      <button class="drawer-close" data-close="drawer-zones" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="zone-list"></div>
+  </aside>
+
+  <!-- Collapsible Reference Photos Drawer -->
+  <aside class="side-drawer" id="drawer-photos" aria-label="Reference Photographs">
+    <div class="drawer-head">
+      <span class="drawer-title">Completed Building Reference</span>
+      <button class="drawer-close" data-close="drawer-photos" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body" id="photo-list"></div>
+  </aside>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="270 Park Avenue Reference Photograph" />
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button class="icon-btn glass" id="lightbox-close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Floating Camera Presets & Toggles -->
+  <nav class="hud-bottom glass" aria-label="Camera presets and scene toggles">
+    <button class="cam-btn active" data-cam="arrival">Park Ave Arrival</button>
+    <button class="cam-btn" data-cam="plaza">Fan-Column Plaza</button>
+    <button class="cam-btn" data-cam="diagrid">Diagrid Elevation</button>
+    <button class="cam-btn" data-cam="crown">Crown &amp; Setbacks</button>
+    <button class="cam-btn" data-cam="plan">Site Plan</button>
+    <span class="bar-divider"></span>
+    <button class="toggle-btn on" id="toggle-context">
+      <span class="pip"></span>Trees &amp; Context
+    </button>
+    <button class="toggle-btn lot-btn on" id="toggle-lot">
+      <span class="pip"></span>Lot Line
+    </button>
+  </nav>
+
+  <div class="orbit-hint" id="orbit-hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    // =========================================================================
+    // DATA: Verified Architectural Specs & Reference Photographs
+    // =========================================================================
+    const ZONES = [
+      {
+        id: 'plaza',
+        num: '01',
+        name: 'Public Plaza & Fan Columns',
+        elev: '0 – 80 ft · Ground',
+        desc: '24 tapered bronze-clad structural fan columns splay from 6 perimeter pivot clusters, lifting the tower 80 feet above an expansive travertine public plaza with Maya Lin’s granite wall A Parallel Nature.',
+        specs: ['24 Fan Columns', '80 ft Lobby', '2.5× Public Space'],
+        yRange: [0, 8.2],
+        size: [39.0, 18.8],
+        camPos: [38, 12, 30],
+        camTarget: [0, 6.5, 0]
+      },
+      {
+        id: 'trading',
+        num: '02',
+        name: 'Trading Floors & Podium',
+        elev: '80 – 340 ft · Fl 3–14',
+        desc: 'Massive column-free trading floors suspended above a deep cantilevered bronze transfer truss, wrapped in diamond-braced structural steel and low-iron curtain wall glass.',
+        specs: ['Column-Free Plates', 'Bronze Transfer Truss', 'Diagrid Frame'],
+        yRange: [8.0, 34.0],
+        size: [38.8, 18.6],
+        camPos: [58, 30, 44],
+        camTarget: [0, 22, 0]
+      },
+      {
+        id: 'midrise',
+        num: '03',
+        name: 'Mid-Rise Office Tiers',
+        elev: '340 – 920 ft · Fl 15–41',
+        desc: 'Symmetrical stepped setbacks taper east–west from Park to Madison Avenue in a modern Neo-Art Deco profile, engineered for 100% all-electric net-zero operational energy.',
+        specs: ['Symmetrical Setbacks', 'All-Electric Net-Zero', '15,000 Capacity'],
+        yRange: [34.0, 92.0],
+        size: [32.8, 16.8],
+        camPos: [68, 72, 58],
+        camTarget: [0, 64, 0]
+      },
+      {
+        id: 'exchange',
+        num: '04',
+        name: 'The Exchange & Sky Lobby',
+        elev: '920 – 1,180 ft · Fl 42–53',
+        desc: 'Double-height panoramic sky lobby, dining hall, and client conference hub anchoring the upper setback tier with sweeping views across Midtown Manhattan.',
+        specs: ['Double-Height Hub', 'Conference Center', 'Wellness & Dining'],
+        yRange: [92.0, 118.0],
+        size: [20.8, 13.6],
+        camPos: [50, 108, 42],
+        camTarget: [0, 102, 0]
+      },
+      {
+        id: 'crown',
+        num: '05',
+        name: 'Executive Tower & Crown',
+        elev: '1,180 – 1,388 ft · Fl 54–60',
+        desc: 'Slender champagne-bronze finned pinnacle reaching 1,388 feet (NYC’s 6th-tallest tower), illuminated at dusk by Leo Villareal’s 181,200-panel light artwork Celestial Passage.',
+        specs: ['1,388 ft / 423 m', '6th-Tallest NYC', 'Celestial Passage'],
+        yRange: [118.0, 138.8],
+        size: [15.2, 12.0],
+        camPos: [44, 138, 40],
+        camTarget: [0, 126, 0]
+      }
+    ];
+
+    const REFERENCE_PHOTOS = [
+      {
+        url: 'https://archello.s3.eu-central-1.amazonaws.com/images/2025/10/23/foster---partners-jpmorganchase---s-headquarters-offices-archello.1761252071.6886.jpg',
+        caption: 'Stepped Bronze & Glass Silhouette — Park Avenue',
+        credit: 'Foster + Partners / Archello (Completed Oct 2025)'
+      },
+      {
+        url: 'https://cdn.mos.cms.futurecdn.net/Z2ACWSMhmDQiHPw9PiiAQ4-2000-80.jpg',
+        caption: '270 Park Avenue — Midtown Skyline & Diagrid Facade',
+        credit: 'Wallpaper* / Foster + Partners'
+      },
+      {
+        url: 'https://www.architecturalrecord.com/ext/resources/Issues/2025/11-November/270-Park-Avenue-01.jpg?height=635&t=1761080994&width=1200',
+        caption: 'Elevated Fan-Column Base & Canted Lobby Entrance',
+        credit: 'Architectural Record / Nigel Young · Foster + Partners'
+      },
+      {
+        url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/270_Park_Avenue_Photomontage_%28cropped%29.jpg/960px-270_Park_Avenue_Photomontage_%28cropped%29.jpg',
+        caption: 'Architectural Elevation — Symmetrical Setbacks',
+        credit: 'Wikimedia Commons'
+      }
+    ];
+
+    const CAMERA_PRESETS = {
+      arrival: { pos: [142, 74, 152], target: [0, 67, 0] },
+      plaza:   { pos: [26, 9.5, 28],  target: [0, 8.5, 0] },
+      diagrid: { pos: [0, 68, 155],   target: [0, 68, 0] },
+      crown:   { pos: [52, 146, 52],  target: [0, 114, 0] },
+      plan:    { pos: [0, 245, 0.5],  target: [0, 0, 0] }
+    };
+
+    // =========================================================================
+    // RENDERER, SCENE, CAMERA & CONTROLS
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x1a1d26, 0.00115);
+
+    // Subtle crisp metallic reflections via RoomEnvironment
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    scene.environmentIntensity = 0.72;
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.5, 1200);
+    camera.position.set(...CAMERA_PRESETS.arrival.pos);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(...CAMERA_PRESETS.arrival.target);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.492;
+    controls.minDistance = 16;
+    controls.maxDistance = 320;
+    controls.panSpeed = 0.8;
+    controls.rotateSpeed = 0.72;
+    controls.update();
+
+    // =========================================================================
+    // PROCEDURAL ARCHITECTURAL TEXTURES (Glass, Bronze, Travertine Plaza)
+    // =========================================================================
+    function createCurtainWallTextures() {
+      const w = 512, h = 512;
+      const colorCanvas = document.createElement('canvas');
+      colorCanvas.width = w; colorCanvas.height = h;
+      const cctx = colorCanvas.getContext('2d');
+
+      const emissiveCanvas = document.createElement('canvas');
+      emissiveCanvas.width = w; emissiveCanvas.height = h;
+      const ectx = emissiveCanvas.getContext('2d');
+
+      const roughCanvas = document.createElement('canvas');
+      roughCanvas.width = w; roughCanvas.height = h;
+      const rctx = roughCanvas.getContext('2d');
+
+      // Base deep architectural low-iron glass tint
+      cctx.fillStyle = '#1c2836';
+      cctx.fillRect(0, 0, w, h);
+      ectx.fillStyle = '#000000';
+      ectx.fillRect(0, 0, w, h);
+      rctx.fillStyle = '#1b1b1b'; // crisp reflective glass
+      rctx.fillRect(0, 0, w, h);
+
+      const floors = 8;
+      const cols = 12;
+      const fh = h / floors;
+      const cw = w / cols;
+
+      // Deterministic pseudo-random for realistic lit office patterns
+      let seed = 270;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
+
+      for (let f = 0; f < floors; f++) {
+        const y = f * fh;
+        // Interior ceiling & floor depth gradient
+        const grad = cctx.createLinearGradient(0, y, 0, y + fh);
+        grad.addColorStop(0, '#18222e');
+        grad.addColorStop(0.28, '#28394c');
+        grad.addColorStop(0.75, '#1d2b3b');
+        grad.addColorStop(1, '#121820');
+        cctx.fillStyle = grad;
+        cctx.fillRect(0, y, w, fh);
+
+        // Warm lit interior office bays
+        const floorActive = rand() > 0.22;
+        for (let c = 0; c < cols; c++) {
+          const x = c * cw;
+          if (floorActive && rand() > 0.34) {
+            const warmth = 0.45 + rand() * 0.55;
+            const eGrad = ectx.createLinearGradient(0, y + 6, 0, y + fh - 10);
+            eGrad.addColorStop(0, `rgba(255, 224, 172, ${(warmth * 0.92).toFixed(2)})`);
+            eGrad.addColorStop(0.55, `rgba(242, 196, 128, ${(warmth * 0.58).toFixed(2)})`);
+            eGrad.addColorStop(1, 'rgba(180, 120, 60, 0.08)');
+            ectx.fillStyle = eGrad;
+            ectx.fillRect(x + 3, y + 5, cw - 6, fh - 14);
+          }
+          // Vertical fine bronze mullion
+          cctx.fillStyle = '#5a4734';
+          cctx.fillRect(x, y, 2.5, fh);
+          rctx.fillStyle = '#666666';
+          rctx.fillRect(x, y, 2.5, fh);
+        }
+
+        // Floor slab spandrel band
+        cctx.fillStyle = '#33281d';
+        cctx.fillRect(0, y + fh - 9, w, 9);
+        ectx.fillStyle = '#000000';
+        ectx.fillRect(0, y + fh - 10, w, 10);
+        rctx.fillStyle = '#7a7a7a';
+        rctx.fillRect(0, y + fh - 9, w, 9);
+      }
+
+      const map = new THREE.CanvasTexture(colorCanvas);
+      map.colorSpace = THREE.SRGBColorSpace;
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      map.anisotropy = 8;
+
+      const emissiveMap = new THREE.CanvasTexture(emissiveCanvas);
+      emissiveMap.colorSpace = THREE.SRGBColorSpace;
+      emissiveMap.wrapS = emissiveMap.wrapT = THREE.RepeatWrapping;
+      emissiveMap.anisotropy = 8;
+
+      const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+      roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+
+      return { map, emissiveMap, roughnessMap };
+    }
+
+    function createPlazaTexture() {
+      const s = 512;
+      const canvas = document.createElement('canvas');
+      canvas.width = s; canvas.height = s;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#cfc7ba';
+      ctx.fillRect(0, 0, s, s);
+      // Travertine architectural paving grid
+      const step = 32;
+      for (let y = 0; y < s; y += step) {
+        for (let x = 0; x < s; x += step) {
+          const v = ((x * 7 + y * 13) % 11) - 5;
+          ctx.fillStyle = `rgb(${206 + v}, ${198 + v}, ${185 + v})`;
+          ctx.fillRect(x + 1, y + 1, step - 2, step - 2);
+        }
+      }
+      ctx.strokeStyle = 'rgba(90, 82, 72, 0.25)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= s; i += step) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, s); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(s, i); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 2);
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    const curtainTex = createCurtainWallTextures();
+    const plazaTex = createPlazaTexture();
+
+    // =========================================================================
+    // ARCHITECTURAL MATERIALS
+    // =========================================================================
+    const matBronze = new THREE.MeshStandardMaterial({
+      color: 0xb68f63,
+      metalness: 0.84,
+      roughness: 0.28
+    });
+
+    const matBronzeDark = new THREE.MeshStandardMaterial({
+      color: 0x6f553b,
+      metalness: 0.82,
+      roughness: 0.36
+    });
+
+    const matBronzeBright = new THREE.MeshStandardMaterial({
+      color: 0xd8b589,
+      metalness: 0.88,
+      roughness: 0.22
+    });
+
+    const matGlassBase = new THREE.MeshPhysicalMaterial({
+      map: curtainTex.map,
+      emissive: new THREE.Color(0xffcf87),
+      emissiveMap: curtainTex.emissiveMap,
+      emissiveIntensity: 0.45,
+      roughnessMap: curtainTex.roughnessMap,
+      roughness: 0.16,
+      metalness: 0.22,
+      reflectivity: 0.9,
+      clearcoat: 0.65,
+      clearcoatRoughness: 0.12
+    });
+
+    const matLobbyGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x223244,
+      transparent: true,
+      opacity: 0.42,
+      roughness: 0.08,
+      metalness: 0.15,
+      clearcoat: 1.0
+    });
+
+    const matTravertine = new THREE.MeshStandardMaterial({
+      map: plazaTex,
+      roughness: 0.72,
+      metalness: 0.04
+    });
+
+    const matGranite = new THREE.MeshStandardMaterial({
+      color: 0x45474d,
+      roughness: 0.78,
+      metalness: 0.08
+    });
+
+    const matAsphalt = new THREE.MeshStandardMaterial({
+      color: 0x252830,
+      roughness: 0.92,
+      metalness: 0.02
+    });
+
+    const matSidewalk = new THREE.MeshStandardMaterial({
+      color: 0x6f6c66,
+      roughness: 0.85,
+      metalness: 0.04
+    });
+
+    const matContextBuilding = new THREE.MeshStandardMaterial({
+      color: 0x353b46,
+      roughness: 0.88,
+      metalness: 0.08
+    });
+
+    const matContextEdge = new THREE.LineBasicMaterial({
+      color: 0x7b8494,
+      transparent: true,
+      opacity: 0.24
+    });
+
+    const matWarmGlow = new THREE.MeshStandardMaterial({
+      color: 0xfff0d4,
+      emissive: new THREE.Color(0xffc978),
+      emissiveIntensity: 1.2,
+      roughness: 0.3
+    });
+
+    const matCrownLight = new THREE.MeshStandardMaterial({
+      color: 0xfff4de,
+      emissive: new THREE.Color(0xffd794),
+      emissiveIntensity: 0.9,
+      roughness: 0.25
+    });
+
+    // =========================================================================
+    // PROCEDURAL SKY DOME SHADER (Smooth Morning -> Golden Hour -> Dusk -> Night)
+    // =========================================================================
+    const skyUniforms = {
+      topColor: { value: new THREE.Color(0x16243d) },
+      horizonColor: { value: new THREE.Color(0xd98a54) },
+      bottomColor: { value: new THREE.Color(0x1b1d24) },
+      sunDir: { value: new THREE.Vector3(0.6, 0.2, 0.4).normalize() },
+      sunColor: { value: new THREE.Color(0xffcf88) },
+      sunGlow: { value: 0.6 }
+    };
+
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide,
+      depthWrite: false,
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 topColor;
+        uniform vec3 horizonColor;
+        uniform vec3 bottomColor;
+        uniform vec3 sunDir;
+        uniform vec3 sunColor;
+        uniform float sunGlow;
+        varying vec3 vWorldPos;
+        void main() {
+          vec3 dir = normalize(vWorldPos);
+          float h = dir.y;
+          vec3 col = h >= 0.0
+            ? mix(horizonColor, topColor, pow(clamp(h, 0.0, 1.0), 0.55))
+            : mix(horizonColor, bottomColor, pow(clamp(-h * 3.0, 0.0, 1.0), 0.7));
+          float sd = max(dot(dir, normalize(sunDir)), 0.0);
+          col += sunColor * pow(sd, 12.0) * 0.42 * sunGlow;
+          col += sunColor * pow(sd, 180.0) * 0.9 * sunGlow;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    scene.add(new THREE.Mesh(new THREE.SphereGeometry(560, 32, 20), skyMat));
+
+    // =========================================================================
+    // LIGHTING RIG
+    // =========================================================================
+    const hemiLight = new THREE.HemisphereLight(0xcfe0ff, 0x3b352e, 0.6);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xffcb8c, 2.8);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 20;
+    sunLight.shadow.camera.far = 420;
+    const d = 135;
+    sunLight.shadow.camera.left = -d;
+    sunLight.shadow.camera.right = d;
+    sunLight.shadow.camera.top = d;
+    sunLight.shadow.camera.bottom = -d;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    const rimLight = new THREE.DirectionalLight(0x88b0e8, 0.55);
+    rimLight.position.set(-90, 80, -70);
+    scene.add(rimLight);
+
+    // Warm lobby interior point light
+    const lobbyLight = new THREE.PointLight(0xffcf88, 22, 42, 1.4);
+    lobbyLight.position.set(0, 4.5, 0);
+    scene.add(lobbyLight);
+
+    // =========================================================================
+    // HERO MODEL: 270 PARK AVENUE (FOSTER + PARTNERS)
+    // Scale: 1 unit = 10 feet | Block = 40 (E-W) x 20 (N-S) | Height = 138.8
+    // =========================================================================
+    const towerGroup = new THREE.Group();
+    scene.add(towerGroup);
+
+    // Helper: create tapered structural bronze strut between two 3D points
+    function createBronzeStrut(p1, p2, rBottom, rTop, mat = matBronze) {
+      const dir = new THREE.Vector3().subVectors(p2, p1);
+      const len = dir.length();
+      const geo = new THREE.CylinderGeometry(rTop, rBottom, len, 10);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.copy(p1).add(p2).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      return mesh;
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. GROUND PLAZA, MAYA LIN GRANITE WALL & GRAND LOBBY ATRIUM (y = 0..8)
+    // -------------------------------------------------------------------------
+    const plazaDeck = new THREE.Mesh(new THREE.BoxGeometry(40, 0.45, 20), matTravertine);
+    plazaDeck.position.set(0, 0.225, 0);
+    plazaDeck.receiveShadow = true;
+    towerGroup.add(plazaDeck);
+
+    // Granite curb around full 400' x 200' block
+    const curb = new THREE.Mesh(new THREE.BoxGeometry(40.5, 0.22, 20.5), matGranite);
+    curb.position.set(0, 0.11, 0);
+    curb.receiveShadow = true;
+    towerGroup.add(curb);
+
+    // Maya Lin "A Parallel Nature" sculpted granite walls on Madison Ave (-X) plaza
+    const linWallGeo = new THREE.BoxGeometry(0.45, 2.8, 5.2);
+    const linWall1 = new THREE.Mesh(linWallGeo, matGranite);
+    linWall1.position.set(-18.2, 1.85, -4.4);
+    linWall1.castShadow = true;
+    towerGroup.add(linWall1);
+    const linWall2 = new THREE.Mesh(linWallGeo, matGranite);
+    linWall2.position.set(-18.2, 1.85, 4.4);
+    linWall2.castShadow = true;
+    towerGroup.add(linWall2);
+
+    // Reflecting water strips at base of Maya Lin's walls
+    const waterMat = new THREE.MeshPhysicalMaterial({ color: 0x1d3448, roughness: 0.05, metalness: 0.1, clearcoat: 1.0 });
+    const water1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 5.4), waterMat);
+    water1.position.set(-17.4, 0.48, -4.4);
+    towerGroup.add(water1);
+    const water2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.08, 5.4), waterMat);
+    water2.position.set(-17.4, 0.48, 4.4);
+    towerGroup.add(water2);
+
+    // Recessed Grand Lobby Atrium (clear glass + twin bronze elevator cores + travertine interior)
+    const lobbyGlass = new THREE.Mesh(new THREE.BoxGeometry(27.5, 7.6, 11.4), matLobbyGlass);
+    lobbyGlass.position.set(0, 4.2, 0);
+    towerGroup.add(lobbyGlass);
+
+    // Twin fluted travertine & bronze elevator cores inside the lobby
+    const coreGeo = new THREE.BoxGeometry(6.8, 7.5, 3.2);
+    const coreN = new THREE.Mesh(coreGeo, matTravertine);
+    coreN.position.set(-1.5, 4.15, -3.2);
+    towerGroup.add(coreN);
+    const coreS = new THREE.Mesh(coreGeo, matTravertine);
+    coreS.position.set(-1.5, 4.15, 3.2);
+    towerGroup.add(coreS);
+
+    // Lobby interior warm travertine floor glow & 4 pairs of 50-ft interior V-columns
+    for (const x of [-10, -3.3, 3.3, 10]) {
+      towerGroup.add(createBronzeStrut(new THREE.Vector3(x, 0.45, -1.6), new THREE.Vector3(x - 1.5, 7.9, -4.6), 0.22, 0.18, matBronzeDark));
+      towerGroup.add(createBronzeStrut(new THREE.Vector3(x, 0.45, 1.6), new THREE.Vector3(x - 1.5, 7.9, 4.6), 0.22, 0.18, matBronzeDark));
+    }
+
+    // Overhanging podium dark-bronze soffit + circular Breuer-style recessed plaza lights
+    const soffit = new THREE.Mesh(new THREE.BoxGeometry(38.4, 0.35, 18.2), matBronzeDark);
+    soffit.position.set(0, 7.95, 0);
+    soffit.receiveShadow = true;
+    towerGroup.add(soffit);
+
+    const lightDiscGeo = new THREE.CylinderGeometry(0.28, 0.28, 0.08, 12);
+    for (let x = -16.5; x <= 16.5; x += 3.3) {
+      for (const z of [-7.6, 7.6]) {
+        const disc = new THREE.Mesh(lightDiscGeo, matWarmGlow);
+        disc.position.set(x, 7.75, z);
+        towerGroup.add(disc);
+      }
+    }
+    for (const x of [-17.4, 17.4]) {
+      for (let z = -6; z <= 6; z += 3.0) {
+        const disc = new THREE.Mesh(lightDiscGeo, matWarmGlow);
+        disc.position.set(x, 7.75, z);
+        towerGroup.add(disc);
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. 24 TAPERED BRONZE FAN COLUMNS (6 Perimeter Pivot Clusters × 4 Struts)
+    // -------------------------------------------------------------------------
+    const pivotXs = [-11.8, 0, 11.8];
+    const pivotZs = [-8.75, 8.75];
+    const pedestalGeo = new THREE.BoxGeometry(1.9, 0.75, 1.6);
+
+    for (const pz of pivotZs) {
+      const signZ = Math.sign(pz);
+      for (const px of pivotXs) {
+        // Heavy granite & bronze structural pivot pedestal
+        const ped = new THREE.Mesh(pedestalGeo, matGranite);
+        ped.position.set(px, 0.8, pz);
+        ped.castShadow = true;
+        ped.receiveShadow = true;
+        towerGroup.add(ped);
+
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.32, 1.25), matBronzeDark);
+        cap.position.set(px, 1.28, pz);
+        towerGroup.add(cap);
+
+        const basePt = new THREE.Vector3(px, 1.25, pz);
+        // 4 splayed fan struts per cluster (6 clusters × 4 = 24 fan columns!)
+        const fanTargets = [
+          new THREE.Vector3(px - 5.4, 8.15, signZ * 9.05),
+          new THREE.Vector3(px - 1.9, 8.15, signZ * 9.05),
+          new THREE.Vector3(px + 1.9, 8.15, signZ * 9.05),
+          new THREE.Vector3(px + 5.4, 8.15, signZ * 9.05)
+        ];
+        for (const tp of fanTargets) {
+          towerGroup.add(createBronzeStrut(basePt, tp, 0.38, 0.28, matBronze));
+        }
+      }
+    }
+
+    // Iconic canted Park Ave (+X) & Madison Ave (-X) end-frame diagonal braces
+    for (const signX of [-1, 1]) {
+      const pedEnd = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.75, 2.2), matGranite);
+      pedEnd.position.set(signX * 16.5, 0.8, 0);
+      pedEnd.castShadow = true;
+      towerGroup.add(pedEnd);
+      const baseEnd = new THREE.Vector3(signX * 16.5, 1.2, 0);
+      for (const tz of [-7.8, -2.8, 2.8, 7.8]) {
+        towerGroup.add(createBronzeStrut(baseEnd, new THREE.Vector3(signX * 19.1, 8.15, tz), 0.34, 0.25, matBronze));
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. FIVE STEPPED CANTILEVERED TIERS + BRONZE DIAGRID EXOSKELETON
+    // -------------------------------------------------------------------------
+    const TIER_DEFS = [
+      { id: 'trading',  y0: 8.0,   y1: 34.0,  w: 38.4, d: 18.2, diagRows: 2, diagColsX: 6, diagColsZ: 3, hasBelt: true },
+      { id: 'midrise1', y0: 34.0,  y1: 64.0,  w: 32.4, d: 16.4, diagRows: 2, diagColsX: 5, diagColsZ: 3, hasBelt: true },
+      { id: 'midrise2', y0: 64.0,  y1: 92.0,  w: 26.4, d: 14.8, diagRows: 2, diagColsX: 4, diagColsZ: 2, hasBelt: true },
+      { id: 'exchange', y0: 92.0,  y1: 118.0, w: 20.4, d: 13.2, diagRows: 2, diagColsX: 3, diagColsZ: 2, hasBelt: true, skyLobby: true },
+      { id: 'exec',     y0: 118.0, y1: 130.6, w: 14.8, d: 11.6, diagRows: 1, diagColsX: 2, diagColsZ: 2, hasBelt: true },
+      { id: 'crown',    y0: 130.6, y1: 138.8, w: 11.4, d: 9.8,  diagRows: 0, diagColsX: 0, diagColsZ: 0, isCrown: true }
+    ];
+
+    const tierMaterials = [];
+
+    for (const t of TIER_DEFS) {
+      const h = t.y1 - t.y0;
+      const cy = (t.y0 + t.y1) * 0.5;
+
+      // Per-tier UV-scaled glass material so floor heights look consistent across all tiers
+      const gMap = curtainTex.map.clone();
+      gMap.needsUpdate = true;
+      gMap.repeat.set(Math.max(1, Math.round(t.w / 11)), Math.max(1, h / 11));
+
+      const eMap = curtainTex.emissiveMap.clone();
+      eMap.needsUpdate = true;
+      eMap.repeat.copy(gMap.repeat);
+
+      const rMap = curtainTex.roughnessMap.clone();
+      rMap.needsUpdate = true;
+      rMap.repeat.copy(gMap.repeat);
+
+      const tGlassMat = matGlassBase.clone();
+      tGlassMat.map = gMap;
+      tGlassMat.emissiveMap = eMap;
+      tGlassMat.roughnessMap = rMap;
+      tierMaterials.push(tGlassMat);
+
+      // Main glass volume
+      const box = new THREE.Mesh(new THREE.BoxGeometry(t.w - 0.25, h, t.d - 0.25), tGlassMat);
+      box.position.set(0, cy, 0);
+      box.castShadow = true;
+      box.receiveShadow = true;
+      towerGroup.add(box);
+
+      // Transfer / setback bronze belt truss at base & parapet cap at top
+      if (t.hasBelt) {
+        const beltH = t.y0 === 8.0 ? 1.35 : 0.72;
+        const belt = new THREE.Mesh(new THREE.BoxGeometry(t.w + 0.35, beltH, t.d + 0.35), matBronzeDark);
+        belt.position.set(0, t.y0 + beltH * 0.5, 0);
+        belt.castShadow = true;
+        towerGroup.add(belt);
+      }
+
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(t.w + 0.28, 0.55, t.d + 0.28), matBronze);
+      cap.position.set(0, t.y1 - 0.22, 0);
+      cap.castShadow = true;
+      towerGroup.add(cap);
+
+      // Corner structural champagne-bronze piers
+      const hw = t.w * 0.5;
+      const hd = t.d * 0.5;
+      const cornerGeo = new THREE.BoxGeometry(0.42, h, 0.42);
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          const pier = new THREE.Mesh(cornerGeo, matBronze);
+          pier.position.set(sx * hw, cy, sz * hd);
+          pier.castShadow = true;
+          towerGroup.add(pier);
+        }
+      }
+
+      // Vertical architectural bronze fins on all 4 facades
+      const finSpacing = 2.6;
+      const finGeoNS = new THREE.BoxGeometry(0.14, h, 0.24);
+      const countX = Math.floor(t.w / finSpacing);
+      for (let i = 1; i < countX; i++) {
+        const fx = -hw + (i * t.w) / countX;
+        for (const sz of [-1, 1]) {
+          const fin = new THREE.Mesh(finGeoNS, matBronzeDark);
+          fin.position.set(fx, cy, sz * (hd + 0.04));
+          towerGroup.add(fin);
+        }
+      }
+      const finGeoEW = new THREE.BoxGeometry(0.24, h, 0.14);
+      const countZ = Math.floor(t.d / finSpacing);
+      for (let i = 1; i < countZ; i++) {
+        const fz = -hd + (i * t.d) / countZ;
+        for (const sx of [-1, 1]) {
+          const fin = new THREE.Mesh(finGeoEW, matBronzeDark);
+          fin.position.set(sx * (hw + 0.04), cy, fz);
+          towerGroup.add(fin);
+        }
+      }
+
+      // Signature Foster + Partners Diamond Diagrid Structural Exoskeleton
+      if (t.diagRows > 0) {
+        const rowH = h / t.diagRows;
+        const rDiag = 0.14;
+        // North & South facades (along X)
+        const colW = t.w / t.diagColsX;
+        for (const sz of [-1, 1]) {
+          const fz = sz * (hd + 0.12);
+          for (let r = 0; r < t.diagRows; r++) {
+            const ry0 = t.y0 + r * rowH;
+            const ry1 = ry0 + rowH;
+            for (let c = 0; c < t.diagColsX; c++) {
+              const x0 = -hw + c * colW;
+              const x1 = x0 + colW;
+              towerGroup.add(createBronzeStrut(new THREE.Vector3(x0, ry0, fz), new THREE.Vector3(x1, ry1, fz), rDiag, rDiag, matBronze));
+              towerGroup.add(createBronzeStrut(new THREE.Vector3(x1, ry0, fz), new THREE.Vector3(x0, ry1, fz), rDiag, rDiag, matBronze));
+            }
+          }
+        }
+        // East & West facades (Park & Madison Aves, along Z)
+        const colD = t.d / t.diagColsZ;
+        for (const sx of [-1, 1]) {
+          const fx = sx * (hw + 0.12);
+          for (let r = 0; r < t.diagRows; r++) {
+            const ry0 = t.y0 + r * rowH;
+            const ry1 = ry0 + rowH;
+            for (let c = 0; c < t.diagColsZ; c++) {
+              const z0 = -hd + c * colD;
+              const z1 = z0 + colD;
+              towerGroup.add(createBronzeStrut(new THREE.Vector3(fx, ry0, z0), new THREE.Vector3(fx, ry1, z1), rDiag, rDiag, matBronze));
+              towerGroup.add(createBronzeStrut(new THREE.Vector3(fx, ry0, z1), new THREE.Vector3(fx, ry1, z0), rDiag, rDiag, matBronze));
+            }
+          }
+        }
+      }
+
+      // Double-Height Illuminated Sky Lobby / Exchange Band (Tier 4)
+      if (t.skyLobby) {
+        const exchangeGlow = new THREE.Mesh(
+          new THREE.BoxGeometry(t.w + 0.04, 3.6, t.d + 0.04),
+          matWarmGlow
+        );
+        exchangeGlow.position.set(0, t.y0 + 3.0, 0);
+        towerGroup.add(exchangeGlow);
+      }
+
+      // Architectural Illuminated Crown & Vertical Champagne-Bronze Fins + Celestial Passage
+      if (t.isCrown) {
+        const crownLantern = new THREE.Mesh(
+          new THREE.BoxGeometry(t.w - 0.6, h - 0.8, t.d - 0.6),
+          matCrownLight
+        );
+        crownLantern.position.set(0, cy, 0);
+        towerGroup.add(crownLantern);
+
+        // Tall vertical bronze crown fins rising cleanly above roof parapet
+        const crownFinGeo = new THREE.BoxGeometry(0.18, h + 1.4, 0.36);
+        for (let fx = -hw + 0.8; fx <= hw - 0.7; fx += 1.35) {
+          for (const sz of [-1, 1]) {
+            const cf = new THREE.Mesh(crownFinGeo, matBronzeBright);
+            cf.position.set(fx, cy + 0.5, sz * (hd + 0.08));
+            towerGroup.add(cf);
+          }
+        }
+        const crownFinEW = new THREE.BoxGeometry(0.36, h + 1.4, 0.18);
+        for (let fz = -hd + 0.8; fz <= hd - 0.7; fz += 1.35) {
+          for (const sx of [-1, 1]) {
+            const cf = new THREE.Mesh(crownFinEW, matBronzeBright);
+            cf.position.set(sx * (hw + 0.08), cy + 0.5, fz);
+            towerGroup.add(cf);
+          }
+        }
+      }
+    }
+
+    // Subtle Celestial Passage vertical light strips along upper tier edges (comes alive at dusk/night)
+    const celestialStrips = [];
+    const stripSpecs = [
+      { y0: 64, y1: 138.8, x: 7.5, z: 5.9 },
+      { y0: 64, y1: 138.8, x: -7.5, z: 5.9 },
+      { y0: 64, y1: 138.8, x: 7.5, z: -5.9 },
+      { y0: 64, y1: 138.8, x: -7.5, z: -5.9 }
+    ];
+    for (const s of stripSpecs) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 20.5, 0.18), matCrownLight);
+      m.position.set(s.x, 128.2, s.z);
+      towerGroup.add(m);
+      celestialStrips.push(m);
+    }
+
+    // =========================================================================
+    // ZONE HIGHLIGHT HALO (Subtle Champagne-Gold Wireframe on Active Zone)
+    // =========================================================================
+    const highlightMat = new THREE.MeshBasicMaterial({
+      color: 0xe6be8a,
+      wireframe: true,
+      transparent: true,
+      opacity: 0
+    });
+    const highlightMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), highlightMat);
+    highlightMesh.visible = false;
+    scene.add(highlightMesh);
+
+    let activeZoneId = null;
+    function setZoneHighlight(zone) {
+      if (!zone) {
+        activeZoneId = null;
+        highlightMesh.visible = false;
+        return;
+      }
+      activeZoneId = zone.id;
+      const h = zone.yRange[1] - zone.yRange[0];
+      highlightMesh.scale.set(zone.size[0] + 0.9, h + 0.4, zone.size[1] + 0.9);
+      highlightMesh.position.set(0, (zone.yRange[0] + zone.yRange[1]) * 0.5, 0);
+      highlightMesh.visible = true;
+      highlightMat.opacity = 0.28;
+    }
+
+    // =========================================================================
+    // STREETSCAPE, PARK AVE MEDIAN & MIDTOWN CONTEXT
+    // =========================================================================
+    const groundPlane = new THREE.Mesh(new THREE.PlaneGeometry(760, 760), matAsphalt);
+    groundPlane.rotation.x = -Math.PI / 2;
+    groundPlane.position.y = -0.04;
+    groundPlane.receiveShadow = true;
+    scene.add(groundPlane);
+
+    // Subtle avenue lane dashes & Park Avenue planted central median (+X = East)
+    const median = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.26, 280), matGranite);
+    median.position.set(27.0, 0.13, 0);
+    median.receiveShadow = true;
+    scene.add(median);
+
+    const medianGrass = new THREE.Mesh(
+      new THREE.BoxGeometry(1.9, 0.08, 276),
+      new THREE.MeshStandardMaterial({ color: 0x3b5239, roughness: 0.9 })
+    );
+    medianGrass.position.set(27.0, 0.28, 0);
+    scene.add(medianGrass);
+
+    // Context Group (Surrounding Midtown Buildings + Architectural Trees — toggleable)
+    const contextGroup = new THREE.Group();
+    scene.add(contextGroup);
+
+    const CONTEXT_BLOCKS = [
+      // East across Park Ave (277 Park, 299 Park, flanking blocks — SE foreground kept low for clean hero sightline)
+      { x: 60, z: -2,  w: 32, d: 20, h: 46.0 },  // 277 Park Ave (north-east flank)
+      { x: 60, z: -34, w: 32, d: 20, h: 58.0 },  // 299 Park Ave
+      { x: 60, z: -66, w: 32, d: 20, h: 48.0 },
+      { x: 66, z: 36,  w: 28, d: 18, h: 22.0 },  // Low foreground podium SE (keeps arrival sightline open)
+      { x: 66, z: 68,  w: 30, d: 20, h: 34.0 },
+      // South across E 47th St (stepped back so 47th St plaza & fan columns stay visible)
+      { x: -12, z: 35, w: 30, d: 18, h: 42.0 },  // 383 Madison Ave podium
+      { x: 0,   z: 68, w: 36, d: 19, h: 48.0 },
+      // North across E 48th St (280 Park / 400 Park)
+      { x: 0,   z: -33, w: 38, d: 19, h: 54.0 }, // 280 Park Ave
+      { x: 0,   z: -66, w: 38, d: 19, h: 46.0 },
+      // West across Madison Ave (400 Madison, Tower 49, Midtown backdrop)
+      { x: -50, z: 0,   w: 34, d: 20, h: 36.0 }, // 400 Madison Ave
+      { x: -50, z: -33, w: 34, d: 20, h: 66.0 }, // Tower 49
+      { x: -50, z: 33,  w: 34, d: 20, h: 46.0 },
+      { x: -50, z: -66, w: 34, d: 20, h: 42.0 },
+      { x: -50, z: 66,  w: 34, d: 20, h: 38.0 },
+      // Outer Midtown skyline backdrop
+      { x: -96, z: -18, w: 34, d: 24, h: 62.0 },
+      { x: -96, z: 24,  w: 34, d: 24, h: 46.0 },
+      { x: 106, z: -28, w: 34, d: 24, h: 52.0 }
+    ];
+
+    for (const b of CONTEXT_BLOCKS) {
+      // Sidewalk plinth
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(b.w + 2.4, 0.24, b.d + 2.4), matSidewalk);
+      plinth.position.set(b.x, 0.12, b.z);
+      plinth.receiveShadow = true;
+      contextGroup.add(plinth);
+
+      // Matte architectural model massing
+      const geo = new THREE.BoxGeometry(b.w, b.h, b.d);
+      const mesh = new THREE.Mesh(geo, matContextBuilding);
+      mesh.position.set(b.x, b.h * 0.5 + 0.24, b.z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      contextGroup.add(mesh);
+
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), matContextEdge);
+      edges.position.copy(mesh.position);
+      contextGroup.add(edges);
+    }
+
+    // Stylized Architectural Trees (Plaza Gardens + Park Avenue Median + Sidewalks)
+    const matTrunk = new THREE.MeshStandardMaterial({ color: 0x4b3b2e, roughness: 0.9 });
+    const matFoliage = new THREE.MeshStandardMaterial({ color: 0x466343, roughness: 0.85 });
+
+    function addTree(x, z, scale = 1.0) {
+      const g = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * scale, 0.16 * scale, 1.3 * scale, 6), matTrunk);
+      trunk.position.y = 0.65 * scale;
+      g.add(trunk);
+      const crown1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95 * scale, 1), matFoliage);
+      crown1.position.y = 1.85 * scale;
+      crown1.scale.set(1.0, 0.82, 1.0);
+      crown1.castShadow = true;
+      g.add(crown1);
+      g.position.set(x, 0.3, z);
+      contextGroup.add(g);
+    }
+
+    // Madison Ave Ken Smith garden trees
+    for (const tz of [-7.5, -1.6, 1.6, 7.5]) addTree(-18.6, tz, 0.95);
+    // Park Ave plaza corner trees
+    for (const tz of [-8.2, -5.2, 5.2, 8.2]) addTree(18.6, tz, 0.9);
+    // Park Avenue central planted median trees
+    for (let mz = -78; mz <= 78; mz += 13) addTree(27.0, mz, 1.05);
+    // E 47th & E 48th street trees
+    for (const tx of [-15, -6, 6, 15]) {
+      addTree(tx, 10.6, 0.78);
+      addTree(tx, -10.6, 0.78);
+    }
+
+    // =========================================================================
+    // ARCHITECTURAL RED PROPERTY / LOT LINE (400' × 200' Full Block)
+    // =========================================================================
+    const lotGroup = new THREE.Group();
+    scene.add(lotGroup);
+
+    const lotW = 40.6, lotD = 20.6, lotY = 0.56;
+    const lotPts = [
+      new THREE.Vector3(-lotW/2, lotY, -lotD/2),
+      new THREE.Vector3( lotW/2, lotY, -lotD/2),
+      new THREE.Vector3( lotW/2, lotY,  lotD/2),
+      new THREE.Vector3(-lotW/2, lotY,  lotD/2),
+      new THREE.Vector3(-lotW/2, lotY, -lotD/2)
+    ];
+
+    const lotMat = new THREE.MeshBasicMaterial({ color: 0xe8453c });
+    for (let i = 0; i < 4; i++) {
+      const a = lotPts[i], b = lotPts[i + 1];
+      const dist = a.distanceTo(b);
+      const bar = new THREE.Mesh(
+        new THREE.BoxGeometry(i % 2 === 0 ? dist : 0.24, 0.14, i % 2 === 0 ? 0.24 : dist),
+        lotMat
+      );
+      bar.position.copy(a).add(b).multiplyScalar(0.5);
+      lotGroup.add(bar);
+    }
+    // Corner architectural survey pins
+    for (let i = 0; i < 4; i++) {
+      const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.4, 12), lotMat);
+      pin.position.set(lotPts[i].x, lotY + 0.1, lotPts[i].z);
+      lotGroup.add(pin);
+    }
+
+    // =========================================================================
+    // TIME-OF-DAY SOLAR ENGINE (07:00 -> 22:00)
+    // =========================================================================
+    const TIME_KEYFRAMES = [
+      { h: 7.0,  label: 'Morning',     top: 0x3b6ca8, hor: 0xe8c7a2, bot: 0x2a2f3a, sun: 0xffdeb3, sunI: 2.2, hemiI: 0.72, fog: 0x8ea4bc, exp: 1.05, winE: 0.12, crownE: 0.15, glow: 0.55 },
+      { h: 12.5, label: 'Midday',      top: 0x2862a8, hor: 0xb7d4ee, bot: 0x3a4350, sun: 0xfff8eb, sunI: 3.1, hemiI: 0.92, fog: 0x9dbad4, exp: 1.10, winE: 0.04, crownE: 0.05, glow: 0.35 },
+      { h: 17.5, label: 'Golden Hour', top: 0x14243e, hor: 0xc98b63, bot: 0x171a22, sun: 0xffc482, sunI: 3.0, hemiI: 0.62, fog: 0x2d2c36, exp: 1.08, winE: 0.58, crownE: 0.95, glow: 0.78 },
+      { h: 19.5, label: 'Dusk',        top: 0x0c1428, hor: 0x6c435b, bot: 0x10131c, sun: 0xc27068, sunI: 0.9, hemiI: 0.34, fog: 0x1a1929, exp: 1.02, winE: 1.15, crownE: 1.65, glow: 0.35 },
+      { h: 22.0, label: 'Night',       top: 0x050811, hor: 0x131c30, bot: 0x07090f, sun: 0x5c75a8, sunI: 0.45, hemiI: 0.22, fog: 0x0c111e, exp: 0.98, winE: 1.55, crownE: 2.25, glow: 0.05 }
+    ];
+
+    const cTop = new THREE.Color(), cHor = new THREE.Color(), cBot = new THREE.Color();
+    const cSun = new THREE.Color(), cFog = new THREE.Color();
+
+    function applySolarTime(hour) {
+      let k0 = TIME_KEYFRAMES[0], k1 = TIME_KEYFRAMES[TIME_KEYFRAMES.length - 1];
+      for (let i = 0; i < TIME_KEYFRAMES.length - 1; i++) {
+        if (hour >= TIME_KEYFRAMES[i].h && hour <= TIME_KEYFRAMES[i + 1].h) {
+          k0 = TIME_KEYFRAMES[i];
+          k1 = TIME_KEYFRAMES[i + 1];
+          break;
+        }
+      }
+      const span = Math.max(0.001, k1.h - k0.h);
+      const t = Math.min(1, Math.max(0, (hour - k0.h) / span));
+      const lerp = (a, b) => a + (b - a) * t;
+
+      cTop.setHex(k0.top).lerp(new THREE.Color(k1.top), t);
+      cHor.setHex(k0.hor).lerp(new THREE.Color(k1.hor), t);
+      cBot.setHex(k0.bot).lerp(new THREE.Color(k1.bot), t);
+      cSun.setHex(k0.sun).lerp(new THREE.Color(k1.sun), t);
+      cFog.setHex(k0.fog).lerp(new THREE.Color(k1.fog), t);
+
+      skyUniforms.topColor.value.copy(cTop);
+      skyUniforms.horizonColor.value.copy(cHor);
+      skyUniforms.bottomColor.value.copy(cBot);
+      skyUniforms.sunColor.value.copy(cSun);
+      skyUniforms.sunGlow.value = lerp(k0.glow, k1.glow);
+
+      // Sun arc across Midtown sky
+      const dayProgress = (hour - 6.5) / 13.5; // 0 at sunrise, 0.5 at noon, 1 at sunset
+      const elev = Math.max(0.12, Math.sin(Math.min(1, Math.max(0, dayProgress)) * Math.PI) * 1.12);
+      const azim = -1.15 + dayProgress * 2.55;
+      const sunRadius = 210;
+      const sx = Math.cos(elev) * Math.sin(azim) * sunRadius;
+      const sy = Math.sin(elev) * sunRadius;
+      const sz = Math.cos(elev) * Math.cos(azim) * sunRadius;
+
+      sunLight.position.set(sx, sy, sz);
+      sunLight.color.copy(cSun);
+      sunLight.intensity = lerp(k0.sunI, k1.sunI);
+      skyUniforms.sunDir.value.set(sx, sy, sz).normalize();
+
+      hemiLight.intensity = lerp(k0.hemiI, k1.hemiI);
+      scene.fog.color.copy(cFog);
+      renderer.toneMappingExposure = lerp(k0.exp, k1.exp);
+
+      const winE = lerp(k0.winE, k1.winE);
+      for (const m of tierMaterials) m.emissiveIntensity = winE;
+
+      const crownE = lerp(k0.crownE, k1.crownE);
+      matCrownLight.emissiveIntensity = crownE;
+      matWarmGlow.emissiveIntensity = 0.5 + crownE * 0.7;
+      lobbyLight.intensity = 10 + crownE * 14;
+
+      // Update HUD readout
+      const hh = Math.floor(hour);
+      const mm = Math.round((hour - hh) * 60);
+      const timeStr = `${String(hh).padStart(2, '0')}:${String(mm === 60 ? 0 : mm).padStart(2, '0')}`;
+      const phase = hour < 10 ? 'Morning' : hour < 15.5 ? 'Midday' : hour < 18.6 ? 'Golden Hour' : hour < 20.5 ? 'Dusk' : 'Night';
+      document.getElementById('sun-time-readout').textContent = `${timeStr} · ${phase}`;
+    }
+
+    // =========================================================================
+    // SMOOTH CAMERA FLIGHT ANIMATION
+    // =========================================================================
+    let camAnim = null;
+    let isPlanView = false;
+
+    function flyTo(posArr, targetArr, duration = 1100, planMode = false) {
+      isPlanView = planMode;
+      document.getElementById('plan-labels').classList.toggle('visible', planMode);
+      camAnim = {
+        startTime: performance.now(),
+        duration,
+        fromPos: camera.position.clone(),
+        toPos: new THREE.Vector3(...posArr),
+        fromTarget: controls.target.clone(),
+        toTarget: new THREE.Vector3(...targetArr)
+      };
+    }
+
+    // Cancel auto-flight if user manually grabs orbit controls
+    controls.addEventListener('start', () => {
+      camAnim = null;
+      document.getElementById('orbit-hint').classList.add('faded');
+    });
+
+    // =========================================================================
+    // PROJECTED STREET & LOT LABELS (Visible in Site Plan View)
+    // =========================================================================
+    const PLAN_LABEL_ANCHORS = [
+      { id: 'lbl-park',    pos: new THREE.Vector3(31, 1, 0) },
+      { id: 'lbl-madison', pos: new THREE.Vector3(-29, 1, 0) },
+      { id: 'lbl-48',      pos: new THREE.Vector3(0, 1, -18.5) },
+      { id: 'lbl-47',      pos: new THREE.Vector3(0, 1, 18.5) },
+      { id: 'lbl-lot',     pos: new THREE.Vector3(0, 1, 26.5) }
+    ];
+    const tmpVec = new THREE.Vector3();
+
+    function updatePlanLabels() {
+      if (!isPlanView) return;
+      for (const item of PLAN_LABEL_ANCHORS) {
+        tmpVec.copy(item.pos).project(camera);
+        const x = (tmpVec.x * 0.5 + 0.5) * window.innerWidth;
+        const y = (-tmpVec.y * 0.5 + 0.5) * window.innerHeight;
+        const el = document.getElementById(item.id);
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+      }
+    }
+
+    // =========================================================================
+    // UI WIRING: Camera Presets, Toggles, Drawers, Zones, Photos, Lightbox
+    // =========================================================================
+    const camBtns = document.querySelectorAll('.cam-btn');
+    camBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.cam;
+        const preset = CAMERA_PRESETS[key];
+        if (!preset) return;
+        camBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setZoneHighlight(null);
+        document.querySelectorAll('.zone-card').forEach(c => c.classList.remove('active'));
+        flyTo(preset.pos, preset.target, 1150, key === 'plan');
+      });
+    });
+
+    // Trees & Context toggle
+    const btnContext = document.getElementById('toggle-context');
+    btnContext.addEventListener('click', () => {
+      const next = !contextGroup.visible;
+      contextGroup.visible = next;
+      btnContext.classList.toggle('on', next);
+    });
+
+    // Lot Line toggle
+    const btnLot = document.getElementById('toggle-lot');
+    btnLot.addEventListener('click', () => {
+      const next = !lotGroup.visible;
+      lotGroup.visible = next;
+      btnLot.classList.toggle('on', next);
+    });
+
+    // Sun slider & quick stops
+    const sunSlider = document.getElementById('sun-slider');
+    const sunStopBtns = document.querySelectorAll('.sun-stops button');
+    sunSlider.addEventListener('input', e => {
+      const val = parseFloat(e.target.value);
+      applySolarTime(val);
+      sunStopBtns.forEach(b => b.classList.toggle('active', Math.abs(parseFloat(b.dataset.hour) - val) < 0.7));
+    });
+    sunStopBtns.forEach(b => {
+      b.addEventListener('click', () => {
+        const h = parseFloat(b.dataset.hour);
+        sunSlider.value = h;
+        applySolarTime(h);
+        sunStopBtns.forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+      });
+    });
+
+    // Drawers
+    const drawerZones = document.getElementById('drawer-zones');
+    const drawerPhotos = document.getElementById('drawer-photos');
+    const btnZones = document.getElementById('btn-zones');
+    const btnPhotos = document.getElementById('btn-photos');
+
+    function toggleDrawer(target) {
+      const isZones = target === 'zones';
+      const openZones = isZones ? !drawerZones.classList.contains('open') : false;
+      const openPhotos = !isZones ? !drawerPhotos.classList.contains('open') : false;
+      drawerZones.classList.toggle('open', openZones);
+      drawerPhotos.classList.toggle('open', openPhotos);
+      btnZones.classList.toggle('active', openZones);
+      btnPhotos.classList.toggle('active', openPhotos);
+      btnZones.setAttribute('aria-expanded', String(openZones));
+      btnPhotos.setAttribute('aria-expanded', String(openPhotos));
+    }
+
+    btnZones.addEventListener('click', () => toggleDrawer('zones'));
+    btnPhotos.addEventListener('click', () => toggleDrawer('photos'));
+    document.querySelectorAll('.drawer-close').forEach(c => {
+      c.addEventListener('click', () => {
+        drawerZones.classList.remove('open');
+        drawerPhotos.classList.remove('open');
+        btnZones.classList.remove('active');
+        btnPhotos.classList.remove('active');
+      });
+    });
+
+    // Populate Zone Explorer cards
+    const zoneList = document.getElementById('zone-list');
+    ZONES.forEach(z => {
+      const card = document.createElement('button');
+      card.className = 'zone-card';
+      card.innerHTML = `
+        <div class="zone-top">
+          <span class="zone-num">ZONE ${z.num}</span>
+          <span class="zone-elev">${z.elev}</span>
+        </div>
+        <div class="zone-name">${z.name}</div>
+        <div class="zone-desc">${z.desc}</div>
+        <div class="zone-specs">${z.specs.map(s => `<span class="spec-tag">${s}</span>`).join('')}</div>
+      `;
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.zone-card').forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+        camBtns.forEach(b => b.classList.remove('active'));
+        setZoneHighlight(z);
+        flyTo(z.camPos, z.camTarget, 1150, false);
+      });
+      zoneList.appendChild(card);
+    });
+
+    // Populate Reference Photos + Lightbox
+    const photoList = document.getElementById('photo-list');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    REFERENCE_PHOTOS.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+      card.innerHTML = `
+        <img src="${p.url}" alt="${p.caption}" loading="lazy" />
+        <div class="photo-meta">
+          <div class="photo-caption">${p.caption}</div>
+          <div class="photo-credit">${p.credit}</div>
+        </div>
+      `;
+      card.addEventListener('click', () => {
+        lightboxImg.src = p.url;
+        lightboxCaption.textContent = `${p.caption} — ${p.credit}`;
+        lightbox.classList.add('open');
+      });
+      photoList.appendChild(card);
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.classList.remove('open'); });
+
+    // =========================================================================
+    // INIT SOLAR STATE & RENDER LOOP
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const initHour = parseFloat(urlParams.get('hour') || '17.5');
+    const safeHour = Number.isFinite(initHour) ? Math.min(22, Math.max(7, initHour)) : 17.5;
+    sunSlider.value = safeHour;
+    applySolarTime(safeHour);
+
+    const initCam = urlParams.get('cam');
+    if (initCam && CAMERA_PRESETS[initCam]) {
+      const p = CAMERA_PRESETS[initCam];
+      camera.position.set(...p.pos);
+      controls.target.set(...p.target);
+      controls.update();
+      isPlanView = initCam === 'plan';
+      document.getElementById('plan-labels').classList.toggle('visible', isPlanView);
+      camBtns.forEach(b => b.classList.toggle('active', b.dataset.cam === initCam));
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+
+      if (camAnim) {
+        const p = Math.min(1, (now - camAnim.startTime) / camAnim.duration);
+        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        camera.position.lerpVectors(camAnim.fromPos, camAnim.toPos, ease);
+        controls.target.lerpVectors(camAnim.fromTarget, camAnim.toTarget, ease);
+        if (p >= 1) camAnim = null;
+      }
+
+      if (highlightMesh.visible) {
+        highlightMat.opacity = 0.16 + Math.sin(now * 0.0032) * 0.09;
+      }
+
+      controls.update();
+      updatePlanLabels();
+      renderer.render(scene, camera);
+    }
+
+    requestAnimationFrame(animate);
+
+    // Dismiss loader cleanly after first frames render
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 350);
+  </script>
+</body>
+</html>
