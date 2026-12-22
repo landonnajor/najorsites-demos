@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>The Plaza Residences — Fifth Avenue &amp; Central Park South · Interactive 360° Walkthrough</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: rgba(11, 11, 14, 0.74);
+      --surface-strong: rgba(11, 11, 14, 0.88);
+      --border: rgba(201, 169, 110, 0.24);
+      --border-soft: rgba(255, 255, 255, 0.11);
+      --brass: #c9a96e;
+      --brass-light: #e5cc9b;
+      --ivory: #f5f2eb;
+      --muted: #a6a095;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--ivory);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #stage {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      overflow: hidden; background: var(--bg);
+    }
+
+    #exterior-stage {
+      position: absolute; inset: 0;
+      opacity: 1; visibility: visible;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+      z-index: 2;
+    }
+    #exterior-stage.hidden {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    #exterior-parallax {
+      position: absolute; inset: -1.8%;
+      width: 103.6%; height: 103.6%;
+      transition: transform 0.25s ease-out;
+      will-change: transform;
+    }
+    .ext-layer {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center 46%;
+      opacity: 0;
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .ext-layer.active { opacity: 1; }
+
+    .stage-vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background:
+        linear-gradient(180deg, rgba(8,8,10,0.58) 0%, rgba(8,8,10,0.12) 22%, rgba(8,8,10,0.0) 48%, rgba(8,8,10,0.15) 75%, rgba(8,8,10,0.76) 100%),
+        radial-gradient(ellipse at center, rgba(8,8,10,0) 58%, rgba(8,8,10,0.38) 100%);
+    }
+
+    #exterior-hotspots {
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    }
+    .ext-pin {
+      position: absolute; transform: translate(-50%, -50%);
+      pointer-events: auto; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 15px 8px 10px;
+      border-radius: 999px;
+      background: rgba(10, 10, 13, 0.72);
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ivory);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .ext-pin:hover {
+      transform: translate(-50%, -50%) scale(1.04);
+      background: rgba(18, 16, 13, 0.88);
+      border-color: var(--brass-light);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(229, 204, 155, 0.25);
+    }
+    .pin-pulse {
+      position: relative; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--brass-light); flex-shrink: 0;
+    }
+    .pin-pulse::after {
+      content: ''; position: absolute; inset: -5px; border-radius: 50%;
+      border: 1px solid rgba(229, 204, 155, 0.65);
+      animation: pulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .ext-pin .pin-arrow { color: var(--brass-light); font-size: 13px; transition: transform 0.2s ease; }
+    .ext-pin:hover .pin-arrow { transform: translateX(3px); }
+
+    .context-pin {
+      position: absolute; transform: translate(-50%, -50%);
+      pointer-events: none; opacity: 0;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    #exterior-hotspots.show-context .context-pin { opacity: 1; }
+    .context-label {
+      padding: 5px 11px; border-radius: 4px;
+      background: rgba(10, 10, 13, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      font-size: 10px; font-weight: 500; letter-spacing: 0.11em;
+      text-transform: uppercase; color: rgba(245, 242, 235, 0.9);
+      white-space: nowrap;
+    }
+    .context-stem {
+      width: 1px; height: 22px;
+      background: linear-gradient(180deg, rgba(229,204,155,0.8), rgba(229,204,155,0.08));
+    }
+    .context-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--brass-light); box-shadow: 0 0 10px rgba(229,204,155,0.8);
+    }
+
+    #pano-stage {
+      position: absolute; inset: 0; z-index: 1;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+      cursor: grab;
+    }
+    #pano-stage.active { opacity: 1; visibility: visible; z-index: 3; }
+    #pano-stage.dragging { cursor: grabbing; }
+    #pano-canvas { width: 100%; height: 100%; display: block; }
+
+    #transition-veil {
+      position: fixed; inset: 0; z-index: 18;
+      background: radial-gradient(circle at center, rgba(10,10,12,0.18), rgba(8,8,10,0.85));
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #transition-veil.active { opacity: 1; }
+
+    #pano-hotspots {
+      position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden;
+    }
+    .pano-pin {
+      position: absolute; top: 0; left: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: auto; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 14px 8px 9px;
+      border-radius: 999px;
+      background: rgba(11, 11, 14, 0.72);
+      border: 1px solid rgba(201, 169, 110, 0.48);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--ivory);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.03em;
+      white-space: nowrap;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: background 0.2s ease, border-color 0.2s ease, opacity 0.22s ease;
+    }
+    .pano-pin:hover {
+      background: rgba(20, 18, 14, 0.92);
+      border-color: var(--brass-light);
+    }
+    .pano-pin-icon {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(201, 169, 110, 0.18);
+      border: 1px solid rgba(229, 204, 155, 0.6);
+      display: grid; place-items: center;
+      color: var(--brass-light); font-size: 11px; flex-shrink: 0;
+    }
+
+    #hud-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 12;
+      padding: 24px 32px;
+      display: flex; align-items: flex-start; justify-content: space-between;
+      pointer-events: none;
+    }
+    .brand-block { pointer-events: auto; max-width: 580px; }
+    .brand-eyebrow {
+      font-size: 10px; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--brass-light);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
+    }
+    .brand-eyebrow::before {
+      content: ''; width: 22px; height: 1px; background: var(--brass);
+    }
+    .brand-title {
+      font-family: var(--serif); font-size: clamp(28px, 3.2vw, 42px);
+      font-weight: 500; line-height: 1.04; letter-spacing: 0.01em;
+      color: var(--ivory);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+    .brand-meta {
+      margin-top: 7px; font-size: 12px; font-weight: 400;
+      letter-spacing: 0.06em; color: rgba(245, 242, 235, 0.78);
+      text-shadow: 0 1px 10px rgba(0,0,0,0.6);
+    }
+    .hero-cta-wrap {
+      margin-top: 16px; display: flex; align-items: center; gap: 10px;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .hero-cta-wrap.hidden {
+      opacity: 0; transform: translateY(-6px); pointer-events: none; display: none;
+    }
+    .btn-brass {
+      appearance: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 11px 22px; border-radius: 999px;
+      background: linear-gradient(135deg, #d7b87e, #b79253);
+      color: #0b0a08; border: 1px solid rgba(255, 245, 220, 0.35);
+      font-family: var(--sans); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.09em; text-transform: uppercase;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-brass:hover { transform: translateY(-1px); filter: brightness(1.07); }
+
+    .btn-glass {
+      appearance: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: var(--ivory);
+      font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-glass:hover { background: rgba(20, 20, 24, 0.88); border-color: var(--border); }
+    .btn-glass.active {
+      border-color: var(--brass); color: var(--brass-light);
+      background: rgba(201, 169, 110, 0.14);
+    }
+
+    .hud-top-actions {
+      pointer-events: auto; display: flex; align-items: center; gap: 8px;
+    }
+
+    #room-spec-bar {
+      margin-top: 10px; display: none; align-items: center; gap: 14px;
+      padding: 7px 14px; border-radius: 999px; width: fit-content;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      font-size: 11px; letter-spacing: 0.06em; color: rgba(245, 242, 235, 0.85); white-space: nowrap;
+    }
+    #room-spec-bar.visible { display: inline-flex; }
+    #room-spec-bar .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--brass); }
+    #room-spec-bar strong { color: var(--brass-light); font-weight: 500; }
+
+    #drag-hint {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      z-index: 10; pointer-events: none;
+      padding: 10px 18px; border-radius: 999px;
+      background: rgba(10, 10, 13, 0.65);
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      backdrop-filter: blur(12px);
+      font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ivory);
+      display: flex; align-items: center; gap: 10px;
+      opacity: 0; transition: opacity 0.5s ease;
+    }
+    #drag-hint.visible { opacity: 1; }
+
+    #hud-bottom {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      z-index: 12; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      max-width: calc(100vw - 32px);
+    }
+
+    #lighting-bar {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border-soft);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #lighting-bar.hidden { opacity: 0; pointer-events: none; transform: translateY(6px); display: none; }
+    .light-btn {
+      appearance: none; border: none; background: transparent; cursor: pointer;
+      padding: 6px 14px; border-radius: 999px;
+      font-family: var(--sans); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .light-btn:hover { color: var(--ivory); }
+    .light-btn.active {
+      background: rgba(201, 169, 110, 0.2);
+      color: var(--brass-light);
+      box-shadow: inset 0 0 0 1px rgba(201, 169, 110, 0.42);
+    }
+
+    #room-dock {
+      display: flex; align-items: center; gap: 4px;
+      padding: 6px; border-radius: 999px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    #room-dock::-webkit-scrollbar { display: none; }
+    .dock-btn {
+      appearance: none; border: none; background: transparent; cursor: pointer;
+      padding: 9px 15px; border-radius: 999px; white-space: nowrap;
+      font-family: var(--sans); font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.06em; color: rgba(245, 242, 235, 0.72);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .dock-btn:hover { color: var(--ivory); background: rgba(255, 255, 255, 0.06); }
+    .dock-btn.active {
+      background: linear-gradient(135deg, rgba(201,169,110,0.28), rgba(201,169,110,0.14));
+      color: var(--brass-light);
+      box-shadow: inset 0 0 0 1px rgba(201, 169, 110, 0.55);
+    }
+    .dock-divider {
+      width: 1px; height: 18px; background: rgba(255, 255, 255, 0.14);
+      margin: 0 4px; flex-shrink: 0;
+    }
+
+    #minimap-card {
+      position: fixed; bottom: 24px; right: 24px; z-index: 12;
+      width: 240px; border-radius: 14px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      opacity: 0; visibility: hidden; transform: translateY(10px);
+      transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s;
+    }
+    #minimap-card.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .minimap-header {
+      padding: 9px 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .minimap-title {
+      font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--brass-light);
+    }
+    .minimap-expand {
+      appearance: none; border: none; background: rgba(255,255,255,0.06);
+      color: var(--ivory); cursor: pointer;
+      width: 22px; height: 22px; border-radius: 6px;
+      display: grid; place-items: center; font-size: 11px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .minimap-expand:hover { background: rgba(201,169,110,0.25); color: var(--brass-light); }
+    .minimap-svg-wrap { padding: 8px 10px 6px; }
+    .minimap-svg-wrap svg { width: 100%; height: auto; display: block; }
+    .minimap-footer {
+      padding: 0 12px 9px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 9.5px; color: var(--muted); letter-spacing: 0.06em;
+    }
+
+    #floorplan-modal {
+      position: fixed; inset: 0; z-index: 25;
+      background: rgba(6, 6, 8, 0.86);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 28px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
+    }
+    #floorplan-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .fp-sheet {
+      width: min(1160px, 100%); max-height: min(820px, 92vh);
+      background: #0d0e11;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72);
+      display: grid; grid-template-columns: 1fr 310px;
+      overflow: hidden;
+    }
+    .fp-canvas-col {
+      padding: 28px 32px; display: flex; flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(201,169,110,0.04), transparent 60%),
+        #0b0c0f;
+    }
+    .fp-sheet-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      padding-bottom: 18px; margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .fp-sheet-eyebrow {
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--brass-light); margin-bottom: 4px;
+    }
+    .fp-sheet-title {
+      font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1.05;
+    }
+    .fp-sheet-stats {
+      text-align: right; font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); line-height: 1.6;
+    }
+    .fp-sheet-stats strong { color: var(--ivory); font-weight: 500; }
+    .fp-svg-container {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      min-height: 0;
+    }
+    .fp-svg-container svg {
+      width: 100%; height: auto; max-height: 540px; display: block;
+    }
+
+    .cad-room { cursor: pointer; transition: fill 0.22s ease, stroke 0.22s ease; }
+    .cad-room-fill {
+      fill: rgba(255, 255, 255, 0.025);
+      transition: fill 0.22s ease;
+    }
+    .cad-room:hover .cad-room-fill { fill: rgba(201, 169, 110, 0.14); }
+    .cad-room.active .cad-room-fill { fill: rgba(201, 169, 110, 0.22); }
+    .cad-room-label {
+      fill: #f5f2eb; font-family: 'Inter', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; pointer-events: none;
+    }
+    .cad-room-dim {
+      fill: #a6a095; font-family: 'Inter', sans-serif;
+      font-size: 9.5px; font-weight: 400; letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+    .cad-room.active .cad-room-label { fill: #e5cc9b; }
+
+    .fp-side-col {
+      padding: 24px 24px 26px; display: flex; flex-direction: column;
+      background: #101115; overflow-y: auto;
+    }
+    .fp-close-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .fp-side-label {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+    }
+    .fp-close-btn {
+      appearance: none; border: 1px solid var(--border-soft);
+      background: rgba(255,255,255,0.04); color: var(--ivory);
+      width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
+      display: grid; place-items: center; font-size: 16px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .fp-close-btn:hover { background: rgba(201,169,110,0.18); border-color: var(--brass); }
+
+    .fp-room-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .fp-room-item {
+      appearance: none; text-align: left; cursor: pointer;
+      padding: 12px 14px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      color: var(--ivory);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .fp-room-item:hover {
+      background: rgba(201, 169, 110, 0.09);
+      border-color: rgba(201, 169, 110, 0.35);
+    }
+    .fp-room-item.active {
+      background: rgba(201, 169, 110, 0.16);
+      border-color: var(--brass);
+    }
+    .fp-room-item-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 3px;
+    }
+    .fp-room-item-name { font-size: 13px; font-weight: 500; }
+    .fp-room-item.active .fp-room-item-name { color: var(--brass-light); }
+    .fp-room-item-dim { font-size: 11px; color: var(--muted); }
+    .fp-room-item-desc { font-size: 11px; color: rgba(245,242,235,0.62); line-height: 1.45; }
+
+    .fp-spec-card {
+      margin-top: auto; padding: 14px; border-radius: 10px;
+      background: rgba(201, 169, 110, 0.06);
+      border: 1px solid rgba(201, 169, 110, 0.2);
+      font-size: 11px; line-height: 1.65; color: rgba(245, 242, 235, 0.78);
+    }
+    .fp-spec-card div { display: flex; justify-content: space-between; }
+    .fp-spec-card span:first-child { color: var(--muted); }
+    .fp-spec-card span:last-child { color: var(--ivory); font-weight: 500; }
+
+    @media (max-width: 1180px) {
+      #minimap-card { width: 204px; bottom: 88px; right: 16px; }
+    }
+    @media (max-width: 860px) {
+      #hud-top { padding: 16px 18px; }
+      .hud-top-actions .hide-mobile { display: none; }
+      #minimap-card { display: none; }
+      .fp-sheet { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+      .fp-canvas-col { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 20px; }
+      #hud-bottom { bottom: 14px; }
+      .dock-btn { padding: 8px 12px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="exterior-stage">
+      <div id="exterior-parallax">
+        <img id="ext-day" class="ext-layer" src="assets/ext-day.jpg" alt="The Plaza Residences — Fifth Avenue Daytime" />
+        <img id="ext-golden" class="ext-layer active" src="assets/ext-golden.jpg" alt="The Plaza Residences — Fifth Avenue Golden Hour" />
+        <img id="ext-night" class="ext-layer" src="assets/ext-night.jpg" alt="The Plaza Residences — Fifth Avenue Blue Hour Night" />
+      </div>
+
+      <div id="exterior-hotspots">
+        <button class="ext-pin" style="left: 41.5%; top: 82.5%;" data-enter="foyer" aria-label="Enter Grand Foyer">
+          <span class="pin-pulse"></span>
+          <span>Enter Grand Foyer</span>
+          <span class="pin-arrow">→</span>
+        </button>
+
+        <button class="ext-pin" style="left: 48.2%; top: 44.5%;" data-enter="living" aria-label="Tour Penthouse Living Salon">
+          <span class="pin-pulse"></span>
+          <span>Penthouse Living Salon</span>
+          <span class="pin-arrow">→</span>
+        </button>
+
+        <button class="ext-pin" style="left: 56.8%; top: 38.5%;" data-enter="terrace" aria-label="View Central Park Terrace">
+          <span class="pin-pulse"></span>
+          <span>Central Park Terrace</span>
+          <span class="pin-arrow">→</span>
+        </button>
+
+        <div class="context-pin" style="left: 35.8%; top: 24.5%;">
+          <div class="context-label">9 West 57th · Solow Bldg</div>
+          <div class="context-stem"></div>
+          <div class="context-dot"></div>
+        </div>
+        <div class="context-pin" style="left: 60.5%; top: 18%;">
+          <div class="context-label">111 W 57th · Billionaires' Row</div>
+          <div class="context-stem"></div>
+          <div class="context-dot"></div>
+        </div>
+        <div class="context-pin" style="left: 84%; top: 64%;">
+          <div class="context-label">Central Park · 843 Acres</div>
+          <div class="context-stem"></div>
+          <div class="context-dot"></div>
+        </div>
+        <div class="context-pin" style="left: 20%; top: 83%;">
+          <div class="context-label">Grand Army Plaza · 5th Ave</div>
+          <div class="context-stem"></div>
+          <div class="context-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pano-stage">
+      <canvas id="pano-canvas"></canvas>
+      <div id="pano-hotspots"></div>
+    </div>
+
+    <div class="stage-vignette"></div>
+    <div id="transition-veil"></div>
+  </div>
+
+  <header id="hud-top">
+    <div class="brand-block">
+      <div class="brand-eyebrow" id="hud-eyebrow">Fifth Avenue at Central Park South · New York</div>
+      <h1 class="brand-title" id="hud-title">The Plaza Residences</h1>
+      <div class="brand-meta" id="hud-meta">Penthouse Residence 1802 · 4,850 Sq Ft Interior · 920 Sq Ft Terrace</div>
+
+      <div class="hero-cta-wrap" id="hero-cta-wrap">
+        <button class="btn-brass" id="btn-enter-residence">
+          <span>Enter Residence 360°</span>
+          <span>→</span>
+        </button>
+        <button class="btn-glass" id="btn-open-fp-hero">
+          <span>Floor Plan</span>
+        </button>
+      </div>
+
+      <div id="room-spec-bar">
+        <strong id="spec-dim">38' × 24'</strong>
+        <span class="sep"></span>
+        <span id="spec-exposure">North &amp; East · Central Park</span>
+        <span class="sep"></span>
+        <span id="spec-ceiling">13'6" Ceiling</span>
+      </div>
+    </div>
+
+    <div class="hud-top-actions">
+      <button class="btn-glass" id="btn-context-toggle">
+        <span>Skyline Context</span>
+      </button>
+      <button class="btn-glass" id="btn-reset-view" style="display:none;">
+        <span>Reset View</span>
+      </button>
+      <button class="btn-glass" id="btn-floorplan-top">
+        <span>Floor Plan</span>
+      </button>
+      <button class="btn-glass hide-mobile" id="btn-fullscreen" title="Toggle Fullscreen">
+        <span>Fullscreen</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="drag-hint">
+    <span>⟷</span>
+    <span>Drag to look 360° · Scroll to zoom</span>
+  </div>
+
+  <nav id="hud-bottom" aria-label="Residence Navigation">
+    <div id="lighting-bar" role="group" aria-label="Exterior Time of Day">
+      <button class="light-btn" data-light="day">Daylight</button>
+      <button class="light-btn active" data-light="golden">Golden Hour</button>
+      <button class="light-btn" data-light="night">Blue Hour</button>
+    </div>
+
+    <div id="room-dock" role="tablist">
+      <button class="dock-btn active" data-view="exterior">Exterior Skyline</button>
+      <span class="dock-divider"></span>
+      <button class="dock-btn" data-view="foyer">Grand Foyer</button>
+      <button class="dock-btn" data-view="living">Living Salon</button>
+      <button class="dock-btn" data-view="kitchen">Kitchen</button>
+      <button class="dock-btn" data-view="suite">Primary Suite</button>
+      <button class="dock-btn" data-view="terrace">Park Terrace</button>
+      <span class="dock-divider"></span>
+      <button class="dock-btn" id="dock-fp-btn">Floor Plan</button>
+    </div>
+  </nav>
+
+  <aside id="minimap-card" aria-label="Interactive Floor Plan Minimap">
+    <div class="minimap-header">
+      <span class="minimap-title">PH 1802 · Floor Plan</span>
+      <button class="minimap-expand" id="btn-expand-minimap" title="Expand Architectural Floor Plan">⤢</button>
+    </div>
+    <div class="minimap-svg-wrap" id="minimap-svg-host"></div>
+    <div class="minimap-footer">
+      <span>N ↑ CENTRAL PARK</span>
+      <span id="minimap-room-tag">Living Salon</span>
+    </div>
+  </aside>
+
+  <div id="floorplan-modal" role="dialog" aria-modal="true" aria-label="Architectural Floor Plan">
+    <div class="fp-sheet">
+      <div class="fp-canvas-col">
+        <div class="fp-sheet-header">
+          <div>
+            <div class="fp-sheet-eyebrow">Architectural Floor Plan · Scale 1/8" = 1'-0"</div>
+            <h2 class="fp-sheet-title">Penthouse Residence 1802</h2>
+          </div>
+          <div class="fp-sheet-stats">
+            <div><strong>4,850 SQ FT</strong> INTERIOR</div>
+            <div><strong>920 SQ FT</strong> CENTRAL PARK TERRACE</div>
+          </div>
+        </div>
+        <div class="fp-svg-container" id="modal-svg-host"></div>
+      </div>
+
+      <div class="fp-side-col">
+        <div class="fp-close-row">
+          <span class="fp-side-label">Select Room to Step Inside 360°</span>
+          <button class="fp-close-btn" id="btn-close-fp" aria-label="Close Floor Plan">×</button>
+        </div>
+        <div class="fp-room-list" id="fp-room-list"></div>
+        <div class="fp-spec-card">
+          <div><span>Address</span><span>768 Fifth Ave · 1 CPS</span></div>
+          <div><span>Residence</span><span>PH 1802 · 3 Bed · 3.5 Bath</span></div>
+          <div><span>Exposures</span><span>North, East &amp; West</span></div>
+          <div><span>Ceiling Height</span><span>13'6" Coffered</span></div>
+          <div><span>Landmark</span><span>1907 Henry J. Hardenbergh</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    var ROOMS = {
+      foyer: {
+        id: "foyer",
+        name: "Grand Fifth Avenue Foyer",
+        shortName: "Grand Foyer",
+        texture: "assets/foyer.jpg",
+        dim: "22' × 18'",
+        sqft: "396 SQ FT",
+        exposure: "Private Elevator Landing",
+        ceiling: "13'6\" Coffered",
+        desc: "Calacatta marble medallion floor, French boiserie paneling, bronze archways into Living Salon and Kitchen.",
+        initYaw: 0,
+        initPitch: -2,
+        mapPos: { x: 355, y: 318 },
+        mapHeadingOffset: 0,
+        hotspots: [
+          { label: "Walk to Living Salon", target: "living", u: 0.425, v: 0.55 },
+          { label: "Walk to Marble Kitchen", target: "kitchen", u: 0.575, v: 0.55 },
+          { label: "Primary Suite Wing", target: "suite", u: 0.21, v: 0.56 },
+          { label: "Exterior Skyline", target: "exterior", u: 0.02, v: 0.56 }
+        ]
+      },
+      living: {
+        id: "living",
+        name: "Central Park Living Salon",
+        shortName: "Living Salon",
+        texture: "assets/living-salon.jpg",
+        dim: "38' × 24'",
+        sqft: "912 SQ FT",
+        exposure: "North & East · Central Park",
+        ceiling: "14'0\" Double-Height",
+        desc: "Arched steel-framed windows over Central Park, carved French limestone fireplace, herringbone white oak floors.",
+        initYaw: 0,
+        initPitch: -1,
+        mapPos: { x: 355, y: 175 },
+        mapHeadingOffset: 0,
+        hotspots: [
+          { label: "Step onto Central Park Terrace", target: "terrace", u: 0.585, v: 0.53 },
+          { label: "Back to Grand Foyer", target: "foyer", u: 0.41, v: 0.57 },
+          { label: "Chef's Marble Kitchen", target: "kitchen", u: 0.78, v: 0.55 },
+          { label: "Primary Suite", target: "suite", u: 0.22, v: 0.55 }
+        ]
+      },
+      kitchen: {
+        id: "kitchen",
+        name: "Chef's Marble Kitchen & Dining",
+        shortName: "Marble Kitchen",
+        texture: "assets/kitchen.jpg",
+        dim: "28' × 19'",
+        sqft: "532 SQ FT",
+        exposure: "East · Fifth Avenue Skyline",
+        ceiling: "13'6\" Plaster",
+        desc: "Bookmatched Calacatta Gold waterfall island, fluted smoked oak cabinetry, ten-seat travertine dining gallery.",
+        initYaw: 6,
+        initPitch: -3,
+        mapPos: { x: 560, y: 240 },
+        mapHeadingOffset: 90,
+        hotspots: [
+          { label: "Walk to Grand Foyer", target: "foyer", u: 0.515, v: 0.51 },
+          { label: "Step onto Park Terrace", target: "terrace", u: 0.60, v: 0.50 },
+          { label: "Walk to Living Salon", target: "living", u: 0.80, v: 0.56 }
+        ]
+      },
+      suite: {
+        id: "suite",
+        name: "Primary Suite",
+        shortName: "Primary Suite",
+        texture: "assets/primary-suite.jpg",
+        dim: "24' × 22'",
+        sqft: "528 SQ FT",
+        exposure: "North & West · Billionaires' Row",
+        ceiling: "13'0\" Oak Paneled",
+        desc: "Tailored warm oak paneling, twilight corner exposures over Central Park and Billionaires' Row, private lounge.",
+        initYaw: 0,
+        initPitch: -2,
+        mapPos: { x: 145, y: 235 },
+        mapHeadingOffset: -30,
+        hotspots: [
+          { label: "Walk to Living Salon", target: "living", u: 0.415, v: 0.54 },
+          { label: "Central Park Terrace", target: "terrace", u: 0.585, v: 0.51 },
+          { label: "Walk to Grand Foyer", target: "foyer", u: 0.85, v: 0.57 }
+        ]
+      },
+      terrace: {
+        id: "terrace",
+        name: "Private Central Park Terrace",
+        shortName: "Park Terrace",
+        texture: "assets/terrace.jpg",
+        dim: "48' × 19'",
+        sqft: "920 SQ FT",
+        exposure: "360° Central Park & Fifth Ave",
+        ceiling: "Open Sky · Copper Mansard",
+        desc: "Honed limestone pavers, ornate wrought-iron balustrade, limestone fire table, sweeping Manhattan skyline views.",
+        initYaw: 8,
+        initPitch: -3,
+        mapPos: { x: 355, y: 66 },
+        mapHeadingOffset: 0,
+        hotspots: [
+          { label: "Enter Living Salon", target: "living", u: 0.425, v: 0.55 },
+          { label: "View Exterior Skyline", target: "exterior", u: 0.59, v: 0.47 },
+          { label: "Enter Primary Suite", target: "suite", u: 0.22, v: 0.54 }
+        ]
+      }
+    };
+
+    function buildCadSvg(prefix) {
+      return [
+        '<svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Penthouse 1802 CAD Floor Plan">',
+        '<defs>',
+        '<radialGradient id="' + prefix + '-radar-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0) rotate(0) scale(76)">',
+        '<stop offset="0%" stop-color="#e5cc9b" stop-opacity="0.55"/>',
+        '<stop offset="100%" stop-color="#c9a96e" stop-opacity="0"/>',
+        '</radialGradient>',
+        '<pattern id="' + prefix + '-grid" width="20" height="20" patternUnits="userSpaceOnUse">',
+        '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.028)" stroke-width="0.6"/>',
+        '</pattern>',
+        '</defs>',
+        '<rect x="0" y="0" width="700" height="440" fill="url(#' + prefix + '-grid)" rx="8"/>',
+        '<text x="355" y="18" text-anchor="middle" fill="#c9a96e" font-size="9" font-weight="600" letter-spacing="0.22em">NORTH · CENTRAL PARK SOUTH</text>',
+        '<text x="684" y="220" text-anchor="middle" fill="#a6a095" font-size="8.5" font-weight="500" letter-spacing="0.2em" transform="rotate(90 684 220)">EAST · FIFTH AVENUE</text>',
+
+        '<g class="cad-room" data-room="terrace">',
+        '<rect class="cad-room-fill" x="155" y="30" width="400" height="72" rx="2"/>',
+        '<g stroke="rgba(201,169,110,0.14)" stroke-width="0.6" pointer-events="none">',
+        '<line x1="205" y1="30" x2="205" y2="102"/><line x1="255" y1="30" x2="255" y2="102"/>',
+        '<line x1="305" y1="30" x2="305" y2="102"/><line x1="355" y1="30" x2="355" y2="102"/>',
+        '<line x1="405" y1="30" x2="405" y2="102"/><line x1="455" y1="30" x2="455" y2="102"/>',
+        '<line x1="505" y1="30" x2="505" y2="102"/><line x1="155" y1="66" x2="555" y2="66"/>',
+        '</g>',
+        '<rect x="335" y="56" width="40" height="18" fill="none" stroke="rgba(229,204,155,0.4)" stroke-width="0.9" pointer-events="none"/>',
+        '<rect x="315" y="42" width="80" height="9" rx="2" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" pointer-events="none"/>',
+        '<circle cx="176" cy="48" r="7" fill="none" stroke="rgba(160,196,157,0.45)" stroke-width="0.9" pointer-events="none"/>',
+        '<circle cx="534" cy="48" r="7" fill="none" stroke="rgba(160,196,157,0.45)" stroke-width="0.9" pointer-events="none"/>',
+        '<text class="cad-room-label" x="238" y="64" text-anchor="middle">PARK TERRACE</text>',
+        '<text class="cad-room-dim" x="238" y="78" text-anchor="middle">48&#39; × 19&#39; · 920 SF</text>',
+        '</g>',
+
+        '<g class="cad-room" data-room="living">',
+        '<rect class="cad-room-fill" x="235" y="102" width="240" height="148"/>',
+        '<circle cx="355" cy="176" r="26" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.8" stroke-dasharray="3 3" pointer-events="none"/>',
+        '<circle cx="355" cy="176" r="10" fill="none" stroke="rgba(229,204,155,0.35)" stroke-width="0.9" pointer-events="none"/>',
+        '<path d="M 326 156 Q 314 176 326 196" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.2" pointer-events="none"/>',
+        '<path d="M 384 156 Q 396 176 384 196" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.2" pointer-events="none"/>',
+        '<rect x="336" y="104" width="38" height="10" fill="rgba(201,169,110,0.18)" stroke="rgba(229,204,155,0.45)" stroke-width="0.9" pointer-events="none"/>',
+        '<text class="cad-room-label" x="355" y="218" text-anchor="middle">CENTRAL PARK LIVING SALON</text>',
+        '<text class="cad-room-dim" x="355" y="232" text-anchor="middle">38&#39; × 24&#39; · 912 SF</text>',
+        '</g>',
+
+        '<g class="cad-room" data-room="suite">',
+        '<rect class="cad-room-fill" x="48" y="102" width="187" height="270"/>',
+        '<rect x="86" y="140" width="76" height="68" rx="3" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1" pointer-events="none"/>',
+        '<rect x="92" y="146" width="28" height="14" rx="2" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" pointer-events="none"/>',
+        '<rect x="128" y="146" width="28" height="14" rx="2" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="0.8" pointer-events="none"/>',
+        '<rect x="66" y="144" width="14" height="14" fill="none" stroke="rgba(229,204,155,0.3)" stroke-width="0.8" pointer-events="none"/>',
+        '<rect x="168" y="144" width="14" height="14" fill="none" stroke="rgba(229,204,155,0.3)" stroke-width="0.8" pointer-events="none"/>',
+        '<line x1="48" y1="292" x2="182" y2="292" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" stroke-dasharray="4 3" pointer-events="none"/>',
+        '<text x="115" y="335" text-anchor="middle" fill="rgba(166,160,149,0.6)" font-size="8.5" letter-spacing="0.12em" pointer-events="none">DRESSING &amp; SPA BATH</text>',
+        '<text class="cad-room-label" x="141" y="246" text-anchor="middle">PRIMARY SUITE</text>',
+        '<text class="cad-room-dim" x="141" y="261" text-anchor="middle">24&#39; × 22&#39; · 528 SF</text>',
+        '</g>',
+
+        '<g class="cad-room" data-room="foyer">',
+        '<rect class="cad-room-fill" x="235" y="250" width="240" height="122"/>',
+        '<circle cx="355" cy="311" r="34" fill="none" stroke="rgba(201,169,110,0.36)" stroke-width="1" pointer-events="none"/>',
+        '<circle cx="355" cy="311" r="28" fill="none" stroke="rgba(201,169,110,0.18)" stroke-width="0.6" pointer-events="none"/>',
+        '<text class="cad-room-label" x="355" y="309" text-anchor="middle">GRAND FOYER</text>',
+        '<text class="cad-room-dim" x="355" y="324" text-anchor="middle">22&#39; × 18&#39; · 396 SF</text>',
+        '</g>',
+
+        '<g class="cad-room" data-room="kitchen">',
+        '<rect class="cad-room-fill" x="475" y="102" width="177" height="270"/>',
+        '<rect x="500" y="232" width="42" height="96" rx="2" fill="rgba(201,169,110,0.08)" stroke="rgba(229,204,155,0.42)" stroke-width="1.1" pointer-events="none"/>',
+        '<rect x="477" y="218" width="14" height="124" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="0.8" pointer-events="none"/>',
+        '<ellipse cx="590" cy="176" rx="26" ry="48" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1" pointer-events="none"/>',
+        '<text class="cad-room-label" x="564" y="352" text-anchor="middle">KITCHEN &amp; DINING</text>',
+        '<text class="cad-room-dim" x="564" y="366" text-anchor="middle">28&#39; × 19&#39; · 532 SF</text>',
+        '</g>',
+
+        '<g fill="none" stroke="#e5cc9b" stroke-linecap="square" pointer-events="none">',
+        '<polyline points="155,102 155,30 555,30 555,102" stroke-width="1.6" stroke-dasharray="6 3" stroke="rgba(229,204,155,0.65)"/>',
+        '<path d="M 48 102 L 48 372 L 320 372 M 390 372 L 652 372 L 652 102 L 560 102 M 520 102 L 395 102 M 315 102 L 190 102 M 120 102 L 48 102" stroke-width="3.6" stroke="#f5f2eb"/>',
+        '<g stroke="#c9a96e" stroke-width="1.4">',
+        '<line x1="120" y1="102" x2="190" y2="102"/><line x1="315" y1="102" x2="395" y2="102"/>',
+        '<line x1="520" y1="102" x2="560" y2="102"/><line x1="652" y1="140" x2="652" y2="215"/>',
+        '<line x1="652" y1="255" x2="652" y2="330"/>',
+        '</g>',
+        '<g stroke="#d8d2c6" stroke-width="2.4">',
+        '<line x1="235" y1="102" x2="235" y2="155"/><line x1="235" y1="205" x2="235" y2="285"/><line x1="235" y1="335" x2="235" y2="372"/>',
+        '<line x1="475" y1="102" x2="475" y2="155"/><line x1="475" y1="205" x2="475" y2="285"/><line x1="475" y1="335" x2="475" y2="372"/>',
+        '<line x1="235" y1="250" x2="320" y2="250"/><line x1="390" y1="250" x2="475" y2="250"/>',
+        '</g>',
+        '<g stroke="rgba(229,204,155,0.5)" stroke-width="0.9" stroke-dasharray="2 2">',
+        '<path d="M 320 372 A 35 35 0 0 1 355 337"/><path d="M 390 372 A 35 35 0 0 0 355 337"/>',
+        '<path d="M 235 285 A 36 36 0 0 0 199 321"/>',
+        '<path d="M 315 102 A 36 36 0 0 0 351 66"/><path d="M 395 102 A 36 36 0 0 1 359 66"/>',
+        '</g>',
+        '</g>',
+
+        '<text x="355" y="392" text-anchor="middle" fill="#a6a095" font-size="8.5" letter-spacing="0.16em">PRIVATE ELEVATOR VESTIBULE</text>',
+        '<g transform="translate(86, 412)" pointer-events="none">',
+        '<circle cx="0" cy="0" r="16" fill="none" stroke="rgba(201,169,110,0.4)" stroke-width="0.9"/>',
+        '<polygon points="0,-13 3,-2 0,-5 -3,-2" fill="#e5cc9b"/>',
+        '<polygon points="0,13 3,2 0,5 -3,2" fill="rgba(245,242,235,0.35)"/>',
+        '<text x="0" y="-19" text-anchor="middle" fill="#e5cc9b" font-size="8" font-weight="600">N</text>',
+        '</g>',
+        '<g transform="translate(528, 414)" pointer-events="none">',
+        '<line x1="0" y1="0" x2="120" y2="0" stroke="rgba(245,242,235,0.5)" stroke-width="1"/>',
+        '<line x1="0" y1="-4" x2="0" y2="4" stroke="rgba(245,242,235,0.5)" stroke-width="1"/>',
+        '<line x1="60" y1="-3" x2="60" y2="3" stroke="rgba(245,242,235,0.5)" stroke-width="1"/>',
+        '<line x1="120" y1="-4" x2="120" y2="4" stroke="rgba(245,242,235,0.5)" stroke-width="1"/>',
+        '<text x="0" y="-7" text-anchor="middle" fill="#a6a095" font-size="8">0</text>',
+        '<text x="60" y="-7" text-anchor="middle" fill="#a6a095" font-size="8">10</text>',
+        '<text x="120" y="-7" text-anchor="middle" fill="#a6a095" font-size="8">20 FT</text>',
+        '</g>',
+
+        '<g id="' + prefix + '-radar" transform="translate(355, 175)" pointer-events="none" style="display:none;">',
+        '<g id="' + prefix + '-radar-rot" transform="rotate(0)">',
+        '<path d="M 0 0 L -38 -66 A 76 76 0 0 1 38 -66 Z" fill="url(#' + prefix + '-radar-grad)"/>',
+        '<line x1="0" y1="0" x2="0" y2="-48" stroke="#e5cc9b" stroke-width="1.2" stroke-opacity="0.7"/>',
+        '</g>',
+        '<circle cx="0" cy="0" r="6.5" fill="#0b0c0f" stroke="#e5cc9b" stroke-width="2"/>',
+        '<circle cx="0" cy="0" r="2.5" fill="#e5cc9b"/>',
+        '</g>',
+        '</svg>'
+      ].join("");
+    }
+
+    document.getElementById("minimap-svg-host").innerHTML = buildCadSvg("mini");
+    document.getElementById("modal-svg-host").innerHTML = buildCadSvg("modal");
+
+    var fpListEl = document.getElementById("fp-room-list");
+    Object.values(ROOMS).forEach(function(rm) {
+      var btn = document.createElement("button");
+      btn.className = "fp-room-item";
+      btn.dataset.room = rm.id;
+      btn.innerHTML =
+        '<div class="fp-room-item-top">' +
+        '<span class="fp-room-item-name">' + rm.name + '</span>' +
+        '<span class="fp-room-item-dim">' + rm.dim + '</span>' +
+        '</div>' +
+        '<div class="fp-room-item-desc">' + rm.desc + '</div>';
+      btn.addEventListener("click", function() {
+        closeFloorPlan();
+        enterView(rm.id);
+      });
+      fpListEl.appendChild(btn);
+    });
+
+    document.querySelectorAll(".cad-room").forEach(function(el) {
+      el.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var rId = el.dataset.room;
+        closeFloorPlan();
+        enterView(rId);
+      });
+    });
+
+    // ================= THREE.JS 360 ENGINE =================
+    var canvas = document.getElementById("pano-canvas");
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.1, 1200);
+    camera.position.set(0, 0, 0);
+
+    var sphereGeo = new THREE.SphereGeometry(500, 72, 48);
+    sphereGeo.scale(-1, 1, 1);
+
+    var sphereMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    var sphereMesh = new THREE.Mesh(sphereGeo, sphereMat);
+    scene.add(sphereMesh);
+
+    var textureLoader = new THREE.TextureLoader();
+    var loadedTextures = {};
+
+    function loadRoomTexture(roomId) {
+      if (loadedTextures[roomId]) return Promise.resolve(loadedTextures[roomId]);
+      return new Promise(function(resolve) {
+        textureLoader.load(ROOMS[roomId].texture, function(tex) {
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.minFilter = THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          tex.generateMipmaps = false;
+          loadedTextures[roomId] = tex;
+          resolve(tex);
+        });
+      });
+    }
+
+    setTimeout(function() {
+      Object.keys(ROOMS).forEach(function(id) { loadRoomTexture(id); });
+    }, 300);
+
+    var currentView = "exterior";
+    var yaw = 0, targetYaw = 0;
+    var pitch = 0, targetPitch = 0;
+    var fov = 68, targetFov = 68;
+    var isDragging = false;
+    var prevX = 0, prevY = 0;
+    var lastInteractionTime = performance.now();
+    var hasDraggedOnce = false;
+    var activeHotspotNodes = [];
+
+    var panoStage = document.getElementById("pano-stage");
+    var panoHotspotsEl = document.getElementById("pano-hotspots");
+    var dragHintEl = document.getElementById("drag-hint");
+
+    function onPointerDown(e) {
+      if (currentView === "exterior") return;
+      if (e.target && e.target.closest && e.target.closest(".pano-pin")) return;
+      isDragging = true;
+      panoStage.classList.add("dragging");
+      prevX = e.clientX != null ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+      prevY = e.clientY != null ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+      lastInteractionTime = performance.now();
+      if (!hasDraggedOnce) {
+        hasDraggedOnce = true;
+        dragHintEl.classList.remove("visible");
+      }
+    }
+    function onPointerMove(e) {
+      var cx = e.clientX != null ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : 0);
+      var cy = e.clientY != null ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : 0);
+
+      if (currentView === "exterior" && e.clientX != null) {
+        var nx = (e.clientX / window.innerWidth - 0.5) * -1.4;
+        var ny = (e.clientY / window.innerHeight - 0.5) * -1.0;
+        document.getElementById("exterior-parallax").style.transform = "translate3d(" + nx + "%, " + ny + "%, 0)";
+        return;
+      }
+
+      if (!isDragging) return;
+      var dx = cx - prevX;
+      var dy = cy - prevY;
+      prevX = cx;
+      prevY = cy;
+      targetYaw -= dx * 0.16;
+      targetPitch = Math.max(-28, Math.min(28, targetPitch + dy * 0.13));
+      lastInteractionTime = performance.now();
+    }
+    function onPointerUp() {
+      isDragging = false;
+      panoStage.classList.remove("dragging");
+    }
+    function onWheel(e) {
+      if (currentView === "exterior") return;
+      e.preventDefault();
+      targetFov = Math.max(40, Math.min(82, targetFov + e.deltaY * 0.035));
+      lastInteractionTime = performance.now();
+    }
+
+    panoStage.addEventListener("mousedown", onPointerDown);
+    window.addEventListener("mousemove", onPointerMove);
+    window.addEventListener("mouseup", onPointerUp);
+    panoStage.addEventListener("touchstart", onPointerDown, { passive: true });
+    window.addEventListener("touchmove", onPointerMove, { passive: true });
+    window.addEventListener("touchend", onPointerUp);
+    panoStage.addEventListener("wheel", onWheel, { passive: false });
+
+    function uvToSpherePoint(u, v, radius) {
+      radius = radius || 460;
+      var phi = u * Math.PI * 2;
+      var theta = v * Math.PI;
+      return new THREE.Vector3(
+        radius * Math.cos(phi) * Math.sin(theta),
+        radius * Math.cos(theta),
+        radius * Math.sin(phi) * Math.sin(theta)
+      );
+    }
+
+    function buildRoomHotspots(roomId) {
+      panoHotspotsEl.innerHTML = "";
+      activeHotspotNodes = [];
+      var room = ROOMS[roomId];
+      if (!room) return;
+      room.hotspots.forEach(function(hs) {
+        var btn = document.createElement("button");
+        btn.className = "pano-pin";
+        btn.innerHTML =
+          '<span class="pano-pin-icon">' + (hs.target === "exterior" ? "↗" : "→") + '</span>' +
+          '<span>' + hs.label + '</span>';
+        btn.addEventListener("click", function(e) {
+          e.stopPropagation();
+          enterView(hs.target);
+        });
+        panoHotspotsEl.appendChild(btn);
+        activeHotspotNodes.push({
+          el: btn,
+          pos3D: uvToSpherePoint(hs.u, hs.v)
+        });
+      });
+    }
+
+    var exteriorStage = document.getElementById("exterior-stage");
+    var transitionVeil = document.getElementById("transition-veil");
+    var lightingBar = document.getElementById("lighting-bar");
+    var minimapCard = document.getElementById("minimap-card");
+    var heroCtaWrap = document.getElementById("hero-cta-wrap");
+    var roomSpecBar = document.getElementById("room-spec-bar");
+    var btnContextToggle = document.getElementById("btn-context-toggle");
+    var btnResetView = document.getElementById("btn-reset-view");
+
+    function enterView(viewId) {
+      if (viewId === currentView) return;
+
+      document.querySelectorAll(".dock-btn[data-view]").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.view === viewId);
+      });
+
+      if (viewId === "exterior") {
+        currentView = "exterior";
+        panoStage.classList.remove("active");
+        exteriorStage.classList.remove("hidden");
+        lightingBar.classList.remove("hidden");
+        minimapCard.classList.remove("visible");
+        heroCtaWrap.classList.remove("hidden");
+        roomSpecBar.classList.remove("visible");
+        dragHintEl.classList.remove("visible");
+        btnContextToggle.style.display = "inline-flex";
+        btnResetView.style.display = "none";
+
+        document.getElementById("hud-eyebrow").textContent = "Fifth Avenue at Central Park South · New York";
+        document.getElementById("hud-title").textContent = "The Plaza Residences";
+        document.getElementById("hud-meta").textContent = "Penthouse Residence 1802 · 4,850 Sq Ft Interior · 920 Sq Ft Terrace";
+        updateFloorPlanHighlights(null);
+        return;
+      }
+
+      var room = ROOMS[viewId];
+      if (!room) return;
+
+      var fromInterior = currentView !== "exterior";
+      if (fromInterior) targetFov = 38;
+      transitionVeil.classList.add("active");
+
+      loadRoomTexture(viewId).then(function(tex) {
+        setTimeout(function() {
+          currentView = viewId;
+          sphereMat.map = tex;
+          sphereMat.needsUpdate = true;
+
+          yaw = targetYaw = room.initYaw;
+          pitch = targetPitch = room.initPitch;
+          fov = 74;
+          targetFov = 68;
+          lastInteractionTime = performance.now();
+
+          exteriorStage.classList.add("hidden");
+          panoStage.classList.add("active");
+          lightingBar.classList.add("hidden");
+          minimapCard.classList.add("visible");
+          heroCtaWrap.classList.add("hidden");
+          roomSpecBar.classList.add("visible");
+          btnContextToggle.style.display = "none";
+          btnResetView.style.display = "inline-flex";
+
+          document.getElementById("hud-eyebrow").textContent = "The Plaza Residences · Penthouse 1802 · 360° Walkthrough";
+          document.getElementById("hud-title").textContent = room.name;
+          document.getElementById("hud-meta").textContent = room.desc;
+          document.getElementById("spec-dim").textContent = room.dim + " · " + room.sqft;
+          document.getElementById("spec-exposure").textContent = room.exposure;
+          document.getElementById("spec-ceiling").textContent = room.ceiling;
+          document.getElementById("minimap-room-tag").textContent = room.shortName;
+
+          buildRoomHotspots(viewId);
+          updateFloorPlanHighlights(viewId);
+
+          if (!hasDraggedOnce) {
+            dragHintEl.classList.add("visible");
+            setTimeout(function() { dragHintEl.classList.remove("visible"); }, 3400);
+          }
+
+          requestAnimationFrame(function() {
+            transitionVeil.classList.remove("active");
+          });
+        }, fromInterior ? 260 : 180);
+      });
+    }
+
+    function updateFloorPlanHighlights(roomId) {
+      document.querySelectorAll(".cad-room").forEach(function(el) {
+        el.classList.toggle("active", el.dataset.room === roomId);
+      });
+      document.querySelectorAll(".fp-room-item").forEach(function(el) {
+        el.classList.toggle("active", el.dataset.room === roomId);
+      });
+      ["mini", "modal"].forEach(function(prefix) {
+        var radar = document.getElementById(prefix + "-radar");
+        if (!radar) return;
+        if (!roomId || !ROOMS[roomId]) {
+          radar.style.display = "none";
+        } else {
+          var pos = ROOMS[roomId].mapPos;
+          radar.style.display = "block";
+          radar.setAttribute("transform", "translate(" + pos.x + ", " + pos.y + ")");
+        }
+      });
+    }
+
+    function setLighting(mode) {
+      document.querySelectorAll(".light-btn").forEach(function(b) {
+        b.classList.toggle("active", b.dataset.light === mode);
+      });
+      ["day", "golden", "night"].forEach(function(m) {
+        document.getElementById("ext-" + m).classList.toggle("active", m === mode);
+      });
+    }
+    document.querySelectorAll(".light-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() { setLighting(btn.dataset.light); });
+    });
+
+    btnContextToggle.addEventListener("click", function() {
+      var hs = document.getElementById("exterior-hotspots");
+      var active = hs.classList.toggle("show-context");
+      btnContextToggle.classList.toggle("active", active);
+    });
+
+    btnResetView.addEventListener("click", function() {
+      var room = ROOMS[currentView];
+      if (!room) return;
+      targetYaw = room.initYaw;
+      targetPitch = room.initPitch;
+      targetFov = 68;
+    });
+
+    document.querySelectorAll(".ext-pin[data-enter]").forEach(function(btn) {
+      btn.addEventListener("click", function() { enterView(btn.dataset.enter); });
+    });
+    document.getElementById("btn-enter-residence").addEventListener("click", function() { enterView("foyer"); });
+
+    document.querySelectorAll(".dock-btn[data-view]").forEach(function(btn) {
+      btn.addEventListener("click", function() { enterView(btn.dataset.view); });
+    });
+
+    var fpModal = document.getElementById("floorplan-modal");
+    function openFloorPlan() { fpModal.classList.add("open"); }
+    function closeFloorPlan() { fpModal.classList.remove("open"); }
+    document.getElementById("btn-floorplan-top").addEventListener("click", openFloorPlan);
+    document.getElementById("btn-open-fp-hero").addEventListener("click", openFloorPlan);
+    document.getElementById("dock-fp-btn").addEventListener("click", openFloorPlan);
+    document.getElementById("btn-expand-minimap").addEventListener("click", openFloorPlan);
+    document.getElementById("btn-close-fp").addEventListener("click", closeFloorPlan);
+    fpModal.addEventListener("click", function(e) { if (e.target === fpModal) closeFloorPlan(); });
+    window.addEventListener("keydown", function(e) { if (e.key === "Escape") closeFloorPlan(); });
+
+    document.getElementById("btn-fullscreen").addEventListener("click", function() {
+      if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(function(){});
+      }
+    });
+
+    window.addEventListener("resize", function() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    var lookTarget = new THREE.Vector3();
+    var projVec = new THREE.Vector3();
+    var camDir = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (currentView !== "exterior") {
+        if (!isDragging && performance.now() - lastInteractionTime > 5000) {
+          targetYaw += 0.032;
+        }
+
+        yaw += (targetYaw - yaw) * 0.09;
+        pitch += (targetPitch - pitch) * 0.09;
+        fov += (targetFov - fov) * 0.1;
+
+        if (Math.abs(camera.fov - fov) > 0.01) {
+          camera.fov = fov;
+          camera.updateProjectionMatrix();
+        }
+
+        var radYaw = THREE.MathUtils.degToRad(yaw);
+        var radPitch = THREE.MathUtils.degToRad(pitch);
+        lookTarget.set(
+          -Math.cos(radPitch) * Math.cos(radYaw),
+          Math.sin(radPitch),
+          -Math.cos(radPitch) * Math.sin(radYaw)
+        );
+        camera.lookAt(lookTarget);
+        renderer.render(scene, camera);
+
+        var room = ROOMS[currentView];
+        var headingDeg = (room ? room.mapHeadingOffset : 0) + yaw;
+        var miniRot = document.getElementById("mini-radar-rot");
+        var modalRot = document.getElementById("modal-radar-rot");
+        if (miniRot) miniRot.setAttribute("transform", "rotate(" + headingDeg.toFixed(1) + ")");
+        if (modalRot) modalRot.setAttribute("transform", "rotate(" + headingDeg.toFixed(1) + ")");
+
+        camera.getWorldDirection(camDir);
+        var w = window.innerWidth;
+        var h = window.innerHeight;
+        for (var i = 0; i < activeHotspotNodes.length; i++) {
+          var hs = activeHotspotNodes[i];
+          var dirToPin = hs.pos3D.clone().normalize();
+          var dot = camDir.dot(dirToPin);
+          if (dot < 0.15) {
+            hs.el.style.opacity = "0";
+            hs.el.style.pointerEvents = "none";
+            continue;
+          }
+          projVec.copy(hs.pos3D).project(camera);
+          var sx = (projVec.x * 0.5 + 0.5) * w;
+          var sy = (-projVec.y * 0.5 + 0.5) * h;
+          var inBounds = sx > 48 && sx < w - 48 && sy > 70 && sy < h - 95;
+          hs.el.style.transform = "translate(-50%, -50%) translate3d(" + sx.toFixed(1) + "px, " + sy.toFixed(1) + "px, 0)";
+          hs.el.style.opacity = inBounds ? "1" : "0";
+          hs.el.style.pointerEvents = inBounds ? "auto" : "none";
+        }
+      }
+    }
+    animate();
+
+    var params = new URLSearchParams(window.location.search);
+    if (params.get("light")) setLighting(params.get("light"));
+    if (params.get("context") === "1") {
+      document.getElementById("exterior-hotspots").classList.add("show-context");
+      btnContextToggle.classList.add("active");
+    }
+    var initView = params.get("view");
+    if (initView && ROOMS[initView]) {
+      enterView(initView);
+    }
+    if (params.get("floorplan") === "1") {
+      setTimeout(function() { openFloorPlan(); }, 450);
+    }
+  })();
+  </script>
+</body>
+</html>
