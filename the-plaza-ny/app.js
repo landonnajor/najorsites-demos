@@ -43,7 +43,6 @@ const SPEED_MAX = 2.5;
 const SPEED_PRESETS = [0.5, 0.75, 1, 1.5, 2];
 const SPEED_STEP = 0.25; // the [ and ] keys
 const OVERLAP_S = 0.28; // the next chapter starts this long before the current one ends
-const FADE_MS = 320; // the 250 ms CSS crossfade plus a little slack
 const REVEAL_MS = 2500; // longest wait for film before returning to the walk regardless
 const SCRUB_DWELL_MS = 160; // pause over another chapter this long to preview it
 
@@ -1431,14 +1430,17 @@ function swapFilms() {
   const from = onScreen();
   const to = standby();
   walk.on = 1 - walk.on;
-  to.style.transition = '';
-  // The outgoing film stays opaque underneath, so the mix never dips to black.
-  from.classList.replace('active', 'leaving');
+  // Crisp cinema cut: the standby player is already buffered, so it swaps in
+  // fully opaque on the exact frame. No opacity dissolve (no double exposure)
+  // and the outgoing film stays opaque underneath until hidden (no black flash).
+  to.style.transition = 'none';
+  from.style.transition = 'none';
+  from.classList.remove('active');
+  from.classList.add('leaving');
+  to.classList.remove('leaving');
   to.classList.add('active');
-  walk.fade = setTimeout(() => {
-    endFade();
-    cue(standby(), after(walk.index));
-  }, FADE_MS);
+  from.pause();
+  cue(standby(), after(walk.index));
   settlePending(true);
 }
 

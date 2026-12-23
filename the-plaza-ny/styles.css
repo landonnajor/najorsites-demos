@@ -385,9 +385,10 @@ body[data-app='explore360'] #walk-stage { pointer-events: none; }
   object-fit: cover;
   opacity: 0;
 }
-/* The incoming film fades in over the outgoing one, which stays opaque. */
+/* Chapter changes are crisp hard cuts: the incoming film is preloaded and
+   appears fully opaque on top on the exact frame (no dissolve, no ghosting). */
 .walk-vid.leaving { z-index: 1; opacity: 1; }
-.walk-vid.active { z-index: 2; opacity: 1; transition: opacity 0.25s linear; }
+.walk-vid.active { z-index: 2; opacity: 1; transition: none; }
 
 #walk-start {
   position: absolute;
