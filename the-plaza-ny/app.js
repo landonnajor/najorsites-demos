@@ -1351,6 +1351,7 @@ el.tourFaster.addEventListener('click', () => nudgeSpeed(1));
 /* ───────────── Filmed walk ───────────── */
 
 const CHAPTERS = WALKTHROUGH_CHAPTERS;
+const SINGLE_SRC = CHAPTERS.every((c) => c.src === CHAPTERS[0].src);
 const starts = CHAPTERS.map((_, i) => CHAPTERS.slice(0, i).reduce((sum, c) => sum + c.duration, 0));
 const TOTAL_S = CHAPTERS.reduce((sum, c) => sum + c.duration, 0);
 
@@ -1459,6 +1460,19 @@ function showChapter(i, { at = 0, play = true, keep = false } = {}) {
   walk.index = i;
   walk.playing = play;
   const v = onScreen();
+  if (SINGLE_SRC) {
+    const absTarget = clamp(starts[i] + at, 0, Math.max(0, (Number.isFinite(v.duration) && v.duration > 0 ? v.duration : TOTAL_S) - 0.05));
+    if (!v.getAttribute('src') || v.error) {
+      v.src = CHAPTERS[0].src;
+      v.load();
+    }
+    applySpeed(v);
+    if (!keep || v.ended) v.currentTime = absTarget;
+    if (play) startFilm(v);
+    else v.pause();
+    paintWalk();
+    return Promise.resolve(true);
+  }
   if (loaded.get(v) === i && !v.error) {
     if (!walk.fade) standby().pause();
     if (!keep || v.ended) v.currentTime = at;
@@ -1519,7 +1533,7 @@ for (const v of films) {
   for (const type of ['loadeddata', 'canplay', 'seeked', 'playing']) v.addEventListener(type, swapWhenReady);
   v.addEventListener('ended', () => {
     // Usually the frame loop has moved on already; this covers background tabs.
-    if (v === onScreen() && mode === 'walk' && walk.playing && !walk.pending && !walk.scrub) showChapter(after(walk.index));
+    if (v === onScreen() && mode === 'walk' && walk.playing && !walk.pending && !walk.scrub) showChapter(SINGLE_SRC ? 0 : after(walk.index));
   });
   v.addEventListener('pause', () => {
     // Paused from outside the page: media keys or the operating system.
@@ -1554,7 +1568,7 @@ document.addEventListener('visibilitychange', () => {
 /* Timeline */
 
 const walkPosition = () => walk.scrub?.pos
-  ?? starts[walk.index] + Math.min(target().currentTime, CHAPTERS[walk.index].duration);
+  ?? (SINGLE_SRC ? clamp(onScreen().currentTime || 0, 0, TOTAL_S) : starts[walk.index] + Math.min(target().currentTime, CHAPTERS[walk.index].duration));
 
 function locate(pos) {
   const p = clamp(pos, 0, TOTAL_S);
@@ -1573,7 +1587,11 @@ function scrubTo(e) {
   s.pos = clamp((e.clientX - box.left) / box.width, 0, 1) * TOTAL_S;
   const { index, at } = locate(s.pos);
   clearTimeout(s.timer);
-  if (loaded.get(onScreen()) === index && !walk.pending) {
+  if (SINGLE_SRC) {
+    if (!onScreen().seeking) onScreen().currentTime = clamp(s.pos, 0, TOTAL_S - 0.05);
+    walk.index = index;
+    paintWalk();
+  } else if (loaded.get(onScreen()) === index && !walk.pending) {
     if (!onScreen().seeking) onScreen().currentTime = at;
   } else s.timer = setTimeout(() => seekWalk(s.pos, false), SCRUB_DWELL_MS);
 }
@@ -1663,7 +1681,15 @@ function paintWalk() {
 let paintedTime = '';
 function updateWalk() {
   const v = onScreen();
-  if (walk.playing && !walk.pending && !walk.scrub && !v.seeking
+  if (SINGLE_SRC) {
+    if (!walk.scrub && !v.seeking) {
+      const curIdx = locate(v.currentTime || 0).index;
+      if (curIdx !== walk.index) { walk.index = curIdx; paintWalk(); }
+      if (walk.playing && Number.isFinite(v.duration) && v.duration > 0 && (v.duration - v.currentTime) <= 0.08) {
+        v.currentTime = 0; walk.index = 0; paintWalk(); startFilm(v);
+      }
+    }
+  } else if (walk.playing && !walk.pending && !walk.scrub && !v.seeking
     && (v.duration - v.currentTime) / speed <= OVERLAP_S) showChapter(after(walk.index));
 
   const pos = walkPosition();
