@@ -117,4 +117,4 @@ export const NODES = [
   ]),
 ];
 
-export const NODE_MAP = Object.fromEntries(NODES.map((n) => [n.id, n]));
+export const NODE_MAP = new Map(NODES.map((n) => [n.id, n]));
