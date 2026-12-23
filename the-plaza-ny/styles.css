@@ -752,20 +752,21 @@ body.touring #tour-status { opacity: 1; }
   position: relative;
   width: min(680px, 84vw);
   height: min(86vh, 780px);
-  padding: 36px 26px 0;
-  background: linear-gradient(180deg, #ede2cc 0%, #dcd0b6 100%);
-  border: 10px solid #c9b58d;
+  background: transparent;
+  border: 22px solid #e4d7bd;
+  border-top-width: 44px;
   border-bottom: 0;
   box-shadow:
     0 0 0 100vmax rgb(20 16 11 / 0.72),
+    0 0 0 3px #c5a35c,
     inset 0 0 0 2px #b69454,
-    0 24px 70px rgb(0 0 0 / 0.75);
+    0 24px 70px rgb(0 0 0 / 0.78);
   display: flex;
   flex-direction: column;
 }
 .do-plaque {
   position: absolute;
-  top: 7px;
+  top: -34px;
   left: 50%;
   transform: translateX(-50%);
   padding: 4px 16px;
