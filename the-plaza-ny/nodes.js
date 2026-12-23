@@ -1,120 +1,394 @@
 /**
- * The Plaza — connected 3D Cycles ray-traced building graph (9 stops, 7 walkthrough chapters).
+ * The Plaza Hotel & Residences, New York — Complete Photorealistic 6K Building Graph (v6)
+ * 38 connected stops across Arrival, Floor 1 Public Venues, Historic Brass Elevator,
+ * and every Guestroom & Suite tier from Floor 4 (Plaza King) up to Floor 20 (Penthouse 1802).
  */
 const at = (u) => u * Math.PI * 2;
-
 const HERO = Math.PI;
-const PITCH = -0.06;
+const PITCH = -0.08;
 
 export const SECTIONS = [
   { id: 'arrival', label: 'Arrival' },
-  { id: 'hospitality', label: 'Iconic Venues' },
+  { id: 'lobby', label: 'Lobby & Venues' },
+  { id: 'elevator', label: 'Brass Elevator' },
+  { id: 'rooms', label: 'Rooms & Suites' },
   { id: 'penthouse', label: 'Penthouse 1802' },
 ];
 
 export const LIGHTING = [
-  { id: 'golden', label: 'Golden Hour', src: './assets/ext-golden.jpg' },
+  { id: 'limo', label: 'Overhead Arrival', src: './assets/ext-overhead-limo.jpg' },
   { id: 'day', label: 'Daylight', src: './assets/ext-day.jpg' },
+  { id: 'golden', label: 'Golden Hour', src: './assets/ext-golden.jpg' },
   { id: 'night', label: 'Blue Hour', src: './assets/ext-night.jpg' },
 ];
 
-const WALK_SRC = './assets/video/plaza-walkthrough.mp4';
-
-/** One continuous ray-traced 3D walkthrough, with clickable chapter timestamps. */
-export const WALKTHROUGH_CHAPTERS = [
-  { id: 'fifth-ave-arrival', num: 1, title: 'Fifth Avenue Arrival', short: 'Limo Arrival', subtitle: 'Overhead Limo Pull-Up & Canopy', src: WALK_SRC, poster: './assets/video/limo-poster.jpg', nodeId: 'exterior', duration: 4.03 },
-  { id: 'grand-lobby',       num: 2, title: 'Grand Fifth Avenue Lobby', short: 'Grand Lobby', subtitle: 'Marble Columns & Orchid Centerpiece', src: WALK_SRC, nodeId: 'lobby-center', duration: 2.36 },
-  { id: 'champagne-bar',     num: 3, title: 'The Champagne Bar', short: 'Champagne Bar', subtitle: 'Backlit Onyx Bar & Fifth Ave Lounge', src: WALK_SRC, nodeId: 'champagne-bar', duration: 3.05 },
-  { id: 'palm-court',        num: 4, title: 'The Palm Court', short: 'Palm Court', subtitle: 'Stained-Glass Dome & Afternoon Tea Room', src: WALK_SRC, nodeId: 'palm-court', duration: 3.34 },
-  { id: 'rose-club',         num: 5, title: 'The Rose Club', short: 'Rose Club', subtitle: 'Grand Staircase & Mezzanine Dining Lounge', src: WALK_SRC, nodeId: 'rose-club', duration: 4.16 },
-  { id: 'grand-ballroom',    num: 6, title: 'The Grand Ballroom', short: 'Grand Ballroom', subtitle: 'Double-Height Neo-Classical Ballroom', src: WALK_SRC, nodeId: 'grand-ballroom', duration: 4.17 },
-  { id: 'penthouse-terrace', num: 7, title: 'Penthouse 1802 & Terrace', short: 'Penthouse & Terrace', subtitle: 'Living Salon & Central Park Terrace', src: WALK_SRC, nodeId: 'terrace', duration: 5.56 },
+export const ELEVATOR_FLOORS = [
+  { floor: 1,  label: '1',  title: 'Lobby & Public Venues',     subtitle: 'Palm Court · Champagne Bar · Rose Club · Ballroom', to: 'elevator-hall' },
+  { floor: 4,  label: '4',  title: 'Plaza King Room',           subtitle: 'Room 412 · Classic Guestroom & 24K Gold Bath',     to: 'corr-4' },
+  { floor: 7,  label: '7',  title: 'Deluxe Rose Suite',         subtitle: 'Suite 708 · One-Bedroom Parlor & King Suite',       to: 'corr-7' },
+  { floor: 10, label: '10', title: 'Edwardian Suite',           subtitle: 'Suite 1004 · Corner Fifth Ave & Park View',         to: 'corr-10' },
+  { floor: 14, label: '14', title: 'Carnegie Park View Suite',  subtitle: 'Suite 1406 · Residential Living & Park Bedroom',    to: 'corr-14' },
+  { floor: 16, label: '16', title: 'Legacy Suite',              subtitle: 'Suite 1602 · Grand Entertaining & Master Wing',     to: 'corr-16' },
+  { floor: 18, label: '18', title: 'The Royal Suite',           subtitle: 'Suite 1800 · Piano Salon · Formal Dining · Master', to: 'corr-18' },
+  { floor: 20, label: '20', title: 'The Penthouse Suite',       subtitle: 'Residence 1802 · 8-Room Duplex & Park Terrace',     to: 'corr-20' },
 ];
 
-/** Which walkthrough chapter each 360° stop belongs to, for returning to the walk. */
-export const NODE_CHAPTER = {
-  exterior: 0,
-  entrance: 0,
-  'lobby-center': 1,
-  'champagne-bar': 2,
-  'palm-court': 3,
-  'rose-club': 4,
-  'grand-ballroom': 5,
-  'salon-center': 6,
-  terrace: 6,
-};
-
-/** Play Tour and the W / S keys follow this order. */
+/** Complete unhurried Play Tour route (starts at overhead limo arrival, walks all venues, rides elevator floor-by-floor through every tier). */
 export const TOUR = [
-  'exterior', 'entrance', 'lobby-center', 'champagne-bar', 'palm-court',
-  'rose-club', 'grand-ballroom', 'salon-center', 'terrace',
+  'exterior',
+  'entrance', 'lobby-center', 'concierge', 'palm-court', 'champagne-bar',
+  'rose-club', 'grand-ballroom', 'staircase', 'elevator-hall', 'elevator-cab',
+  'corr-4', 'room-plaza-king', 'room-plaza-bath',
+  'corr-7', 'suite-deluxe-rose', 'suite-deluxe-rose-bed',
+  'corr-10', 'suite-edwardian', 'suite-edwardian-bed',
+  'corr-14', 'suite-carnegie', 'suite-carnegie-bed',
+  'corr-16', 'suite-legacy', 'suite-legacy-bed',
+  'corr-18', 'suite-royal', 'suite-royal-dining', 'suite-royal-bed',
+  'corr-20', 'ph-foyer', 'salon-center', 'salon-window', 'dining',
+  'kitchen', 'primary-suite', 'spa-bath', 'terrace',
 ];
 
-const pano = (id, section, name, short, crumb, turn, links) => ({
+const pano = (id, section, floor, name, short, crumb, turn, links, extra = {}) => ({
   id,
   type: 'pano',
   section,
+  floor,
   name,
   short,
   crumb,
-  src: `./assets/${id}.jpg`,
+  src: `./assets/${extra.asset || id}.jpg`,
   initialYaw: HERO + turn,
-  initialPitch: PITCH,
+  initialPitch: extra.pitch ?? PITCH,
   links,
+  ...extra,
 });
 
-const GROUND = 'Ground Floor';
-const MEZZ = 'Mezzanine';
-const PH = 'Penthouse 1802';
+const corridor = (id, section, floor, suiteNo, suiteTitle, doorType, enters, nextFloorCorridor) => pano(
+  id,
+  section,
+  floor,
+  `Outside ${suiteNo} · ${suiteTitle}`,
+  `Fl ${floor} Corridor`,
+  `Floor ${floor} — Outside ${suiteNo} (${suiteTitle})`,
+  0,
+  [
+    { to: enters, label: `Open Door to ${suiteTitle}`, yaw: at(0.5), dist: 248, primary: true, openDoor: true },
+    { to: 'elevator-cab', label: 'Return to Brass Elevator', yaw: at(0), dist: 268 },
+    ...(nextFloorCorridor ? [{ to: nextFloorCorridor, label: 'Take Elevator to Next Tier', yaw: at(0.08), dist: 280, viaElevator: true }] : []),
+  ],
+  {
+    asset: 'corridor-suite-door',
+    isCorridor: true,
+    suiteNo,
+    suiteTitle,
+    doorType,
+    enters,
+    dwellSec: 3.0,
+    pitch: -0.04,
+  }
+);
+
+const F1 = 'Floor 1 · Lobby & Venues';
+const PH = 'Floor 20 · Penthouse 1802';
 
 export const NODES = [
+  /* ───────────── Arrival & Exterior ───────────── */
   {
     id: 'exterior',
     type: 'exterior',
     section: 'arrival',
-    name: 'Fifth Avenue & Grand Army Plaza',
-    short: 'Fifth Avenue',
-    crumb: 'Arrival — Fifth Avenue & Canopy',
+    floor: 0,
+    name: 'Fifth Avenue Overhead Arrival',
+    short: 'Overhead Arrival',
+    crumb: 'Arrival — Fifth Avenue & Grand Army Plaza',
     src: LIGHTING[0].src,
     initialYaw: HERO,
     initialPitch: 0,
     links: [
-      { to: 'entrance', label: 'Walk into Grand Entrance', left: 49.0, top: 48.0, primary: true },
+      { to: 'entrance', label: 'Enter The Plaza', left: 45.5, top: 64.5, primary: true },
     ],
   },
-  pano('entrance', 'arrival', 'Fifth Avenue Grand Entrance', 'Entrance', `${GROUND} — Canopy & Brass Doors`, 0, [
-    { to: 'lobby-center', label: 'Walk into Grand Lobby', yaw: at(0.5), dist: 262, primary: true },
-    { to: 'exterior', label: 'View Overhead Exterior', yaw: at(0.0), dist: 262 },
+
+  /* ───────────── Floor 1 · Lobby & Public Venues ───────────── */
+  pano('entrance', 'lobby', 1, 'Fifth Avenue Grand Entrance', 'Entrance', `${F1} — Grand Entrance`, 0, [
+    { to: 'lobby-center', label: 'Walk into Grand Lobby', yaw: at(0.5), dist: 260, primary: true },
+    { to: 'exterior', label: 'Step out to Fifth Avenue', yaw: at(0), dist: 260 },
   ]),
-  pano('lobby-center', 'hospitality', 'Grand Fifth Avenue Lobby', 'Grand Lobby', `${GROUND} — Grand Lobby`, 0, [
-    { to: 'champagne-bar', label: 'Walk to The Champagne Bar', yaw: at(0.75), dist: 265, primary: true },
-    { to: 'palm-court', label: 'Walk to The Palm Court', yaw: at(0.5), dist: 270 },
-    { to: 'entrance', label: 'Return to Grand Entrance', yaw: at(0.0), dist: 260 },
+  pano('lobby-center', 'lobby', 1, 'Grand Fifth Avenue Lobby', 'Grand Lobby', `${F1} — Grand Lobby`, 0, [
+    { to: 'palm-court', label: 'Walk to The Palm Court Tea Room', yaw: at(0.45), aim: at(0.49), dist: 262, primary: true },
+    { to: 'concierge', label: 'Walk to Reception & Concierge', yaw: at(0.26), dist: 268 },
+    { to: 'champagne-bar', label: 'Walk to The Champagne Bar', yaw: at(0.60), aim: at(0.63), dist: 268 },
+    { to: 'rose-club', label: 'Walk to The Rose Club Lounge', yaw: at(0.71), dist: 274 },
+    { to: 'grand-ballroom', label: 'Walk to The Grand Ballroom', yaw: at(0.35), dist: 278 },
+    { to: 'staircase', label: 'Walk to the Grand Staircase', yaw: at(0.81), dist: 270 },
+    { to: 'elevator-hall', label: 'Walk to Historic Elevators', yaw: at(0.17), dist: 274 },
+    { to: 'entrance', label: 'Return to Grand Entrance', yaw: at(0), dist: 270 },
   ]),
-  pano('champagne-bar', 'hospitality', 'The Champagne Bar', 'Champagne Bar', `${GROUND} — The Champagne Bar`, 0.35, [
-    { to: 'palm-court', label: 'Walk to The Palm Court', yaw: at(0.45), dist: 270, primary: true },
-    { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0.12), dist: 265 },
+  pano('concierge', 'lobby', 1, 'Reception & Concierge Desk', 'Concierge', `${F1} — Reception & Concierge`, 0.25, [
+    { to: 'palm-court', label: 'Walk to The Palm Court', yaw: at(0.65), dist: 280, primary: true },
+    { to: 'elevator-hall', label: 'Walk to Historic Elevators', yaw: at(0.85), dist: 280 },
+    { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0.98), dist: 245 },
   ]),
-  pano('palm-court', 'hospitality', 'The Palm Court — Afternoon Tea Room', 'Palm Court', `${GROUND} — The Palm Court`, 0, [
-    { to: 'rose-club', label: 'Ascend to The Rose Club', yaw: at(0.45), dist: 275, primary: true },
-    { to: 'champagne-bar', label: 'Walk to The Champagne Bar', yaw: at(0.78), dist: 265 },
-    { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0.08), dist: 265 },
+  pano('palm-court', 'lobby', 1, 'The Palm Court — Afternoon Tea Room', 'Palm Court', `${F1} — The Palm Court`, 0, [
+    { to: 'champagne-bar', label: 'Walk to The Champagne Bar', yaw: at(0.5), dist: 280, primary: true },
+    { to: 'rose-club', label: 'Walk to The Rose Club', yaw: at(0.66), dist: 275 },
+    { to: 'concierge', label: 'Walk to Reception & Concierge', yaw: at(0.08), dist: 240 },
+    { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0), dist: 250 },
   ]),
-  pano('rose-club', 'hospitality', 'The Rose Club — Mezzanine Dining Lounge', 'Rose Club', `${MEZZ} — The Rose Club`, 0, [
-    { to: 'grand-ballroom', label: 'Enter The Grand Ballroom', yaw: at(0.5), dist: 270, primary: true },
-    { to: 'palm-court', label: 'Descend to The Palm Court', yaw: at(0.0), dist: 265 },
+  pano('champagne-bar', 'lobby', 1, 'The Champagne Bar & Fifth Ave Lounge', 'Champagne Bar', `${F1} — The Champagne Bar`, -0.1, [
+    { to: 'rose-club', label: 'Walk to The Rose Club Dining', yaw: at(0.56), dist: 272, primary: true },
+    { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0.41), dist: 268 },
+    { to: 'palm-court', label: 'Walk to The Palm Court', yaw: at(0.02), dist: 240 },
   ]),
-  pano('grand-ballroom', 'hospitality', 'The Grand Ballroom', 'Grand Ballroom', `${MEZZ} — The Grand Ballroom`, 0, [
-    { to: 'salon-center', label: 'Ascend to Penthouse 1802', yaw: at(0.5), dist: 280, primary: true },
-    { to: 'rose-club', label: 'Return to The Rose Club', yaw: at(0.0), dist: 265 },
+  pano('rose-club', 'lobby', 1, 'The Rose Club — Dining & Cocktail Lounge', 'Rose Club', `${F1} — The Rose Club`, 0, [
+    { to: 'grand-ballroom', label: 'Walk to The Grand Ballroom', yaw: at(0.36), dist: 275, primary: true },
+    { to: 'staircase', label: 'Walk to the Grand Staircase', yaw: at(0.66), dist: 272 },
+    { to: 'champagne-bar', label: 'Return to The Champagne Bar', yaw: at(0.04), dist: 250 },
   ]),
-  pano('salon-center', 'penthouse', 'Penthouse 1802 — Living Salon', 'Penthouse Salon', `${PH} — Living Salon`, 0, [
-    { to: 'terrace', label: 'Step out to Central Park Terrace', yaw: at(0.5), dist: 280, primary: true },
-    { to: 'grand-ballroom', label: 'Return to The Grand Ballroom', yaw: at(0.0), dist: 265 },
+  pano('grand-ballroom', 'lobby', 1, 'The Grand Ballroom', 'Grand Ballroom', `${F1} — The Grand Ballroom`, 0, [
+    { to: 'staircase', label: 'Walk to Grand Staircase', yaw: at(0.5), dist: 280, primary: true },
+    { to: 'rose-club', label: 'Walk to The Rose Club', yaw: at(0.84), dist: 270 },
+    { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0), dist: 270 },
   ]),
-  pano('terrace', 'penthouse', 'Private Central Park Terrace', 'Park Terrace', `${PH} — Central Park Terrace`, 0, [
-    { to: 'salon-center', label: 'Return to Penthouse Salon', yaw: at(0.0), dist: 265, primary: true },
+  pano('staircase', 'lobby', 1, 'Grand Staircase & Mezzanine Gallery', 'Grand Staircase', `${F1} — Grand Staircase`, 0.25, [
+    { to: 'elevator-hall', label: 'Walk to Historic Elevator Bank', yaw: at(0.65), dist: 270, primary: true },
+    { to: 'grand-ballroom', label: 'Walk to The Grand Ballroom', yaw: at(0.83), dist: 270 },
+    { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0.21), dist: 280 },
+  ]),
+  pano('elevator-hall', 'lobby', 1, 'Historic Elevator Bank', 'Elevator Bank', `${F1} — Historic Elevator Bank`, 0, [
+    { to: 'elevator-cab', label: 'Step Inside Brass Elevator', yaw: at(0.5), dist: 255, primary: true },
+    { to: 'staircase', label: 'Walk to Grand Staircase', yaw: at(0.23), dist: 280 },
+    { to: 'concierge', label: 'Walk to Reception & Concierge', yaw: at(0.95), dist: 245 },
+  ]),
+
+  /* ───────────── Historic Brass Elevator ───────────── */
+  pano('elevator-cab', 'elevator', 1, 'Historic Brass Elevator', 'Brass Elevator', 'Historic Brass Elevator — Select Your Floor', 0, [
+    { to: 'corr-4', label: 'Ride to Floor 4 · Plaza King Room', yaw: at(0.5), dist: 248, primary: true, viaElevator: true },
+    { to: 'elevator-hall', label: 'Step Out to Floor 1 Lobby', yaw: at(0), dist: 255 },
+  ], {
+    isElevator: true,
+    dwellSec: 3.4,
+    pitch: -0.05,
+  }),
+
+  /* ───────────── Floor 4 · Plaza King Room ───────────── */
+  corridor('corr-4', 'rooms', 4, 'Room 412', 'Plaza King Room', 'single', 'room-plaza-king', 'corr-7'),
+  pano('room-plaza-king', 'rooms', 4, 'Plaza King Room — Bedroom', 'Plaza King', 'Floor 4 · Room 412 — Plaza King Room', 0, [
+    { to: 'room-plaza-bath', label: 'Walk into 24K Gold Marble Bath', yaw: at(0.67), dist: 258, primary: true },
+    { to: 'corr-4', label: 'Step Out to Floor 4 Corridor', yaw: at(0), dist: 265 },
+  ]),
+  pano('room-plaza-bath', 'rooms', 4, 'Plaza King — 24K Gold Marble Bath', '24K Gold Bath', 'Floor 4 · Room 412 — 24K Gold Marble Bath', 0, [
+    { to: 'corr-7', label: 'Elevator to Floor 7 · Deluxe Rose Suite', yaw: at(0.06), dist: 260, primary: true, viaElevator: true },
+    { to: 'room-plaza-king', label: 'Return to Plaza King Bedroom', yaw: at(0.94), dist: 255 },
+  ]),
+
+  /* ───────────── Floor 7 · Deluxe Rose Suite ───────────── */
+  corridor('corr-7', 'rooms', 7, 'Suite 708', 'Deluxe Rose Suite', 'single', 'suite-deluxe-rose', 'corr-10'),
+  pano('suite-deluxe-rose', 'rooms', 7, 'Deluxe Rose Suite — Sunlit Parlor', 'Deluxe Rose Parlor', 'Floor 7 · Suite 708 — Deluxe Rose Suite', 0, [
+    { to: 'suite-deluxe-rose-bed', label: 'Walk into King Bedroom', yaw: at(0.69), dist: 262, primary: true },
+    { to: 'corr-7', label: 'Step Out to Floor 7 Corridor', yaw: at(0), dist: 268 },
+  ]),
+  pano('suite-deluxe-rose-bed', 'rooms', 7, 'Deluxe Rose Suite — King Bedroom', 'Deluxe Rose Bed', 'Floor 7 · Suite 708 — King Bedroom', 0, [
+    { to: 'corr-10', label: 'Elevator to Floor 10 · Edwardian Suite', yaw: at(0.08), dist: 265, primary: true, viaElevator: true },
+    { to: 'suite-deluxe-rose', label: 'Return to Sunlit Parlor', yaw: at(0.21), dist: 258 },
+  ]),
+
+  /* ───────────── Floor 10 · Edwardian Suite ───────────── */
+  corridor('corr-10', 'rooms', 10, 'Suite 1004', 'Edwardian Suite', 'single', 'suite-edwardian', 'corr-14'),
+  pano('suite-edwardian', 'rooms', 10, 'Edwardian Suite — Formal Salon', 'Edwardian Salon', 'Floor 10 · Suite 1004 — Edwardian Suite', 0, [
+    { to: 'suite-edwardian-bed', label: 'Walk into Fifth Ave Bedroom', yaw: at(0.79), dist: 268, primary: true },
+    { to: 'corr-10', label: 'Step Out to Floor 10 Corridor', yaw: at(0.06), dist: 268 },
+  ]),
+  pano('suite-edwardian-bed', 'rooms', 10, 'Edwardian Suite — Fifth Ave Bedroom', 'Edwardian Bed', 'Floor 10 · Suite 1004 — King Bedroom', 0, [
+    { to: 'corr-14', label: 'Elevator to Floor 14 · Carnegie Suite', yaw: at(0.04), dist: 265, primary: true, viaElevator: true },
+    { to: 'suite-edwardian', label: 'Return to Formal Salon', yaw: at(0.14), dist: 260 },
+  ]),
+
+  /* ───────────── Floor 14 · Carnegie Partial Park View Suite ───────────── */
+  corridor('corr-14', 'rooms', 14, 'Suite 1406', 'Carnegie Park View Suite', 'double', 'suite-carnegie', 'corr-16'),
+  pano('suite-carnegie', 'rooms', 14, 'Carnegie Suite — Living & Dining', 'Carnegie Living', 'Floor 14 · Suite 1406 — Carnegie Suite', 0, [
+    { to: 'suite-carnegie-bed', label: 'Walk into Park View Bedroom', yaw: at(0.5), dist: 262, primary: true },
+    { to: 'corr-14', label: 'Step Out to Floor 14 Corridor', yaw: at(0), dist: 268 },
+  ]),
+  pano('suite-carnegie-bed', 'rooms', 14, 'Carnegie Suite — Park View Bedroom', 'Carnegie Bed', 'Floor 14 · Suite 1406 — Primary Bedroom', 0, [
+    { to: 'corr-16', label: 'Elevator to Floor 16 · Legacy Suite', yaw: at(0.04), dist: 265, primary: true, viaElevator: true },
+    { to: 'suite-carnegie', label: 'Return to Living Salon', yaw: at(0.95), dist: 260 },
+  ]),
+
+  /* ───────────── Floor 16 · Legacy Suite ───────────── */
+  corridor('corr-16', 'rooms', 16, 'Suite 1602', 'Legacy Suite', 'double', 'suite-legacy', 'corr-18'),
+  pano('suite-legacy', 'rooms', 16, 'Legacy Suite — Entertaining Parlor', 'Legacy Parlor', 'Floor 16 · Suite 1602 — Legacy Suite', 0, [
+    { to: 'suite-legacy-bed', label: 'Walk into Primary Suite & Bath', yaw: at(0.75), dist: 265, primary: true },
+    { to: 'corr-16', label: 'Step Out to Floor 16 Corridor', yaw: at(0), dist: 268 },
+  ]),
+  pano('suite-legacy-bed', 'rooms', 16, 'Legacy Suite — Primary Suite & Bath', 'Legacy Master', 'Floor 16 · Suite 1602 — Primary Bedroom & Spa Bath', 0, [
+    { to: 'corr-18', label: 'Elevator to Floor 18 · The Royal Suite', yaw: at(0.04), dist: 265, primary: true, viaElevator: true },
+    { to: 'suite-legacy', label: 'Return to Entertaining Parlor', yaw: at(0.45), dist: 265 },
+  ]),
+
+  /* ───────────── Floor 18 · The Royal Suite ───────────── */
+  corridor('corr-18', 'rooms', 18, 'Suite 1800', 'The Royal Suite', 'double', 'suite-royal', 'corr-20'),
+  pano('suite-royal', 'rooms', 18, 'The Royal Suite — Grand Piano Salon', 'Royal Piano Salon', 'Floor 18 · Suite 1800 — The Royal Suite', 0, [
+    { to: 'suite-royal-dining', label: 'Walk into Formal Dining (12)', yaw: at(0.36), dist: 265, primary: true },
+    { to: 'suite-royal-bed', label: 'Walk to Royal Master Bedroom', yaw: at(0.68), dist: 270 },
+    { to: 'corr-18', label: 'Step Out to Floor 18 Corridor', yaw: at(0), dist: 268 },
+  ]),
+  pano('suite-royal-dining', 'rooms', 18, 'The Royal Suite — Formal Dining Room', 'Royal Dining', 'Floor 18 · Suite 1800 — Formal Banquet Dining', 0, [
+    { to: 'suite-royal-bed', label: 'Walk to Royal Master Bedroom', yaw: at(0.78), dist: 265, primary: true },
+    { to: 'suite-royal', label: 'Return to Grand Piano Salon', yaw: at(0.05), dist: 260 },
+  ]),
+  pano('suite-royal-bed', 'rooms', 18, 'The Royal Suite — Master Bedroom', 'Royal Master', 'Floor 18 · Suite 1800 — Royal Master Bedroom', 0, [
+    { to: 'corr-20', label: 'Elevator to Floor 20 · Penthouse Suite', yaw: at(0.04), dist: 265, primary: true, viaElevator: true },
+    { to: 'suite-royal', label: 'Return to Grand Piano Salon', yaw: at(0.16), dist: 260 },
+  ]),
+
+  /* ───────────── Floor 20 · The Penthouse Suite (Residence 1802) ───────────── */
+  corridor('corr-20', 'penthouse', 20, 'Residence 1802', 'The Penthouse Suite', 'double', 'ph-foyer', null),
+  pano('ph-foyer', 'penthouse', 20, 'Penthouse 1802 — Private Grand Foyer', 'Private Foyer', `${PH} — Private Foyer`, 0, [
+    { to: 'salon-center', label: 'Walk to Central Park Living Salon', yaw: at(0.5), dist: 275, primary: true },
+    { to: 'dining', label: 'Walk to Formal Dining Gallery', yaw: at(0.87), dist: 262 },
+    { to: 'primary-suite', label: 'Walk to Primary Suite', yaw: at(0.33), dist: 290 },
+    { to: 'corr-20', label: 'Step Out to Private Landing', yaw: at(0.08), dist: 245 },
+  ]),
+  pano('salon-center', 'penthouse', 20, 'Penthouse — Central Park Living Salon', 'Living Salon', `${PH} — Living Salon`, 0, [
+    { to: 'salon-window', label: 'Walk to Fireplace & Park Windows', yaw: at(0.41), dist: 240, primary: true },
+    { to: 'terrace', label: 'Walk out to Central Park Terrace', yaw: at(0.75), dist: 272 },
+    { to: 'dining', label: 'Walk to Formal Dining Gallery', yaw: at(0.14), dist: 272 },
+    { to: 'ph-foyer', label: 'Return to Private Foyer', yaw: at(0.95), dist: 265 },
+  ]),
+  pano('salon-window', 'penthouse', 20, 'Penthouse — Fireplace & Central Park View', 'Park Windows', `${PH} — Fireplace & Park View`, 0, [
+    { to: 'dining', label: 'Walk to Formal Dining Gallery', yaw: at(0.84), dist: 270, primary: true },
+    { to: 'terrace', label: 'Step out to Central Park Terrace', yaw: at(0.56), dist: 268 },
+    { to: 'salon-center', label: 'Return to Living Salon', yaw: at(0.08), dist: 255 },
+  ]),
+  pano('dining', 'penthouse', 20, 'Penthouse — Formal Dining Gallery', 'Formal Dining', `${PH} — Formal Dining`, 0, [
+    { to: 'kitchen', label: 'Walk to Chef’s Marble Kitchen', yaw: at(0.5), dist: 268, primary: true },
+    { to: 'salon-center', label: 'Return to Living Salon', yaw: at(0.9), dist: 265 },
+    { to: 'ph-foyer', label: 'Walk to Private Foyer', yaw: at(0.14), dist: 265 },
+  ]),
+  pano('kitchen', 'penthouse', 20, 'Penthouse — Chef’s Marble Kitchen', 'Chef’s Kitchen', `${PH} — Chef’s Kitchen`, 0, [
+    { to: 'primary-suite', label: 'Walk to Primary Suite', yaw: at(0.68), dist: 270, primary: true },
+    { to: 'dining', label: 'Return to Formal Dining', yaw: at(0.04), dist: 260 },
+  ]),
+  pano('primary-suite', 'penthouse', 20, 'Penthouse — Primary Suite', 'Primary Suite', `${PH} — Primary Suite`, 0, [
+    { to: 'spa-bath', label: 'Walk to Marble Spa Bath', yaw: at(0.66), dist: 265, primary: true },
+    { to: 'terrace', label: 'Step out to Central Park Terrace', yaw: at(0.35), dist: 272 },
+    { to: 'ph-foyer', label: 'Return to Private Foyer', yaw: at(0.04), dist: 265 },
+  ]),
+  pano('spa-bath', 'penthouse', 20, 'Penthouse — Marble Spa Bath', 'Marble Spa Bath', `${PH} — Marble Spa Bath`, 0, [
+    { to: 'terrace', label: 'Walk to Central Park Terrace', yaw: at(0.45), dist: 268, primary: true },
+    { to: 'primary-suite', label: 'Return to Primary Suite', yaw: at(0.04), dist: 255 },
+  ]),
+  pano('terrace', 'penthouse', 20, 'Penthouse — Private Central Park Terrace', 'Park Terrace', `${PH} — Central Park Terrace`, 0, [
+    { to: 'salon-center', label: 'Return to Living Salon', yaw: at(0.04), dist: 268, primary: true },
+    { to: 'elevator-cab', label: 'Take Brass Elevator to Lobby', yaw: at(0.92), dist: 275, viaElevator: true },
   ]),
 ];
 
 export const NODE_MAP = new Map(NODES.map((n) => [n.id, n]));
+
+/** Sidebar Hamburger Directory Groups (every single room & venue organized cleanly for 1-click jumping). */
+export const DIRECTORY_GROUPS = [
+  {
+    title: 'Arrival & Exterior',
+    badge: 'Fifth Ave',
+    items: [
+      { id: 'exterior', label: 'Overhead Black Limo Arrival', sub: 'Fifth Avenue · Golden Hour', lighting: 'limo' },
+      { id: 'exterior', label: 'Grand Army Plaza — Daylight', sub: 'Exterior Facade Study', lighting: 'day' },
+      { id: 'exterior', label: 'Grand Army Plaza — Golden Hour', sub: 'Exterior Facade Study', lighting: 'golden' },
+      { id: 'exterior', label: 'Grand Army Plaza — Blue Hour', sub: 'Exterior Facade Study', lighting: 'night' },
+    ],
+  },
+  {
+    title: 'Floor 1 · Lobby & Public Venues',
+    badge: 'Floor 1',
+    items: [
+      { id: 'entrance', label: 'Fifth Avenue Grand Entrance', sub: 'Red Carpet Canopy Entry' },
+      { id: 'lobby-center', label: 'Grand Fifth Avenue Lobby', sub: 'Main Marble Atrium & Chandelier' },
+      { id: 'concierge', label: 'Reception & Concierge Desk', sub: 'Check-In & Guest Services' },
+      { id: 'palm-court', label: 'The Palm Court', sub: 'Iconic Afternoon Tea Room' },
+      { id: 'champagne-bar', label: 'The Champagne Bar', sub: 'Fifth Avenue Lounge' },
+      { id: 'rose-club', label: 'The Rose Club', sub: 'Mezzanine Dining & Cocktail Lounge' },
+      { id: 'grand-ballroom', label: 'The Grand Ballroom', sub: 'Neo-Classical Gala Hall' },
+      { id: 'staircase', label: 'Grand Staircase', sub: 'Mezzanine Gallery' },
+      { id: 'elevator-hall', label: 'Historic Elevator Bank', sub: 'Lobby Lift Foyer' },
+    ],
+  },
+  {
+    title: 'Historic Brass Elevator',
+    badge: 'All Floors',
+    items: [
+      { id: 'elevator-cab', label: 'Step Inside Brass Elevator', sub: 'Interactive Floor Selector (Floors 1–20)' },
+    ],
+  },
+  {
+    title: 'Floor 4 · Plaza King Room',
+    badge: 'Tier 1',
+    items: [
+      { id: 'corr-4', label: 'Outside Room 412 (Corridor)', sub: 'Walk Up & Open Suite Door' },
+      { id: 'room-plaza-king', label: 'Plaza King Room', sub: 'Classic Entry Guestroom' },
+      { id: 'room-plaza-bath', label: '24K Gold Marble Bath', sub: 'Sherle Wagner Fixtures & Rain Shower' },
+    ],
+  },
+  {
+    title: 'Floor 7 · Deluxe Rose Suite',
+    badge: 'Tier 2',
+    items: [
+      { id: 'corr-7', label: 'Outside Suite 708 (Corridor)', sub: 'Walk Up & Open Suite Door' },
+      { id: 'suite-deluxe-rose', label: 'Deluxe Rose Parlor', sub: 'Sunlit One-Bedroom Living Salon' },
+      { id: 'suite-deluxe-rose-bed', label: 'Deluxe Rose King Bedroom', sub: 'Adjoining Suite Bedroom' },
+    ],
+  },
+  {
+    title: 'Floor 10 · Edwardian Suite',
+    badge: 'Tier 3',
+    items: [
+      { id: 'corr-10', label: 'Outside Suite 1004 (Corridor)', sub: 'Walk Up & Open Suite Door' },
+      { id: 'suite-edwardian', label: 'Edwardian Formal Salon', sub: 'Corner Fifth Ave & Marble Fireplace' },
+      { id: 'suite-edwardian-bed', label: 'Edwardian King Bedroom', sub: 'Central Park Treetop Views' },
+    ],
+  },
+  {
+    title: 'Floor 14 · Carnegie Park View Suite',
+    badge: 'Tier 4',
+    items: [
+      { id: 'corr-14', label: 'Outside Suite 1406 (Corridor)', sub: 'Walk Up & Open Double Doors' },
+      { id: 'suite-carnegie', label: 'Carnegie Living & Dining', sub: 'Herringbone Oak Residential Salon' },
+      { id: 'suite-carnegie-bed', label: 'Carnegie Park View Bedroom', sub: 'Primary Suite Overlooking Park' },
+    ],
+  },
+  {
+    title: 'Floor 16 · Legacy Suite',
+    badge: 'Tier 5',
+    items: [
+      { id: 'corr-16', label: 'Outside Suite 1602 (Corridor)', sub: 'Walk Up & Open Double Doors' },
+      { id: 'suite-legacy', label: 'Legacy Entertaining Parlor', sub: 'Sculptural Fireplace & Dining Wing' },
+      { id: 'suite-legacy-bed', label: 'Legacy Primary Suite & Bath', sub: 'Master Bedroom & Marble Soaking Tub' },
+    ],
+  },
+  {
+    title: 'Floor 18 · The Royal Suite',
+    badge: 'Tier 6',
+    items: [
+      { id: 'corr-18', label: 'Outside Suite 1800 (Corridor)', sub: 'Walk Up & Open Double Doors' },
+      { id: 'suite-royal', label: 'Royal Grand Piano Salon', sub: 'Steinway Baby Grand & Library Alcove' },
+      { id: 'suite-royal-dining', label: 'Royal Formal Dining Room', sub: 'Banquet Seating for Twelve' },
+      { id: 'suite-royal-bed', label: 'Royal Master Bedroom', sub: 'Gilded Canopy Fifth Avenue Suite' },
+    ],
+  },
+  {
+    title: 'Floor 20 · The Penthouse Suite',
+    badge: 'Flagship',
+    items: [
+      { id: 'corr-20', label: 'Outside Residence 1802 (Landing)', sub: 'Walk Up & Open Penthouse Doors' },
+      { id: 'ph-foyer', label: 'Private Grand Foyer', sub: 'Penthouse Entry Gallery' },
+      { id: 'salon-center', label: 'Central Park Living Salon', sub: 'Double-Height Residence Living Room' },
+      { id: 'salon-window', label: 'Fireplace & Park Windows', sub: 'Panoramic Central Park Outlook' },
+      { id: 'dining', label: 'Formal Dining Gallery', sub: 'Entertaining Dining Room' },
+      { id: 'kitchen', label: 'Chef’s Marble Kitchen', sub: 'Bespoke Culinary Suite' },
+      { id: 'primary-suite', label: 'Penthouse Primary Suite', sub: 'Corner Master Residence' },
+      { id: 'spa-bath', label: 'Marble Spa Bath', sub: 'Private Wellness Bath' },
+      { id: 'terrace', label: 'Private Central Park Terrace', sub: 'Open-Air Manhattan Skyline Terrace' },
+    ],
+  },
+];

@@ -3,101 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Plaza Hotel &amp; Residences — 3D Walkthrough &amp; 4K 360° Tour</title>
-  <meta name="description" content="Walk The Plaza Hotel & Residences in New York, from Fifth Avenue through the lobby and Palm Court to Penthouse 1802.">
-  <meta name="theme-color" content="#0c0d10">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0d10'/%3E%3Ctext x='16' y='23' font-family='Didot,Georgia,serif' font-size='20' fill='%23d8be8a' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="./assets/video/limo-poster.jpg">
+  <title>The Plaza Hotel &amp; Residences — 6K Photorealistic 360° Tour</title>
+  <meta name="description" content="Explore The Plaza Hotel & Residences in New York in 6K photorealistic 360° — from Fifth Avenue arrival through every lobby venue, the historic brass elevator, and every room tier up to Penthouse 1802.">
+  <meta name="theme-color" content="#14110d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Ctext x='16' y='23' font-family='Didot,Georgia,serif' font-size='20' fill='%23ead9b5' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="./assets/ext-overhead-limo.jpg">
   <link rel="modulepreload" href="./nodes.js">
   <link rel="stylesheet" href="./styles.css">
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
   </script>
 </head>
-<body data-app="walk" data-mode="exterior">
-  <main id="tour" aria-label="The Plaza walkthrough">
+<body data-mode="exterior">
+  <main id="tour" aria-label="The Plaza 6K 360° architectural walkthrough">
     <canvas id="view" aria-label="360 degree view. Drag to look around."></canvas>
 
     <div id="exterior">
       <div id="ext-stage">
-        <div id="ext-layers" role="img" aria-label="The Plaza seen from Grand Army Plaza"></div>
+        <div id="ext-layers" role="img" aria-label="The Plaza Hotel on Fifth Avenue"></div>
         <button id="ext-hotspot" type="button">
-          <span class="hs-label"></span>
+          <span class="hs-label">Enter The Plaza →</span>
           <span class="hs-ring" aria-hidden="true"></span>
         </button>
       </div>
     </div>
 
     <div id="ring-tip" aria-hidden="true"></div>
+
+    <!-- Interactive Brass Elevator Floor Panel (shown inside elevator-cab) -->
+    <aside id="elevator-panel" aria-label="Historic Brass Elevator Floor Panel" hidden>
+      <div class="ep-head">
+        <span class="ep-eyebrow">Historic Brass Lift</span>
+        <h2>Select Floor</h2>
+      </div>
+      <div id="ep-floors" class="ep-floors"></div>
+    </aside>
+
+    <!-- Suite Corridor Callout Banner (shown when standing outside a suite door) -->
+    <div id="corridor-cta" hidden>
+      <div class="cc-info">
+        <span id="cc-suite-no" class="cc-kicker">SUITE 1800</span>
+        <strong id="cc-suite-title">The Royal Suite</strong>
+      </div>
+      <button id="btn-open-suite-door" type="button">Open Suite Door →</button>
+    </div>
+
+    <!-- Brass Elevator Ride Animation Overlay -->
+    <div id="elevator-overlay" aria-hidden="true">
+      <div class="eo-header">
+        <div class="eo-dial">
+          <svg class="eo-dial-svg" viewBox="0 0 220 118" aria-hidden="true">
+            <path d="M 18 108 A 92 92 0 0 1 202 108" fill="none" stroke="rgba(234,217,181,0.32)" stroke-width="3"/>
+            <path d="M 28 108 A 82 82 0 0 1 192 108" fill="none" stroke="rgba(234,217,181,0.16)" stroke-width="1"/>
+            <g id="eo-needle" transform="rotate(-78 110 108)">
+              <line x1="110" y1="108" x2="110" y2="26" stroke="#f0d9a3" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="110" cy="108" r="6" fill="#d8b56c"/>
+            </g>
+          </svg>
+          <div class="eo-floor-readout">
+            <span class="eo-dir" id="eo-dir">▲</span>
+            <span class="eo-num" id="eo-num">1</span>
+          </div>
+        </div>
+        <p id="eo-dest" class="eo-dest">Ascending to Floor 20 · The Penthouse Suite</p>
+      </div>
+      <div class="eo-doors">
+        <div class="eo-door eo-door-l"></div>
+        <div class="eo-door eo-door-r"></div>
+      </div>
+    </div>
+
+    <!-- Hands-Free Cinematic Brass-Lever & Suite Door Opening Overlay -->
+    <div id="door-overlay" data-type="double" aria-hidden="true">
+      <div class="do-stage">
+        <div class="do-frame">
+          <div class="do-plaque">
+            <span id="do-plaque-no">SUITE 1800</span>
+            <span id="do-plaque-title">THE ROYAL SUITE</span>
+          </div>
+          <div class="do-aperture">
+            <div class="do-leaf do-leaf-l">
+              <div class="do-molding do-molding-top"></div>
+              <div class="do-molding do-molding-bot"></div>
+              <div class="do-hardware do-hw-l">
+                <div class="do-backplate"></div>
+                <div class="do-rose"></div>
+                <div class="do-lever do-lever-l"></div>
+              </div>
+            </div>
+            <div class="do-leaf do-leaf-r">
+              <div class="do-molding do-molding-top"></div>
+              <div class="do-molding do-molding-bot"></div>
+              <div class="do-hardware do-hw-r">
+                <div class="do-backplate"></div>
+                <div class="do-rose"></div>
+                <div class="do-lever do-lever-r"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <section id="walk-stage" aria-label="Filmed walkthrough. Click to play or pause.">
-    <video class="walk-vid active" src="./assets/video/plaza-walkthrough.mp4" poster="./assets/video/limo-poster.jpg" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
-    <video class="walk-vid" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
-    <button id="walk-start" type="button" hidden><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.6 1.3a.6.6 0 0 1 .9-.5l7.4 4.7a.6.6 0 0 1 0 1L3.5 11.2a.6.6 0 0 1-.9-.5z"/></svg> Walk Through The Plaza</button>
-  </section>
-
-  <header id="topbar">
-    <div id="brand">
-      <h1>The Plaza</h1>
-      <p id="residence">Fifth Avenue · Residence 1802</p>
+  <!-- Top-Left Brand + Hamburger Sidebar Button -->
+  <header id="brand">
+    <div id="brand-top">
+      <button id="btn-menu" class="glass menu-btn" type="button" aria-label="Open Rooms and Venues Directory" aria-expanded="false" aria-controls="sidebar">
+        <svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M1 2h14M1 7h14M1 12h14"/>
+        </svg>
+        <span>Rooms &amp; Venues</span>
+      </button>
+      <div id="brand-title">
+        <h1>The Plaza</h1>
+        <p id="crumb"></p>
+      </div>
     </div>
-    <p id="crumb"></p>
     <div id="brand-actions">
       <button id="btn-back" class="glass" type="button"><span aria-hidden="true">←</span> Back</button>
       <button id="btn-exterior" class="glass" type="button">Exterior</button>
-    </div>
-
-    <div id="top-actions">
-      <button id="btn-play" class="glass" type="button">
-        <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.6 1.3a.6.6 0 0 1 .9-.5l7.4 4.7a.6.6 0 0 1 0 1L3.5 11.2a.6.6 0 0 1-.9-.5z"/></svg>
-        <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.2" width="2.8" height="9.6" rx=".7"/><rect x="7.2" y="1.2" width="2.8" height="9.6" rx=".7"/></svg>
-        <span id="play-label">Play Tour</span>
-      </button>
-      <button id="btn-resume" class="gold" type="button"><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.6 1.3a.6.6 0 0 1 .9-.5l7.4 4.7a.6.6 0 0 1 0 1L3.5 11.2a.6.6 0 0 1-.9-.5z"/></svg> Resume Walk</button>
-      <button id="btn-explore" class="gold" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><ellipse cx="8" cy="8" rx="6.3" ry="2.5"/></svg> Explore 360° Here</button>
-    </div>
-    <div id="mode-switch" class="glass-bar" role="group" aria-label="Viewing mode">
-      <button id="mode-walk" type="button" aria-pressed="true">3D Walk</button>
-      <button id="mode-360" type="button" aria-pressed="false">Explore 360°</button>
-    </div>
-
-    <div id="top-sub">
-      <p id="tour-status"></p>
-      <div id="tour-speed" class="glass-bar" role="group" aria-label="Tour speed">
-        <button id="tour-slower" type="button" aria-label="Slower">−</button>
-        <output id="tour-speed-badge">1.00×</output>
-        <button id="tour-faster" type="button" aria-label="Faster">+</button>
-      </div>
-      <div id="lighting" class="glass-bar" role="group" aria-label="Exterior lighting"></div>
-      <p id="hint"><span class="fine">Drag to look · Click floor rings · WASD to walk</span><span class="coarse">Drag to look · Tap floor rings</span></p>
+      <button id="btn-elevator-quick" class="glass" type="button">Brass Elevator</button>
     </div>
   </header>
 
-  <section id="transport" class="glass-bar" aria-label="Walkthrough controls">
-    <div id="chapters" role="group" aria-label="Chapters"></div>
-    <div id="scrub" role="slider" tabindex="0" aria-label="Walkthrough position" aria-valuemin="0">
-      <div id="scrub-track"><i id="scrub-fill"></i></div>
-      <i id="scrub-knob"></i>
+  <!-- Top-Right Play Tour + Speed Controls -->
+  <div id="tour-controls">
+    <div id="tour-bar" class="glass-bar">
+      <button id="btn-prev" class="tc-step" type="button" aria-label="Previous stop" title="Previous stop">‹</button>
+      <button id="btn-play" type="button">
+        <svg class="i-play" width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.6 1.3a.6.6 0 0 1 .9-.5l7.4 4.7a.6.6 0 0 1 0 1L3.5 11.2a.6.6 0 0 1-.9-.5z"/></svg>
+        <svg class="i-pause" width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.2" width="2.8" height="9.6" rx=".7"/><rect x="7.2" y="1.2" width="2.8" height="9.6" rx=".7"/></svg>
+        <span id="play-label">Play Tour</span>
+      </button>
+      <button id="btn-next" class="tc-step" type="button" aria-label="Next stop" title="Next stop">›</button>
     </div>
-    <div id="controls">
-      <div id="playback">
-        <button id="walk-prev" class="icon" type="button" aria-label="Previous chapter"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M2 2h1.6v10H2zM12 2.6v8.8a.5.5 0 0 1-.8.4L5 7.4a.5.5 0 0 1 0-.8l6.2-4.4a.5.5 0 0 1 .8.4z"/></svg></button>
-        <button id="walk-play" class="icon" type="button" aria-label="Play">
-          <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.6 1.3a.6.6 0 0 1 .9-.5l7.4 4.7a.6.6 0 0 1 0 1L3.5 11.2a.6.6 0 0 1-.9-.5z"/></svg>
-          <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.2" width="2.8" height="9.6" rx=".7"/><rect x="7.2" y="1.2" width="2.8" height="9.6" rx=".7"/></svg>
-        </button>
-        <button id="walk-next" class="icon" type="button" aria-label="Next chapter"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M10.4 2H12v10h-1.6zM2 2.6v8.8a.5.5 0 0 0 .8.4L9 7.4a.5.5 0 0 0 0-.8L2.8 2.2a.5.5 0 0 0-.8.4z"/></svg></button>
-        <span id="walk-time">0:00 / 1:04</span>
-      </div>
-      <div id="speed" role="group" aria-label="Playback speed">
-        <div id="speed-presets"></div>
-        <input id="speed-range" type="range" min="0.25" max="2.5" step="0.05" value="1" aria-label="Speed">
-        <output id="speed-badge" for="speed-range">1.00×</output>
-      </div>
-      <button id="walk-explore" class="glass" type="button" aria-label="Explore 360° Here"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="8" cy="8" r="6.3"/><ellipse cx="8" cy="8" rx="6.3" ry="2.5"/></svg> <span><span class="wide">Explore </span>360°<span class="wide"> Here</span></span></button>
+    <div id="speed-pills" class="glass-bar" role="group" aria-label="Tour speed">
+      <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+      <button type="button" data-speed="1" aria-pressed="true">1×</button>
+      <button type="button" data-speed="1.5" aria-pressed="false">1.5×</button>
+      <button type="button" data-speed="2" aria-pressed="false">2×</button>
     </div>
-  </section>
+    <p id="tour-status"></p>
+  </div>
+
+  <!-- Collapsible Hamburger Sidebar Directory -->
+  <div id="sidebar-backdrop" hidden></div>
+  <aside id="sidebar" aria-label="Complete Hotel Directory" aria-hidden="true">
+    <div class="sb-header">
+      <div>
+        <span class="sb-eyebrow">The Plaza · Fifth Avenue</span>
+        <h2>Rooms &amp; Venues</h2>
+      </div>
+      <button id="btn-close-sidebar" type="button" aria-label="Close directory">✕</button>
+    </div>
+    <div id="sb-list" class="sb-list"></div>
+  </aside>
+
+  <div id="lighting" class="glass-bar" role="group" aria-label="Exterior view"></div>
+  <p id="hint"><span class="fine">Drag to look 360° · Click floor rings · WASD to walk · M for Rooms</span><span class="coarse">Drag to look 360° · Tap floor rings · Tap Rooms &amp; Venues to jump</span></p>
 
   <nav id="spaces" class="glass-bar" aria-label="Spaces">
     <div id="space-tabs"></div>
