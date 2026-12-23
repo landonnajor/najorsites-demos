@@ -428,18 +428,18 @@ async function openSuiteDoor(corridorNode, targetNode, recordHistory = true) {
   el.doorOverlay.classList.add('active');
   void el.doorOverlay.offsetWidth;
 
-  // Brief beat showing closed suite door
-  await wait(180);
+  // Ensure destination 6K panorama is decoded before starting the lever press so animation never stutters
+  const [tex] = await Promise.all([texPromise, wait(280)]);
 
-  // Phase 1: Hands-free antique brass lever presses smoothly ~28 deg downward to unlatch
+  // Phase 1: Hands-free antique brass lever presses smoothly ~28 deg downward (~0.35s) + tiny latch-click beat
   el.doorOverlay.classList.add('unlatching');
-  const [tex] = await Promise.all([texPromise, wait(380)]);
+  await wait(440);
 
   // Swap underlying 3D sphere to the suite entryway right as the doors begin swinging inward
   if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
   applyNodeImmediate(targetNode, tex, true);
 
-  // Phase 2: Lever releases back to horizontal & paneled door leaf(s) swing inward in 3D perspective
+  // Phase 2: Lever returns smoothly to horizontal as paneled door leaf(s) swing inward in 3D perspective
   el.doorOverlay.classList.remove('unlatching');
   el.doorOverlay.classList.add('opening');
   await wait(1240);
