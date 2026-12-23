@@ -429,11 +429,11 @@ async function openSuiteDoor(corridorNode, targetNode, recordHistory = true) {
   void el.doorOverlay.offsetWidth;
 
   // Brief beat showing closed suite door
-  await wait(160);
+  await wait(180);
 
   // Phase 1: Hands-free antique brass lever presses smoothly ~28 deg downward to unlatch
   el.doorOverlay.classList.add('unlatching');
-  const [tex] = await Promise.all([texPromise, wait(360)]);
+  const [tex] = await Promise.all([texPromise, wait(380)]);
 
   // Swap underlying 3D sphere to the suite entryway right as the doors begin swinging inward
   if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
@@ -442,7 +442,7 @@ async function openSuiteDoor(corridorNode, targetNode, recordHistory = true) {
   // Phase 2: Lever releases back to horizontal & paneled door leaf(s) swing inward in 3D perspective
   el.doorOverlay.classList.remove('unlatching');
   el.doorOverlay.classList.add('opening');
-  await wait(1220);
+  await wait(1240);
 
   // Phase 3: Smooth dissolve as camera completes forward dolly into the suite
   el.doorOverlay.classList.add('fading');
@@ -1000,3 +1000,183 @@ function paint() {
     setTimeout(() => el.hint.classList.add('quiet'), 6500);
   }
 }
+
+let busyCount = 0;
+function busy() {
+  let finished = false;
+  let counted = false;
+  const timer = setTimeout(() => {
+    counted = true;
+    busyCount += 1;
+    el.loading.classList.add('show');
+  }, 200);
+  return () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    if (counted) {
+      busyCount = Math.max(0, busyCount - 1);
+      if (!busyCount) el.loading.classList.remove('show');
+    }
+  };
+}
+
+let toastTimer = null;
+function toast(msg) {
+  el.toast.textContent = msg;
+  el.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove('show'), 3600);
+}
+
+el.back.addEventListener('click', stepBack);
+el.toExterior.addEventListener('click', () => { pauseTour(); visit('exterior'); });
+el.toElevator.addEventListener('click', () => { pauseTour(); visit('elevator-cab'); });
+el.menuBtn.addEventListener('click', () => setSidebar(!sidebarOpen));
+el.closeSidebar.addEventListener('click', () => setSidebar(false));
+el.sidebarBackdrop.addEventListener('click', () => setSidebar(false));
+el.play.addEventListener('click', togglePlay);
+el.btnPrev.addEventListener('click', () => stepTour(-1));
+el.btnNext.addEventListener('click', () => stepTour(1));
+el.btnOpenDoor.addEventListener('click', () => {
+  if (current.isCorridor && current.enters) visit(current.enters, { openDoor: true });
+});
+for (const b of el.speedPills.querySelectorAll('button')) {
+  b.addEventListener('click', () => setSpeed(Number(b.dataset.speed)));
+}
+
+/* ───────────── Main Animation Loop ───────────── */
+
+let lastFrame = performance.now();
+
+function step(now) {
+  const dt = clamp((now - lastFrame) / 1000, 0.001, 0.08);
+  lastFrame = now;
+
+  // 1. Slow, calm Ken Burns architectural drift on the Overhead Limo Arrival
+  if (current.type === 'exterior' && !calm() && !el.stage.style.transition) {
+    extDriftT += dt;
+    const wave = 0.5 - 0.5 * Math.cos((extDriftT / 14) * TAU);
+    const s = 1.0 + wave * 0.075;
+    el.stage.style.transform = `scale(${s.toFixed(4)})`;
+  }
+
+  // 2. Active interior-to-interior forward-dolly transition
+  if (trans) {
+    const rawP = clamp((now - trans.startTime) / WALK_MS, 0, 1);
+    const p = (!trans.tex && !trans.failed && rawP > HOLD_AT) ? HOLD_AT : rawP;
+    if (trans.failed) {
+      trans.doneBusy();
+      trans = null;
+      toast('Could not load panorama');
+    } else {
+      const k = easeInOut(p);
+      view.yaw = lerp(trans.startYaw, trans.aimYaw, smoothstep(0, 0.55, p));
+      view.pitch = lerp(trans.startPitch, GLIDE_PITCH, smoothstep(0, 0.55, p));
+      view.fov = lerp(trans.startFov, FOV_GLIDE, smoothstep(0, 0.65, p));
+
+      if (trans.tex && p >= 0.42) {
+        if (!trans.swapped) {
+          trans.swapped = true;
+          sphereMatB.map = trans.tex;
+          sphereMatB.needsUpdate = true;
+        }
+        const blend = smoothstep(0.42, 0.96, p);
+        sphereMatB.opacity = blend;
+        sphereMatA.opacity = 1 - blend;
+      }
+
+      if (p >= 1) {
+        const done = trans;
+        done.doneBusy();
+        trans = null;
+        if (done.record && current.id !== done.to.id) history.push(current.id);
+        applyNodeImmediate(done.to, done.tex, true);
+        if (tour.on) beginStop();
+      }
+    }
+  } else if (current.type === 'pano') {
+    // 3. Normal 360° look + keyboard turn + inertia
+    if (keys.has('left')) view.yawTo -= KEY_TURN * dt;
+    if (keys.has('right')) view.yawTo += KEY_TURN * dt;
+
+    if (!pointers.size && !tour.on) {
+      view.yawTo += view.spinYaw * dt;
+      view.pitchTo = clamp(view.pitchTo + view.spinPitch * dt, PITCH_MIN, PITCH_MAX);
+      const decay = Math.exp(-5.5 * dt);
+      view.spinYaw *= decay;
+      view.spinPitch *= decay;
+    }
+
+    updateTour(dt);
+
+    const a = damp(12, dt);
+    view.yaw = lerp(view.yaw, view.yawTo, a);
+    view.pitch = lerp(view.pitch, view.pitchTo, a);
+    view.fov = lerp(view.fov, view.fovTo, damp(view.fovRate, dt));
+
+    // Animate 3D floor rings & hover tooltip
+    if (mouse && !pointers.size && !overlayBusy) {
+      setHover(pick(mouse.x, mouse.y));
+    }
+    for (const r of rings) {
+      const targetScale = r === hoveredRing ? 1.24 : 1.0;
+      r.scale = lerp(r.scale, targetScale, damp(12, dt));
+      r.group.scale.setScalar(r.scale);
+    }
+    positionTip();
+  } else {
+    updateTour(dt);
+  }
+
+  // 4. Render 3D 360° scene
+  if (renderer && current.type === 'pano') {
+    camera.fov = view.fov;
+    camera.updateProjectionMatrix();
+    const lookX = -Math.sin(view.yaw) * Math.cos(view.pitch);
+    const lookY = Math.sin(view.pitch);
+    const lookZ = Math.cos(view.yaw) * Math.cos(view.pitch);
+    camera.lookAt(lookX, lookY, lookZ);
+    renderer.clear();
+    renderer.render(scene, camera);
+  }
+
+  requestAnimationFrame(step);
+}
+
+/* ───────────── Public QA & Inspection API ───────────── */
+
+window.PLAZA_TOUR = {
+  visit: (id, opts) => visit(id, opts),
+  openSidebar: (open) => setSidebar(Boolean(open)),
+  setLighting: (id) => setLighting(id, 0),
+  rideElevatorTo: (id) => rideElevator(NODE_MAP.get(id), true),
+  triggerDoorOpen: (corridorId) => {
+    const c = NODE_MAP.get(corridorId);
+    if (c?.enters) return openSuiteDoor(c, NODE_MAP.get(c.enters), true);
+  },
+  startTour,
+  pauseTour,
+  setSpeed,
+  getState: () => ({
+    id: current.id,
+    name: current.name,
+    floor: currentFloor,
+    lighting,
+    sidebarOpen,
+    tourOn: tour.on,
+    tourSpeed: tour.speed,
+    totalNodes: NODES.length,
+    totalTourStops: TOUR.length,
+  }),
+};
+
+/* ───────────── Boot ───────────── */
+
+buildSidebar();
+buildElevatorPanel();
+setLighting('limo', 0);
+paint();
+loadTexture('./assets/entrance.jpg').catch(() => {});
+loadTexture('./assets/lobby-center.jpg').catch(() => {});
+requestAnimationFrame(step);
