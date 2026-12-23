@@ -17,6 +17,7 @@
 <body data-mode="exterior">
   <main id="tour" aria-label="The Plaza 6K 360° architectural walkthrough">
     <canvas id="view" aria-label="360 degree view. Drag to look around."></canvas>
+    <div id="top-scrim" aria-hidden="true"></div>
 
     <div id="exterior">
       <div id="ext-stage">
@@ -48,62 +49,16 @@
       <button id="btn-open-suite-door" type="button">Open Suite Door →</button>
     </div>
 
-    <!-- Brass Elevator Ride Animation Overlay -->
-    <div id="elevator-overlay" aria-hidden="true">
-      <div class="eo-header">
-        <div class="eo-dial">
-          <svg class="eo-dial-svg" viewBox="0 0 220 118" aria-hidden="true">
-            <path d="M 18 108 A 92 92 0 0 1 202 108" fill="none" stroke="rgba(234,217,181,0.32)" stroke-width="3"/>
-            <path d="M 28 108 A 82 82 0 0 1 192 108" fill="none" stroke="rgba(234,217,181,0.16)" stroke-width="1"/>
-            <g id="eo-needle" transform="rotate(-78 110 108)">
-              <line x1="110" y1="108" x2="110" y2="26" stroke="#f0d9a3" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="110" cy="108" r="6" fill="#d8b56c"/>
-            </g>
-          </svg>
-          <div class="eo-floor-readout">
-            <span class="eo-dir" id="eo-dir">▲</span>
-            <span class="eo-num" id="eo-num">1</span>
-          </div>
-        </div>
-        <p id="eo-dest" class="eo-dest">Ascending to Floor 20 · The Penthouse Suite</p>
-      </div>
-      <div class="eo-doors">
-        <div class="eo-door eo-door-l"></div>
-        <div class="eo-door eo-door-r"></div>
+    <!-- Photorealistic First-Person Video Transition Overlay (Brass Elevator & Hands-Free Suite Door Opening) -->
+    <div id="video-overlay" aria-hidden="true">
+      <video id="transition-video" playsinline muted preload="auto"></video>
+      <div id="vo-hud" hidden>
+        <span id="vo-dir" class="vo-dir"></span>
+        <span id="vo-num" class="vo-num"></span>
+        <span id="vo-label" class="vo-label"></span>
       </div>
     </div>
-
-    <!-- Hands-Free Cinematic Brass-Lever & Suite Door Opening Overlay -->
-    <div id="door-overlay" data-type="double" aria-hidden="true">
-      <div class="do-stage">
-        <div class="do-frame">
-          <div class="do-plaque">
-            <span id="do-plaque-no">SUITE 1800</span>
-            <span id="do-plaque-title">THE ROYAL SUITE</span>
-          </div>
-          <div class="do-aperture">
-            <div class="do-leaf do-leaf-l">
-              <div class="do-molding do-molding-top"></div>
-              <div class="do-molding do-molding-bot"></div>
-              <div class="do-hardware do-hw-l">
-                <div class="do-backplate"></div>
-                <div class="do-rose"></div>
-                <div class="do-lever do-lever-l"></div>
-              </div>
-            </div>
-            <div class="do-leaf do-leaf-r">
-              <div class="do-molding do-molding-top"></div>
-              <div class="do-molding do-molding-bot"></div>
-              <div class="do-hardware do-hw-r">
-                <div class="do-backplate"></div>
-                <div class="do-rose"></div>
-                <div class="do-lever do-lever-r"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <video id="preload-video" muted preload="auto" hidden aria-hidden="true"></video>
   </main>
 
   <!-- Top-Left Brand + Hamburger Sidebar Button -->

@@ -76,18 +76,17 @@ const el = {
   sbList: $('sb-list'),
   elevatorPanel: $('elevator-panel'),
   epFloors: $('ep-floors'),
-  elevatorOverlay: $('elevator-overlay'),
-  eoNeedle: $('eo-needle'),
-  eoDir: $('eo-dir'),
-  eoNum: $('eo-num'),
-  eoDest: $('eo-dest'),
+  videoOverlay: $('video-overlay'),
+  transVideo: $('transition-video'),
+  preloadVideo: $('preload-video'),
+  voHud: $('vo-hud'),
+  voDir: $('vo-dir'),
+  voNum: $('vo-num'),
+  voLabel: $('vo-label'),
   corridorCta: $('corridor-cta'),
   ccSuiteNo: $('cc-suite-no'),
   ccSuiteTitle: $('cc-suite-title'),
   btnOpenDoor: $('btn-open-suite-door'),
-  doorOverlay: $('door-overlay'),
-  doPlaqueNo: $('do-plaque-no'),
-  doPlaqueTitle: $('do-plaque-title'),
   lighting: $('lighting'),
   hint: $('hint'),
   spaces: $('spaces'),
@@ -348,7 +347,87 @@ el.hotspot.addEventListener('click', () => {
   visit('entrance');
 });
 
-/* ───────────── Brass Elevator Ride Animation ───────────── */
+/* ───────────── Photorealistic First-Person Video Transition Engine ───────────── */
+
+const ELEVATOR_VIDEO = './assets/video/elevator-ride.mp4';
+let lastPreloadedVideo = '';
+
+function preloadTransitionVideo(src) {
+  if (!src || src === lastPreloadedVideo || !el.preloadVideo) return;
+  lastPreloadedVideo = src;
+  el.preloadVideo.src = src;
+  el.preloadVideo.load();
+}
+
+function playFullscreenVideo(src, { playbackRate = 0.85, onMidpoint = null, onProgress = null, maxMs = 9000 } = {}) {
+  return new Promise((resolve) => {
+    const vid = el.transVideo;
+    let settled = false;
+    let midpointFired = false;
+    let rafId = 0;
+
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      cancelAnimationFrame(rafId);
+      clearTimeout(guardTimer);
+      vid.removeEventListener('ended', onEnd);
+      vid.removeEventListener('error', onErr);
+      resolve();
+    };
+    const onEnd = () => finish();
+    const onErr = () => finish();
+    const guardTimer = setTimeout(finish, maxMs);
+
+    vid.pause();
+    vid.currentTime = 0;
+    vid.muted = true;
+    vid.playsInline = true;
+    vid.loop = false;
+    vid.src = src;
+    vid.playbackRate = playbackRate;
+    vid.addEventListener('ended', onEnd, { once: true });
+    vid.addEventListener('error', onErr, { once: true });
+
+    const tick = () => {
+      if (settled) return;
+      const dur = vid.duration && Number.isFinite(vid.duration) ? vid.duration : 5.5;
+      const frac = clamp(vid.currentTime / Math.max(0.1, dur), 0, 1);
+      if (onProgress) onProgress(frac, vid.currentTime, dur);
+      if (!midpointFired && frac >= 0.45) {
+        midpointFired = true;
+        if (onMidpoint) onMidpoint();
+      }
+      // Begin seamless crossfade into destination 360 sphere on the final 0.35s
+      if (dur > 1 && vid.currentTime >= dur - 0.35) {
+        finish();
+        return;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const startPlay = () => {
+      vid.playbackRate = playbackRate;
+      const p = vid.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          rafId = requestAnimationFrame(tick);
+        }).catch(() => finish());
+      } else {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    if (vid.readyState >= 2) {
+      startPlay();
+    } else {
+      vid.addEventListener('canplay', startPlay, { once: true });
+      vid.load();
+    }
+  });
+}
+
+/* ───────────── Real Photorealistic Brass Elevator Ride ───────────── */
 
 async function rideElevator(targetNode, recordHistory = true) {
   if (overlayBusy || !targetNode) return;
@@ -356,99 +435,113 @@ async function rideElevator(targetNode, recordHistory = true) {
   const fromF = currentFloor || 1;
   const toF = targetNode.floor || 1;
   const goingUp = toF >= fromF;
-
-  // Start preloading destination texture right away
-  const texPromise = targetNode.type === 'pano' ? loadTexture(targetNode.src).catch(() => null) : Promise.resolve(null);
-
   const floorTitle = targetNode.suiteTitle || targetNode.short || targetNode.name;
-  el.eoDir.textContent = goingUp ? '▲' : '▼';
-  el.eoNum.textContent = String(fromF);
-  el.eoDest.textContent = `${goingUp ? 'Ascending' : 'Descending'} to Floor ${toF} · ${floorTitle}`;
-  const setNeedle = (f) => {
-    const frac = clamp((f - 1) / 19, 0, 1);
-    const deg = lerp(-76, 76, frac);
-    el.eoNeedle.setAttribute('transform', `rotate(${deg.toFixed(1)} 110 108)`);
-  };
-  setNeedle(fromF);
 
-  el.elevatorOverlay.classList.add('active');
-  // Force reflow before closing brass doors
-  void el.elevatorOverlay.offsetWidth;
-  el.elevatorOverlay.classList.add('closed');
-  await wait(calm() ? 180 : 620);
+  // Preload destination 6K panorama immediately while video starts
+  const texPromise = targetNode.type === 'pano' ? loadTexture(targetNode.src).catch(() => null) : Promise.resolve(null);
+  let swapped = false;
 
-  // Count visibly floor-by-floor
-  const steps = Math.abs(toF - fromF);
-  const stepMs = steps > 0 ? clamp(Math.round(1250 / steps), 65, 220) : 200;
-  if (!calm() && steps > 0) {
-    const dir = goingUp ? 1 : -1;
-    for (let f = fromF + dir; goingUp ? f <= toF : f >= toF; f += dir) {
-      el.eoNum.textContent = String(f);
-      setNeedle(f);
-      await wait(stepMs);
-    }
+  el.voDir.textContent = goingUp ? '▲' : '▼';
+  el.voNum.textContent = `Floor ${fromF}`;
+  el.voLabel.textContent = `· ${floorTitle}`;
+  el.voHud.hidden = false;
+
+  el.videoOverlay.classList.remove('fading');
+  el.videoOverlay.classList.add('active');
+
+  if (calm()) {
+    const tex = await texPromise;
+    if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
+    applyNodeImmediate(targetNode, tex);
+    await wait(220);
   } else {
-    el.eoNum.textContent = String(toF);
-    setNeedle(toF);
-    await wait(240);
+    let lastShownFloor = fromF;
+    await playFullscreenVideo(ELEVATOR_VIDEO, {
+      playbackRate: 0.85,
+      onProgress: (frac) => {
+        // Count smoothly floor-by-floor while the real brass doors are closed (frac 0.22 -> 0.76)
+        const t = clamp((frac - 0.22) / 0.54, 0, 1);
+        const f = Math.round(lerp(fromF, toF, t));
+        if (f !== lastShownFloor) {
+          lastShownFloor = f;
+          el.voNum.textContent = `Floor ${f}`;
+        }
+      },
+      onMidpoint: async () => {
+        const tex = await texPromise;
+        if (!swapped) {
+          swapped = true;
+          if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
+          applyNodeImmediate(targetNode, tex);
+        }
+      },
+    });
+    if (!swapped) {
+      const tex = await texPromise;
+      if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
+      applyNodeImmediate(targetNode, tex);
+    }
   }
 
-  el.eoDest.textContent = `Arrived · Floor ${toF} · ${floorTitle}`;
-  const tex = await texPromise;
-
-  // Swap 3D scene cleanly behind closed brass doors
-  if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
-  applyNodeImmediate(targetNode, tex);
-  await wait(calm() ? 140 : 320);
-
-  // Open brass doors smoothly to reveal destination floor corridor
-  el.elevatorOverlay.classList.remove('closed');
-  await wait(calm() ? 160 : 620);
-  el.elevatorOverlay.classList.remove('active');
+  // Smooth crossfade out of opening brass doors straight into the 6K floor corridor
+  el.videoOverlay.classList.add('fading');
+  await wait(420);
+  el.transVideo.pause();
+  el.videoOverlay.classList.remove('active', 'fading');
+  el.voHud.hidden = true;
   overlayBusy = false;
 
   if (tour.on) beginStop();
 }
 
-/* ───────────── Hands-Free Cinematic Brass-Lever & Suite Door Opening ───────────── */
+/* ───────────── Real Photorealistic Hands-Free Brass-Lever Suite Door Opening ───────────── */
 
 async function openSuiteDoor(corridorNode, targetNode, recordHistory = true) {
   if (overlayBusy || !targetNode) return;
   overlayBusy = true;
 
-  // Preload destination suite 6K panorama
   const texPromise = loadTexture(targetNode.src).catch(() => null);
+  const doorVid = corridorNode.doorVideo || './assets/video/door-enter-king.mp4';
+  let swapped = false;
 
-  el.doorOverlay.dataset.type = corridorNode.doorType || 'double';
-  el.doPlaqueNo.textContent = (corridorNode.suiteNo || '').toUpperCase();
-  el.doPlaqueTitle.textContent = (corridorNode.suiteTitle || targetNode.short || '').toUpperCase();
+  el.voDir.textContent = '';
+  el.voNum.textContent = (corridorNode.suiteNo || '').toUpperCase();
+  el.voLabel.textContent = (corridorNode.suiteTitle || targetNode.short || '').toUpperCase();
+  el.voHud.hidden = false;
 
-  // Reset classes cleanly
-  el.doorOverlay.classList.remove('unlatching', 'opening', 'fading');
-  el.doorOverlay.classList.add('active');
-  void el.doorOverlay.offsetWidth;
+  el.videoOverlay.classList.remove('fading');
+  el.videoOverlay.classList.add('active');
 
-  // Ensure destination 6K panorama is decoded before starting the lever press so animation never stutters
-  const [tex] = await Promise.all([texPromise, wait(280)]);
+  if (calm()) {
+    const tex = await texPromise;
+    if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
+    applyNodeImmediate(targetNode, tex, true);
+    await wait(200);
+  } else {
+    await playFullscreenVideo(doorVid, {
+      playbackRate: 0.85,
+      onMidpoint: async () => {
+        const tex = await texPromise;
+        if (!swapped) {
+          swapped = true;
+          if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
+          applyNodeImmediate(targetNode, tex, true);
+        }
+      },
+    });
+    if (!swapped) {
+      const tex = await texPromise;
+      if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
+      applyNodeImmediate(targetNode, tex, true);
+    }
+  }
 
-  // Phase 1: Hands-free antique brass lever presses smoothly ~28 deg downward (~0.35s) + tiny latch-click beat
-  el.doorOverlay.classList.add('unlatching');
-  await wait(440);
-
-  // Swap underlying 3D sphere to the suite entryway right as the doors begin swinging inward
-  if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
-  applyNodeImmediate(targetNode, tex, true);
-
-  // Phase 2: Lever returns smoothly to horizontal as paneled door leaf(s) swing inward in 3D perspective
-  el.doorOverlay.classList.remove('unlatching');
-  el.doorOverlay.classList.add('opening');
-  await wait(1240);
-
-  // Phase 3: Smooth dissolve as camera completes forward dolly into the suite
-  el.doorOverlay.classList.add('fading');
-  await wait(340);
-
-  el.doorOverlay.classList.remove('active', 'opening', 'fading', 'unlatching');
+  // Seamless dissolve from the video's final inside-room frame straight into the 6K 360° room
+  el.videoOverlay.classList.add('fading');
+  await wait(380);
+  el.transVideo.pause();
+  el.videoOverlay.classList.remove('active', 'fading');
+  el.voHud.hidden = true;
   overlayBusy = false;
 
   if (tour.on) beginStop();
@@ -481,6 +574,8 @@ function applyNodeImmediate(node, tex, dollyIn = false) {
     view.spinYaw = view.spinPitch = 0;
     buildRings(node);
     preloadNeighbors(node);
+    if (node.isCorridor && node.doorVideo) preloadTransitionVideo(node.doorVideo);
+    else if (node.isElevator) preloadTransitionVideo(ELEVATOR_VIDEO);
   }
   paint();
 }

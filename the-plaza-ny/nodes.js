@@ -4,7 +4,7 @@
  * and every Guestroom & Suite tier from Floor 4 (Plaza King) up to Floor 20 (Penthouse 1802).
  */
 const at = (u) => u * Math.PI * 2;
-const HERO = Math.PI;
+const HERO = 0;
 const PITCH = -0.08;
 
 export const SECTIONS = [
@@ -63,7 +63,7 @@ const pano = (id, section, floor, name, short, crumb, turn, links, extra = {}) =
   ...extra,
 });
 
-const corridor = (id, section, floor, suiteNo, suiteTitle, doorType, enters, nextFloorCorridor) => pano(
+const corridor = (id, section, floor, suiteNo, suiteTitle, doorType, enters, nextFloorCorridor, doorVideo) => pano(
   id,
   section,
   floor,
@@ -72,9 +72,9 @@ const corridor = (id, section, floor, suiteNo, suiteTitle, doorType, enters, nex
   `Floor ${floor} — Outside ${suiteNo} (${suiteTitle})`,
   0,
   [
-    { to: enters, label: `Open Door to ${suiteTitle}`, yaw: at(0.5), dist: 248, primary: true, openDoor: true },
-    { to: 'elevator-cab', label: 'Return to Brass Elevator', yaw: at(0), dist: 268 },
-    ...(nextFloorCorridor ? [{ to: nextFloorCorridor, label: 'Take Elevator to Next Tier', yaw: at(0.08), dist: 280, viaElevator: true }] : []),
+    { to: enters, label: `Open Door to ${suiteTitle}`, yaw: 0, dist: 248, primary: true, openDoor: true },
+    { to: 'elevator-cab', label: 'Return to Brass Elevator', yaw: Math.PI, dist: 268 },
+    ...(nextFloorCorridor ? [{ to: nextFloorCorridor, label: 'Take Elevator to Next Tier', yaw: Math.PI + 0.32, dist: 280, viaElevator: true }] : []),
   ],
   {
     asset: 'corridor-suite-door',
@@ -83,6 +83,7 @@ const corridor = (id, section, floor, suiteNo, suiteTitle, doorType, enters, nex
     suiteTitle,
     doorType,
     enters,
+    doorVideo,
     dwellSec: 3.0,
     pitch: -0.04,
   }
@@ -124,7 +125,7 @@ export const NODES = [
     { to: 'elevator-hall', label: 'Walk to Historic Elevators', yaw: at(0.17), dist: 274 },
     { to: 'entrance', label: 'Return to Grand Entrance', yaw: at(0), dist: 270 },
   ]),
-  pano('concierge', 'lobby', 1, 'Reception & Concierge Desk', 'Concierge', `${F1} — Reception & Concierge`, 0.25, [
+  pano('concierge', 'lobby', 1, 'Reception & Concierge Desk', 'Concierge', `${F1} — Reception & Concierge`, Math.PI / 2, [
     { to: 'palm-court', label: 'Walk to The Palm Court', yaw: at(0.65), dist: 280, primary: true },
     { to: 'elevator-hall', label: 'Walk to Historic Elevators', yaw: at(0.85), dist: 280 },
     { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0.98), dist: 245 },
@@ -135,12 +136,12 @@ export const NODES = [
     { to: 'concierge', label: 'Walk to Reception & Concierge', yaw: at(0.08), dist: 240 },
     { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0), dist: 250 },
   ]),
-  pano('champagne-bar', 'lobby', 1, 'The Champagne Bar & Fifth Ave Lounge', 'Champagne Bar', `${F1} — The Champagne Bar`, -0.1, [
+  pano('champagne-bar', 'lobby', 1, 'The Champagne Bar & Fifth Ave Lounge', 'Champagne Bar', `${F1} — The Champagne Bar`, -Math.PI / 2, [
     { to: 'rose-club', label: 'Walk to The Rose Club Dining', yaw: at(0.56), dist: 272, primary: true },
     { to: 'lobby-center', label: 'Return to Grand Lobby', yaw: at(0.41), dist: 268 },
     { to: 'palm-court', label: 'Walk to The Palm Court', yaw: at(0.02), dist: 240 },
   ]),
-  pano('rose-club', 'lobby', 1, 'The Rose Club — Dining & Cocktail Lounge', 'Rose Club', `${F1} — The Rose Club`, 0, [
+  pano('rose-club', 'lobby', 1, 'The Rose Club — Dining & Cocktail Lounge', 'Rose Club', `${F1} — The Rose Club`, Math.PI / 2, [
     { to: 'grand-ballroom', label: 'Walk to The Grand Ballroom', yaw: at(0.36), dist: 275, primary: true },
     { to: 'staircase', label: 'Walk to the Grand Staircase', yaw: at(0.66), dist: 272 },
     { to: 'champagne-bar', label: 'Return to The Champagne Bar', yaw: at(0.04), dist: 250 },
@@ -172,18 +173,18 @@ export const NODES = [
   }),
 
   /* ───────────── Floor 4 · Plaza King Room ───────────── */
-  corridor('corr-4', 'rooms', 4, 'Room 412', 'Plaza King Room', 'single', 'room-plaza-king', 'corr-7'),
-  pano('room-plaza-king', 'rooms', 4, 'Plaza King Room — Bedroom', 'Plaza King', 'Floor 4 · Room 412 — Plaza King Room', 0, [
+  corridor('corr-4', 'rooms', 4, 'Room 412', 'Plaza King Room', 'single', 'room-plaza-king', 'corr-7', './assets/video/door-enter-king.mp4'),
+  pano('room-plaza-king', 'rooms', 4, 'Plaza King Room — Bedroom', 'Plaza King', 'Floor 4 · Room 412 — Plaza King Room', -Math.PI / 2, [
     { to: 'room-plaza-bath', label: 'Walk into 24K Gold Marble Bath', yaw: at(0.67), dist: 258, primary: true },
     { to: 'corr-4', label: 'Step Out to Floor 4 Corridor', yaw: at(0), dist: 265 },
   ]),
-  pano('room-plaza-bath', 'rooms', 4, 'Plaza King — 24K Gold Marble Bath', '24K Gold Bath', 'Floor 4 · Room 412 — 24K Gold Marble Bath', 0, [
+  pano('room-plaza-bath', 'rooms', 4, 'Plaza King — 24K Gold Marble Bath', '24K Gold Bath', 'Floor 4 · Room 412 — 24K Gold Marble Bath', -Math.PI / 2, [
     { to: 'corr-7', label: 'Elevator to Floor 7 · Deluxe Rose Suite', yaw: at(0.06), dist: 260, primary: true, viaElevator: true },
     { to: 'room-plaza-king', label: 'Return to Plaza King Bedroom', yaw: at(0.94), dist: 255 },
   ]),
 
   /* ───────────── Floor 7 · Deluxe Rose Suite ───────────── */
-  corridor('corr-7', 'rooms', 7, 'Suite 708', 'Deluxe Rose Suite', 'single', 'suite-deluxe-rose', 'corr-10'),
+  corridor('corr-7', 'rooms', 7, 'Suite 708', 'Deluxe Rose Suite', 'single', 'suite-deluxe-rose', 'corr-10', './assets/video/door-enter-deluxe-rose.mp4'),
   pano('suite-deluxe-rose', 'rooms', 7, 'Deluxe Rose Suite — Sunlit Parlor', 'Deluxe Rose Parlor', 'Floor 7 · Suite 708 — Deluxe Rose Suite', 0, [
     { to: 'suite-deluxe-rose-bed', label: 'Walk into King Bedroom', yaw: at(0.69), dist: 262, primary: true },
     { to: 'corr-7', label: 'Step Out to Floor 7 Corridor', yaw: at(0), dist: 268 },
@@ -194,7 +195,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 10 · Edwardian Suite ───────────── */
-  corridor('corr-10', 'rooms', 10, 'Suite 1004', 'Edwardian Suite', 'single', 'suite-edwardian', 'corr-14'),
+  corridor('corr-10', 'rooms', 10, 'Suite 1004', 'Edwardian Suite', 'single', 'suite-edwardian', 'corr-14', './assets/video/door-enter-edwardian.mp4'),
   pano('suite-edwardian', 'rooms', 10, 'Edwardian Suite — Formal Salon', 'Edwardian Salon', 'Floor 10 · Suite 1004 — Edwardian Suite', 0, [
     { to: 'suite-edwardian-bed', label: 'Walk into Fifth Ave Bedroom', yaw: at(0.79), dist: 268, primary: true },
     { to: 'corr-10', label: 'Step Out to Floor 10 Corridor', yaw: at(0.06), dist: 268 },
@@ -205,7 +206,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 14 · Carnegie Partial Park View Suite ───────────── */
-  corridor('corr-14', 'rooms', 14, 'Suite 1406', 'Carnegie Park View Suite', 'double', 'suite-carnegie', 'corr-16'),
+  corridor('corr-14', 'rooms', 14, 'Suite 1406', 'Carnegie Park View Suite', 'double', 'suite-carnegie', 'corr-16', './assets/video/door-enter-carnegie.mp4'),
   pano('suite-carnegie', 'rooms', 14, 'Carnegie Suite — Living & Dining', 'Carnegie Living', 'Floor 14 · Suite 1406 — Carnegie Suite', 0, [
     { to: 'suite-carnegie-bed', label: 'Walk into Park View Bedroom', yaw: at(0.5), dist: 262, primary: true },
     { to: 'corr-14', label: 'Step Out to Floor 14 Corridor', yaw: at(0), dist: 268 },
@@ -216,18 +217,18 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 16 · Legacy Suite ───────────── */
-  corridor('corr-16', 'rooms', 16, 'Suite 1602', 'Legacy Suite', 'double', 'suite-legacy', 'corr-18'),
+  corridor('corr-16', 'rooms', 16, 'Suite 1602', 'Legacy Suite', 'double', 'suite-legacy', 'corr-18', './assets/video/door-enter-legacy.mp4'),
   pano('suite-legacy', 'rooms', 16, 'Legacy Suite — Entertaining Parlor', 'Legacy Parlor', 'Floor 16 · Suite 1602 — Legacy Suite', 0, [
     { to: 'suite-legacy-bed', label: 'Walk into Primary Suite & Bath', yaw: at(0.75), dist: 265, primary: true },
     { to: 'corr-16', label: 'Step Out to Floor 16 Corridor', yaw: at(0), dist: 268 },
   ]),
-  pano('suite-legacy-bed', 'rooms', 16, 'Legacy Suite — Primary Suite & Bath', 'Legacy Master', 'Floor 16 · Suite 1602 — Primary Bedroom & Spa Bath', 0, [
+  pano('suite-legacy-bed', 'rooms', 16, 'Legacy Suite — Primary Suite & Bath', 'Legacy Master', 'Floor 16 · Suite 1602 — Primary Bedroom & Spa Bath', -Math.PI / 2, [
     { to: 'corr-18', label: 'Elevator to Floor 18 · The Royal Suite', yaw: at(0.04), dist: 265, primary: true, viaElevator: true },
     { to: 'suite-legacy', label: 'Return to Entertaining Parlor', yaw: at(0.45), dist: 265 },
   ]),
 
   /* ───────────── Floor 18 · The Royal Suite ───────────── */
-  corridor('corr-18', 'rooms', 18, 'Suite 1800', 'The Royal Suite', 'double', 'suite-royal', 'corr-20'),
+  corridor('corr-18', 'rooms', 18, 'Suite 1800', 'The Royal Suite', 'double', 'suite-royal', 'corr-20', './assets/video/door-enter-royal.mp4'),
   pano('suite-royal', 'rooms', 18, 'The Royal Suite — Grand Piano Salon', 'Royal Piano Salon', 'Floor 18 · Suite 1800 — The Royal Suite', 0, [
     { to: 'suite-royal-dining', label: 'Walk into Formal Dining (12)', yaw: at(0.36), dist: 265, primary: true },
     { to: 'suite-royal-bed', label: 'Walk to Royal Master Bedroom', yaw: at(0.68), dist: 270 },
@@ -237,20 +238,20 @@ export const NODES = [
     { to: 'suite-royal-bed', label: 'Walk to Royal Master Bedroom', yaw: at(0.78), dist: 265, primary: true },
     { to: 'suite-royal', label: 'Return to Grand Piano Salon', yaw: at(0.05), dist: 260 },
   ]),
-  pano('suite-royal-bed', 'rooms', 18, 'The Royal Suite — Master Bedroom', 'Royal Master', 'Floor 18 · Suite 1800 — Royal Master Bedroom', 0, [
+  pano('suite-royal-bed', 'rooms', 18, 'The Royal Suite — Master Bedroom', 'Royal Master', 'Floor 18 · Suite 1800 — Royal Master Bedroom', -Math.PI / 2, [
     { to: 'corr-20', label: 'Elevator to Floor 20 · Penthouse Suite', yaw: at(0.04), dist: 265, primary: true, viaElevator: true },
     { to: 'suite-royal', label: 'Return to Grand Piano Salon', yaw: at(0.16), dist: 260 },
   ]),
 
   /* ───────────── Floor 20 · The Penthouse Suite (Residence 1802) ───────────── */
-  corridor('corr-20', 'penthouse', 20, 'Residence 1802', 'The Penthouse Suite', 'double', 'ph-foyer', null),
+  corridor('corr-20', 'penthouse', 20, 'Residence 1802', 'The Penthouse Suite', 'double', 'ph-foyer', null, './assets/video/door-enter-penthouse.mp4'),
   pano('ph-foyer', 'penthouse', 20, 'Penthouse 1802 — Private Grand Foyer', 'Private Foyer', `${PH} — Private Foyer`, 0, [
     { to: 'salon-center', label: 'Walk to Central Park Living Salon', yaw: at(0.5), dist: 275, primary: true },
     { to: 'dining', label: 'Walk to Formal Dining Gallery', yaw: at(0.87), dist: 262 },
     { to: 'primary-suite', label: 'Walk to Primary Suite', yaw: at(0.33), dist: 290 },
     { to: 'corr-20', label: 'Step Out to Private Landing', yaw: at(0.08), dist: 245 },
   ]),
-  pano('salon-center', 'penthouse', 20, 'Penthouse — Central Park Living Salon', 'Living Salon', `${PH} — Living Salon`, 0, [
+  pano('salon-center', 'penthouse', 20, 'Penthouse — Central Park Living Salon', 'Living Salon', `${PH} — Living Salon`, -Math.PI / 2, [
     { to: 'salon-window', label: 'Walk to Fireplace & Park Windows', yaw: at(0.41), dist: 240, primary: true },
     { to: 'terrace', label: 'Walk out to Central Park Terrace', yaw: at(0.75), dist: 272 },
     { to: 'dining', label: 'Walk to Formal Dining Gallery', yaw: at(0.14), dist: 272 },
@@ -266,7 +267,7 @@ export const NODES = [
     { to: 'salon-center', label: 'Return to Living Salon', yaw: at(0.9), dist: 265 },
     { to: 'ph-foyer', label: 'Walk to Private Foyer', yaw: at(0.14), dist: 265 },
   ]),
-  pano('kitchen', 'penthouse', 20, 'Penthouse — Chef’s Marble Kitchen', 'Chef’s Kitchen', `${PH} — Chef’s Kitchen`, 0, [
+  pano('kitchen', 'penthouse', 20, 'Penthouse — Chef’s Marble Kitchen', 'Chef’s Kitchen', `${PH} — Chef’s Kitchen`, Math.PI / 4, [
     { to: 'primary-suite', label: 'Walk to Primary Suite', yaw: at(0.68), dist: 270, primary: true },
     { to: 'dining', label: 'Return to Formal Dining', yaw: at(0.04), dist: 260 },
   ]),
@@ -279,7 +280,7 @@ export const NODES = [
     { to: 'terrace', label: 'Walk to Central Park Terrace', yaw: at(0.45), dist: 268, primary: true },
     { to: 'primary-suite', label: 'Return to Primary Suite', yaw: at(0.04), dist: 255 },
   ]),
-  pano('terrace', 'penthouse', 20, 'Penthouse — Private Central Park Terrace', 'Park Terrace', `${PH} — Central Park Terrace`, 0, [
+  pano('terrace', 'penthouse', 20, 'Penthouse — Private Central Park Terrace', 'Park Terrace', `${PH} — Central Park Terrace`, Math.PI / 2, [
     { to: 'salon-center', label: 'Return to Living Salon', yaw: at(0.04), dist: 268, primary: true },
     { to: 'elevator-cab', label: 'Take Brass Elevator to Lobby', yaw: at(0.92), dist: 275, viaElevator: true },
   ]),
