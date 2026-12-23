@@ -29,6 +29,30 @@ export const LIGHTING = [
   { id: 'night', label: 'Blue Hour', src: './assets/ext-night.jpg' },
 ];
 
+/** The filmed walk, in playing order. `nodeId` is the 360° stop for the same room. */
+export const WALKTHROUGH_CHAPTERS = [
+  { id: 'limo-arrival',    num: 1, title: 'Limo Arrival',          short: 'Limo Arrival',    subtitle: 'Fifth Avenue Canopy Drop-Off',         src: './assets/video/01-limo-arrival.mp4',    poster: './assets/video/limo-poster.jpg', nodeId: 'exterior',      duration: 8.04 },
+  { id: 'entrance-lobby',  num: 2, title: 'Grand Entrance & Lobby',short: 'Entrance & Lobby',subtitle: 'Brass Revolving Doors → Main Lobby',   src: './assets/video/02-entrance-lobby.mp4',  nodeId: 'lobby-center',  duration: 8.04 },
+  { id: 'palm-court',      num: 3, title: 'The Palm Court',        short: 'Palm Court',      subtitle: 'Stained-Glass Atrium Promenade',       src: './assets/video/03-palm-court.mp4',      nodeId: 'palm-court',    duration: 8.04 },
+  { id: 'staircase',       num: 4, title: 'Grand Staircase',       short: 'Grand Staircase', subtitle: 'Crimson Carpet Ascent to Mezzanine',   src: './assets/video/04-staircase.mp4',       nodeId: 'staircase',     duration: 8.04 },
+  { id: 'penthouse-salon', num: 5, title: 'Penthouse 1802 Salon',  short: 'Penthouse Salon', subtitle: 'Grand Foyer → Double-Height Living',   src: './assets/video/05-penthouse-salon.mp4', nodeId: 'salon-center',  duration: 8.04 },
+  { id: 'dining-kitchen',  num: 6, title: 'Dining & Kitchen',      short: 'Dining & Kitchen',subtitle: 'Travertine Dining → Calacatta Kitchen',src: './assets/video/06-dining-kitchen.mp4',  nodeId: 'dining',        duration: 8.04 },
+  { id: 'primary-spa',     num: 7, title: 'Primary Suite & Spa',   short: 'Primary & Spa',   subtitle: 'Oak Bedroom → Marble Soaking Tub',     src: './assets/video/07-primary-spa.mp4',     nodeId: 'primary-suite', duration: 8.04 },
+  { id: 'terrace',         num: 8, title: 'Central Park Terrace',  short: 'Park Terrace',    subtitle: 'Golden Hour Panorama Over Fifth Ave',  src: './assets/video/08-terrace.mp4',         nodeId: 'terrace',       duration: 8.04 },
+];
+
+/** Which filmed chapter each 360° stop belongs to, for returning to the walk. */
+export const NODE_CHAPTER = {
+  exterior: 0,
+  entrance: 1, 'lobby-center': 1, concierge: 1,
+  'palm-court': 2, 'champagne-bar': 2,
+  staircase: 3, 'elevator-hall': 3,
+  'ph-foyer': 4, 'salon-center': 4, 'salon-window': 4,
+  dining: 5, kitchen: 5,
+  'primary-suite': 6, 'spa-bath': 6,
+  terrace: 7,
+};
+
 /** Play Tour and the W / S keys follow this order. */
 export const TOUR = [
   'exterior', 'entrance', 'lobby-center', 'concierge', 'palm-court', 'champagne-bar',

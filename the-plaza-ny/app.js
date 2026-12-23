@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import { NODES, NODE_MAP, SECTIONS, LIGHTING, TOUR } from './nodes.js';
+import {
+  NODES, NODE_MAP, SECTIONS, LIGHTING, TOUR, WALKTHROUGH_CHAPTERS, NODE_CHAPTER,
+} from './nodes.js';
 
 /* ───────────── Constants and helpers ───────────── */
 
@@ -35,6 +37,15 @@ const PAN_SWEEP = 38 * DEG;
 const DRIFT_S = 6.5;
 const LIGHT_S = 0.9; // manual lighting crossfade
 const TOUR_LIGHT_S = 4.2; // Daylight → Golden Hour while touring
+
+const SPEED_MIN = 0.25;
+const SPEED_MAX = 2.5;
+const SPEED_PRESETS = [0.5, 0.75, 1, 1.5, 2];
+const SPEED_STEP = 0.25; // the [ and ] keys
+const OVERLAP_S = 0.28; // the next chapter starts this long before the current one ends
+const FADE_MS = 320; // the 250 ms CSS crossfade plus a little slack
+const REVEAL_MS = 2500; // longest wait for film before returning to the walk regardless
+const SCRUB_DWELL_MS = 160; // pause over another chapter this long to preview it
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -86,10 +97,36 @@ const el = {
   status: $('tour-status'),
   progress: $('tour-progress'),
   progressBar: $('tour-progress').firstElementChild,
+  walkStage: $('walk-stage'),
+  walkStart: $('walk-start'),
+  modeWalk: $('mode-walk'),
+  mode360: $('mode-360'),
+  resume: $('btn-resume'),
+  explore: $('btn-explore'),
+  walkExplore: $('walk-explore'),
+  chapters: $('chapters'),
+  scrub: $('scrub'),
+  scrubTrack: $('scrub-track'),
+  scrubFill: $('scrub-fill'),
+  scrubKnob: $('scrub-knob'),
+  walkPrev: $('walk-prev'),
+  walkPlay: $('walk-play'),
+  walkNext: $('walk-next'),
+  walkTime: $('walk-time'),
+  presets: $('speed-presets'),
+  range: $('speed-range'),
+  badge: $('speed-badge'),
+  tourSlower: $('tour-slower'),
+  tourFaster: $('tour-faster'),
+  tourBadge: $('tour-speed-badge'),
 };
 
 /* ───────────── State ───────────── */
 
+let mode = 'walk'; // 'walk' (film) or 'explore360' (WebGL)
+let modeRun = 0; // bumped on every mode change, so late loads can tell they are stale
+let jumping = false; // a 360° stop is loading behind the film
+let speed = 1; // shared by the film and Play Tour
 let current = NODE_MAP.get('exterior');
 let trans = null; // the transition in flight
 let queued = null; // the latest request made during a transition
@@ -112,7 +149,7 @@ try {
   });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NoToneMapping;
-  renderer.setClearColor(0x14110d, 1);
+  renderer.setClearColor(0x0c0d10, 1);
   renderer.autoClear = false; // a glide layers two views, each with its own lens
 } catch {
   renderer = null; // the exterior still works; interiors explain themselves
@@ -683,6 +720,7 @@ function goTo(id, { back = false, touring = false } = {}) {
       : loadPlate(plates[plateTarget]).then(() => { plateRevealTo = 1; plateReveal = 1; }, () => {}); // never trap a guest inside
     source.then((entry) => {
       t.idle();
+      if (t.dropped) return;
       if (entry) {
         t.entry = entry;
         const lens = calm() ? FOV_HOME : back ? FOV_ARRIVE_BACK : FOV_ARRIVE;
@@ -798,6 +836,19 @@ function settle(t, ok) {
   goTo(q.id, { back: q.back && history.at(-1) === q.id, touring: q.touring }).then(q.resolve);
 }
 
+/** Give up on the glide in flight and anything queued behind it. */
+function dropGlide() {
+  const t = trans;
+  const q = queued;
+  trans = queued = null;
+  if (t) {
+    t.dropped = true;
+    t.idle();
+    t.resolve(false);
+  }
+  q?.resolve(false);
+}
+
 /** A move the guest asked for: the tour yields to it at once. */
 function visit(id, options) {
   pauseTour();
@@ -886,7 +937,8 @@ function tourLight(id, seconds) {
 }
 
 function updateTour(dt) {
-  if (!tour.on) return;
+  if (!tour.on || jumping) return;
+  const pace = dt * speed;
   let done = 0; // through this stop, 0..1
   if (trans) {
     done = trans.touring ? 0.85 + 0.15 * trans.p : 0;
@@ -894,12 +946,12 @@ function updateTour(dt) {
     if (tour.node !== current) beginStop();
     let p;
     if (current.type === 'exterior') {
-      p = drift = Math.min(1, drift + dt / DRIFT_S);
+      p = drift = Math.min(1, drift + pace / DRIFT_S);
       setStage(1, driftPose());
       if (p < 0.12) tourLight('day', LIGHT_S);
-      else tourLight('golden', TOUR_LIGHT_S);
+      else tourLight('golden', TOUR_LIGHT_S / speed);
     } else {
-      tour.t += dt;
+      tour.t += pace;
       p = Math.min(1, tour.t / PAN_S);
       view.yawTo = tour.from + tour.sweep * panEase(p);
       view.pitchTo = lerp(tour.pitchFrom, tour.pitchTo, smoothstep(0, 0.5, p));
@@ -1102,8 +1154,15 @@ const KEYMAP = {
 };
 window.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.code === 'BracketLeft' || e.code === 'BracketRight') {
+    e.preventDefault();
+    nudgeSpeed(e.code === 'BracketLeft' ? -1 : 1);
+    return;
+  }
   const action = KEYMAP[e.code];
-  if (!action) return;
+  if (!action || (mode === 'walk' && action !== 'play')) return;
+  // Arrow keys belong to a slider while it has focus.
+  if (e.code.startsWith('Arrow') && document.activeElement?.closest('input')) return;
   // Space still presses whichever button a keyboard user has tabbed to.
   if (action === 'play' && document.activeElement?.closest('button')) return;
   e.preventDefault();
@@ -1111,7 +1170,7 @@ window.addEventListener('keydown', (e) => {
     pauseTour();
     keys.add(action);
   } else if (e.repeat) return;
-  else if (action === 'play') togglePlay();
+  else if (action === 'play') togglePlayback();
   else if (action === 'forward') walkForward();
   else stepBack();
 });
@@ -1242,6 +1301,539 @@ el.hotspot.style.top = `${entry.top}%`;
 el.hotspot.querySelector('.hs-label').textContent = entry.label;
 el.hotspot.addEventListener('click', () => visit(entry.to));
 
+/* ───────────── Speed ───────────── */
+
+/** One speed for the film and for Play Tour. Returns the speed now in force. */
+function setSpeed(rate) {
+  const value = Number(rate);
+  if (!Number.isFinite(value)) return speed;
+  speed = clamp(Math.round(value * 100) / 100, SPEED_MIN, SPEED_MAX);
+  for (const v of films) applySpeed(v);
+  paintSpeed();
+  return speed;
+}
+
+/** Loading a new file resets playbackRate to defaultPlaybackRate, so set both. */
+function applySpeed(v) {
+  v.defaultPlaybackRate = speed;
+  v.playbackRate = speed;
+}
+
+/** Step to the next multiple of SPEED_STEP in either direction. */
+function nudgeSpeed(way) {
+  const at = speed / SPEED_STEP;
+  setSpeed((way > 0 ? Math.floor(at + 1.001) : Math.ceil(at - 1.001)) * SPEED_STEP);
+}
+
+const presetButtons = SPEED_PRESETS.map((rate) => {
+  const b = button(`${rate}×`, () => setSpeed(rate));
+  b.dataset.rate = rate;
+  el.presets.append(b);
+  return b;
+});
+
+function paintSpeed() {
+  const text = `${speed.toFixed(2)}×`;
+  el.badge.textContent = el.tourBadge.textContent = text;
+  el.range.value = speed;
+  el.range.setAttribute('aria-valuetext', text);
+  el.range.style.setProperty('--fill', `${((speed - SPEED_MIN) / (SPEED_MAX - SPEED_MIN)) * 100}%`);
+  for (const b of presetButtons) b.setAttribute('aria-pressed', String(Number(b.dataset.rate) === speed));
+  el.tourSlower.disabled = speed <= SPEED_MIN;
+  el.tourFaster.disabled = speed >= SPEED_MAX;
+}
+
+el.range.addEventListener('input', () => setSpeed(el.range.value));
+// After a mouse or touch drag, hand the arrow keys back to walking.
+el.range.addEventListener('pointerup', () => el.range.blur());
+el.tourSlower.addEventListener('click', () => nudgeSpeed(-1));
+el.tourFaster.addEventListener('click', () => nudgeSpeed(1));
+
+/* ───────────── Filmed walk ───────────── */
+
+const CHAPTERS = WALKTHROUGH_CHAPTERS;
+const starts = CHAPTERS.map((_, i) => CHAPTERS.slice(0, i).reduce((sum, c) => sum + c.duration, 0));
+const TOTAL_S = CHAPTERS.reduce((sum, c) => sum + c.duration, 0);
+
+/** Two stacked players: one on screen, the other holding the next chapter. */
+const films = [...el.walkStage.querySelectorAll('.walk-vid')];
+const loaded = new Map([[films[0], 0]]); // player → chapter index in it
+
+const walk = {
+  on: 0, // which player is on screen
+  index: 0, // the chapter shown, or about to be
+  playing: false, // what the guest wants, even while a file is loading
+  started: false,
+  blocked: false, // the browser wants a tap first
+  pending: null, // { resolve, done }: waiting for the standby player's first frame
+  run: 0,
+  fade: 0, // crossfade timer
+  scrub: null, // { pos, play, timer } during a drag
+};
+
+const onScreen = () => films[walk.on];
+const standby = () => films[1 - walk.on];
+/** The player the controls act on: the incoming one while a swap is pending. */
+const target = () => (walk.pending ? standby() : onScreen());
+const walkPlaying = () => mode === 'walk' && (walk.scrub?.play ?? walk.playing);
+const after = (i) => (i + 1) % CHAPTERS.length;
+
+function cue(v, i) {
+  if (loaded.get(v) === i && !v.error) return;
+  loaded.set(v, i);
+  v.removeAttribute('poster');
+  v.src = CHAPTERS[i].src;
+  v.load();
+  applySpeed(v);
+}
+
+function unload(v) {
+  loaded.delete(v);
+  v.removeAttribute('src');
+  v.load();
+}
+
+function startFilm(v) {
+  const run = walk.run;
+  applySpeed(v);
+  v.play().then(() => {
+    if (run !== walk.run || !walk.playing) return;
+    walk.started = true;
+    walk.blocked = false;
+    paintWalkState();
+  }, (error) => {
+    // Aborts come from our own pause or load; bad files report through 'error'.
+    if (error.name !== 'NotAllowedError' || run !== walk.run || !walk.playing) return;
+    walk.playing = false;
+    walk.blocked = true;
+    paintWalkState();
+  });
+}
+
+function settlePending(ok) {
+  const p = walk.pending;
+  walk.pending = null;
+  p?.done();
+  p?.resolve(ok);
+}
+
+/** Finish the crossfade; the player underneath becomes the standby. */
+function endFade() {
+  if (!walk.fade) return;
+  clearTimeout(walk.fade);
+  walk.fade = 0;
+  onScreen().style.transition = 'none'; // fully opaque now, even if cut short
+  standby().classList.remove('leaving');
+  standby().pause();
+}
+
+function swapFilms() {
+  const from = onScreen();
+  const to = standby();
+  walk.on = 1 - walk.on;
+  to.style.transition = '';
+  // The outgoing film stays opaque underneath, so the mix never dips to black.
+  from.classList.replace('active', 'leaving');
+  to.classList.add('active');
+  walk.fade = setTimeout(() => {
+    endFade();
+    cue(standby(), after(walk.index));
+  }, FADE_MS);
+  settlePending(true);
+}
+
+function swapWhenReady() {
+  const v = standby();
+  if (walk.pending && v.readyState >= 2 && !v.seeking) swapFilms();
+}
+
+/**
+ * Show a chapter from `at` seconds. `keep` resumes wherever that chapter was
+ * left, if it is still on screen. Resolves once its picture is showing.
+ */
+function showChapter(i, { at = 0, play = true, keep = false } = {}) {
+  walk.run += 1;
+  settlePending(false);
+  walk.index = i;
+  walk.playing = play;
+  const v = onScreen();
+  if (loaded.get(v) === i && !v.error) {
+    if (!walk.fade) standby().pause();
+    if (!keep || v.ended) v.currentTime = at;
+    if (play) startFilm(v);
+    else v.pause();
+    if (!walk.fade) cue(standby(), after(i));
+    paintWalk();
+    return Promise.resolve(true);
+  }
+  endFade();
+  const next = standby();
+  cue(next, i);
+  if (next.currentTime !== at) next.currentTime = at;
+  return new Promise((resolve) => {
+    walk.pending = { resolve, done: busy() };
+    if (play) startFilm(next);
+    else next.pause();
+    paintWalk();
+    swapWhenReady();
+  });
+}
+
+function playWalk() {
+  if (walk.scrub) {
+    walk.scrub.play = true;
+    return;
+  }
+  const v = target();
+  if (!walk.pending && v.ended) {
+    showChapter(after(walk.index));
+    return;
+  }
+  walk.playing = true;
+  if (v.error) cue(v, walk.index);
+  if (walk.blocked && !walk.pending) {
+    // Strict browsers unlock each player separately; use this tap for both.
+    const other = standby();
+    other.play().then(() => {
+      if (other !== target()) {
+        other.pause();
+        other.currentTime = 0;
+      }
+    }, () => {});
+  }
+  startFilm(v);
+  paintWalkState();
+}
+
+function pauseWalk() {
+  if (walk.scrub) walk.scrub.play = false;
+  walk.playing = false;
+  for (const v of films) v.pause();
+  paintWalkState();
+}
+
+for (const v of films) {
+  v.muted = true;
+  for (const type of ['loadeddata', 'canplay', 'seeked', 'playing']) v.addEventListener(type, swapWhenReady);
+  v.addEventListener('ended', () => {
+    // Usually the frame loop has moved on already; this covers background tabs.
+    if (v === onScreen() && mode === 'walk' && walk.playing && !walk.pending && !walk.scrub) showChapter(after(walk.index));
+  });
+  v.addEventListener('pause', () => {
+    // Paused from outside the page: media keys or the operating system.
+    if (v !== target() || !v.paused || v.ended || v.error || walk.scrub || !walk.playing || document.hidden) return;
+    walk.playing = false;
+    paintWalkState();
+  });
+  v.addEventListener('error', () => filmFailed(v));
+}
+
+function filmFailed(v) {
+  if (!v.getAttribute('src')) return; // unloaded on purpose
+  if (v !== target()) {
+    loaded.delete(v); // only a preload; it is fetched again when needed
+    return;
+  }
+  walk.playing = false;
+  if (walk.pending) {
+    loaded.delete(v);
+    walk.index = loaded.get(onScreen()) ?? walk.index;
+    settlePending(false);
+  }
+  if (!walk.started) walk.blocked = true;
+  paintWalk();
+  if (mode === 'walk') toast('This chapter is unavailable right now. Please try again.');
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && walkPlaying() && target().paused && !walk.scrub) startFilm(target());
+});
+
+/* Timeline */
+
+const walkPosition = () => walk.scrub?.pos
+  ?? starts[walk.index] + Math.min(target().currentTime, CHAPTERS[walk.index].duration);
+
+function locate(pos) {
+  const p = clamp(pos, 0, TOTAL_S);
+  const index = Math.max(0, starts.findLastIndex((s) => s <= p));
+  return { index, at: Math.min(p - starts[index], CHAPTERS[index].duration - 0.05) };
+}
+
+function seekWalk(pos, play = walk.playing) {
+  const { index, at } = locate(pos);
+  return showChapter(index, { at, play });
+}
+
+function scrubTo(e) {
+  const box = el.scrubTrack.getBoundingClientRect();
+  const s = walk.scrub;
+  s.pos = clamp((e.clientX - box.left) / box.width, 0, 1) * TOTAL_S;
+  const { index, at } = locate(s.pos);
+  clearTimeout(s.timer);
+  if (loaded.get(onScreen()) === index && !walk.pending) {
+    if (!onScreen().seeking) onScreen().currentTime = at;
+  } else s.timer = setTimeout(() => seekWalk(s.pos, false), SCRUB_DWELL_MS);
+}
+
+function endScrub() {
+  const s = walk.scrub;
+  if (!s) return;
+  clearTimeout(s.timer);
+  walk.scrub = null;
+  seekWalk(s.pos, s.play);
+}
+
+el.scrub.addEventListener('pointerdown', (e) => {
+  if (walk.scrub || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  el.scrub.setPointerCapture(e.pointerId);
+  walk.scrub = { id: e.pointerId, pos: 0, play: walk.playing, timer: 0 };
+  for (const v of films) v.pause();
+  scrubTo(e);
+});
+el.scrub.addEventListener('pointermove', (e) => { if (walk.scrub?.id === e.pointerId) scrubTo(e); });
+for (const type of ['pointerup', 'pointercancel']) {
+  el.scrub.addEventListener(type, (e) => { if (walk.scrub?.id === e.pointerId) endScrub(); });
+}
+el.scrub.addEventListener('keydown', (e) => {
+  const to = {
+    ArrowRight: () => walkPosition() + 2,
+    ArrowUp: () => walkPosition() + 2,
+    ArrowLeft: () => walkPosition() - 2,
+    ArrowDown: () => walkPosition() - 2,
+    PageUp: () => starts[Math.min(walk.index + 1, CHAPTERS.length - 1)],
+    PageDown: () => starts[Math.max(walk.index - 1, 0)],
+    Home: () => 0,
+    End: () => TOTAL_S,
+  }[e.key];
+  if (!to) return;
+  e.preventDefault();
+  seekWalk(to());
+});
+
+/* Painting */
+
+const chapterButtons = CHAPTERS.map((c, i) => {
+  const b = button(`${c.num}. ${c.short}`, () => showChapter(i));
+  b.title = c.subtitle;
+  el.chapters.append(b);
+  if (i) {
+    const tick = document.createElement('b');
+    tick.style.left = `${(starts[i] / TOTAL_S) * 100}%`;
+    el.scrubTrack.append(tick);
+  }
+  return b;
+});
+el.scrub.setAttribute('aria-valuemax', Math.round(TOTAL_S));
+
+const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function paintWalkState() {
+  const playing = walkPlaying();
+  document.body.classList.toggle('walking', playing);
+  el.walkPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  el.walkStart.hidden = !walk.blocked || playing;
+}
+
+let paintedChapter = -1;
+function paintWalk() {
+  paintWalkState();
+  if (mode !== 'walk') return;
+  const c = CHAPTERS[walk.index];
+  const two = (n) => String(n).padStart(2, '0');
+  el.crumb.textContent = `${two(c.num)} / ${two(CHAPTERS.length)} · ${c.title} — ${c.subtitle}`;
+  document.title = `${c.title} · The Plaza, New York`;
+  if (paintedChapter === walk.index) return;
+  const first = paintedChapter < 0;
+  paintedChapter = walk.index;
+  if (!first) el.announce.textContent = c.title;
+  chapterButtons.forEach((b, i) => {
+    if (i === walk.index) b.setAttribute('aria-current', 'step');
+    else b.removeAttribute('aria-current');
+  });
+  const b = chapterButtons[walk.index];
+  el.chapters.scrollTo({
+    left: b.offsetLeft - (el.chapters.clientWidth - b.offsetWidth) / 2,
+    behavior: first || calm() ? 'auto' : 'smooth',
+  });
+}
+
+let paintedTime = '';
+function updateWalk() {
+  const v = onScreen();
+  if (walk.playing && !walk.pending && !walk.scrub && !v.seeking
+    && (v.duration - v.currentTime) / speed <= OVERLAP_S) showChapter(after(walk.index));
+
+  const pos = walkPosition();
+  const share = pos / TOTAL_S;
+  el.scrubFill.style.transform = `scaleX(${share.toFixed(5)})`;
+  el.scrubKnob.style.left = `${(share * 100).toFixed(3)}%`;
+  const time = `${clock(pos)} / ${clock(TOTAL_S)}`;
+  if (time !== paintedTime) {
+    el.walkTime.textContent = paintedTime = time;
+    el.scrub.setAttribute('aria-valuenow', Math.floor(pos));
+    el.scrub.setAttribute('aria-valuetext', `${time}, ${CHAPTERS[locate(pos).index].title}`);
+  }
+}
+
+/* ───────────── Switching modes ───────────── */
+
+function paintMode() {
+  document.body.dataset.app = mode;
+  el.modeWalk.setAttribute('aria-pressed', String(mode === 'walk'));
+  el.mode360.setAttribute('aria-pressed', String(mode === 'explore360'));
+}
+
+/** Stop the film and any half-finished download. */
+function suspendWalk() {
+  walk.run += 1;
+  clearTimeout(walk.scrub?.timer);
+  walk.scrub = null;
+  settlePending(false);
+  endFade();
+  walk.playing = false;
+  for (const v of films) v.pause();
+  if (standby().networkState === HTMLMediaElement.NETWORK_LOADING) unload(standby());
+  paintWalkState();
+}
+
+const stopReady = (node) => (node.type === 'pano'
+  ? loadTexture(node.id, true)
+  : loadPlate(plates[plateTarget]).then(() => null));
+
+/**
+ * Step off the film into a 360° stop. The paused film stays on screen until the
+ * room can be drawn, then fades away. If the room cannot load, the film returns.
+ */
+async function enterExplore(id) {
+  const to = NODE_MAP.get(id);
+  if (!to) return false;
+  if (mode === 'explore360') return visit(id);
+  if (to.type === 'pano' && !renderer) {
+    toast('The 360° view needs WebGL, which is unavailable in this browser.');
+    return false;
+  }
+  const wasPlaying = walkPlaying();
+  const run = ++modeRun;
+  suspendWalk();
+  mode = 'explore360';
+  jumping = true;
+
+  dropGlide();
+  history.length = 0;
+  current = to;
+  drift = 0;
+  tour.node = tour.plan = null;
+  room.material.map = blank;
+  setStage(to.type === 'exterior' ? 1 : 0);
+  paintMode();
+  paint();
+  buildRings(to);
+  ringFade = 0;
+  ringFadeTo = ringLevel();
+  if (to.type === 'pano') {
+    const spot = arrivalAim(to);
+    placeView(spot.yaw, spot.pitch);
+  }
+
+  const done = busy();
+  let entry = null;
+  let failed = false;
+  try {
+    entry = await stopReady(to);
+  } catch {
+    failed = true;
+  } finally {
+    done();
+  }
+  if (run !== modeRun) return false;
+  const here = current === to && !trans; // the guest may have walked on meanwhile
+  if (failed && here) {
+    current = NODE_MAP.get('exterior');
+    enterWalk(walk.index, { play: wasPlaying });
+    toast('This 360° view is unavailable right now. Please try again.');
+    return false;
+  }
+  if (entry && current === to) room.material.map = entry.tex;
+  if (to.type === 'exterior' && !failed) plateReveal = plateRevealTo = 1;
+  if (here && to.type === 'pano') {
+    view.fov = calm() ? FOV_HOME : FOV_ARRIVE;
+    view.fovTo = FOV_HOME;
+    view.fovVel = 0;
+    view.fovRate = SETTLE_RATE;
+  }
+  await nextFrame(); // let the room be drawn before uncovering it
+  await nextFrame();
+  if (run !== modeRun) return false;
+  jumping = false;
+  el.walkStage.classList.add('away');
+  preloadNeighbors(current);
+  for (const p of plates) loadPlate(p).catch(() => {});
+  return true;
+}
+
+/** Return to the film. The 360° view holds still until the chapter has a picture. */
+async function enterWalk(index, { at = 0, play = true, keep = true } = {}) {
+  if (mode === 'walk') return showChapter(index, { at, play });
+  const run = ++modeRun;
+  pauseTour();
+  dropGlide();
+  setHover(null);
+  keys.clear();
+  preloadRun += 1; // stop warming rooms nobody is about to enter
+  jumping = false;
+  mode = 'walk';
+  paintMode();
+  paintedChapter = -1;
+  const shown = showChapter(index, { at, play, keep });
+  await Promise.race([shown, new Promise((resolve) => { setTimeout(resolve, REVEAL_MS); })]);
+  if (run !== modeRun) return false;
+  el.walkStage.classList.remove('away');
+  return true;
+}
+
+const enter360FromCurrentChapter = () => enterExplore(CHAPTERS[walk.index].nodeId);
+
+function resumeWalk() {
+  if (mode === 'walk') {
+    if (!walkPlaying()) playWalk();
+    return Promise.resolve(true);
+  }
+  return enterWalk(NODE_CHAPTER[(trans?.to ?? current).id]);
+}
+
+function setMode(next) {
+  if (next !== 'walk' && next !== 'explore360') return Promise.resolve(false);
+  if (next === mode) return Promise.resolve(true);
+  return next === 'walk' ? resumeWalk() : enter360FromCurrentChapter();
+}
+
+const isPlaying = () => (mode === 'walk' ? walkPlaying() : tour.on);
+
+function togglePlayback() {
+  if (mode === 'explore360') return togglePlay();
+  if (walkPlaying()) pauseWalk();
+  else playWalk();
+  return walkPlaying();
+}
+
+// Covers the centred Play button too, whose clicks bubble up to here.
+el.walkStage.addEventListener('click', togglePlayback);
+el.walkPlay.addEventListener('click', togglePlayback);
+el.walkPrev.addEventListener('click', () => showChapter((walk.index || CHAPTERS.length) - 1));
+el.walkNext.addEventListener('click', () => showChapter(after(walk.index)));
+el.modeWalk.addEventListener('click', () => setMode('walk'));
+el.resume.addEventListener('click', resumeWalk);
+for (const b of [el.explore, el.walkExplore, el.mode360]) {
+  b.addEventListener('click', () => setMode('explore360'));
+  // Reaching for the button is a good moment to start loading the room.
+  b.addEventListener('pointerenter', () => {
+    if (mode !== 'walk') return;
+    const node = NODE_MAP.get(CHAPTERS[walk.index].nodeId);
+    if (node.type !== 'pano' || renderer) stopReady(node).catch(() => {});
+  });
+}
+
 /* ───────────── Frame loop ───────────── */
 
 let last = performance.now();
@@ -1249,6 +1841,11 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = clamp((now - last) / 1000, 0.0001, 0.05);
   last = now;
+
+  if (mode === 'walk') {
+    updateWalk(); // the 360° view is covered, so it costs nothing
+    return;
+  }
 
   if (trans) {
     // Show the canvas beneath the exterior plate as soon as there is a room to reveal.
@@ -1284,19 +1881,46 @@ function frame(now) {
 const describe = (n) => structuredClone(n);
 
 window.PLAZA_TOUR = {
-  goTo: (id) => visit(id),
+  getMode: () => mode,
+  setMode,
+  setSpeed,
+  getSpeed: () => speed,
+  /** Jump to filmed chapter 0..7, switching to the walk if needed. */
+  goToChapter(index, autoplay = true) {
+    if (!Number.isInteger(index) || !CHAPTERS[index]) return Promise.resolve(false);
+    return enterWalk(index, { play: !!autoplay, keep: false });
+  },
+  getChapterIndex: () => walk.index,
+  enter360FromCurrentChapter,
+  resumeWalk,
+  play() {
+    if (mode === 'explore360') startTour();
+    else if (!walkPlaying()) playWalk();
+    return isPlaying();
+  },
+  pause() {
+    if (mode === 'explore360') pauseTour();
+    else pauseWalk();
+    return isPlaying();
+  },
+  /** Go to a 360° stop, stepping off the filmed walk if it is showing. */
+  goTo: (id) => enterExplore(id),
   setLighting(id) {
     pauseTour();
     return setLighting(id);
   },
-  togglePlay,
-  startTour,
+  togglePlay: togglePlayback,
+  /** Start the 360° Play Tour, from the matching room if the film is showing. */
+  startTour() {
+    if (mode === 'walk') enter360FromCurrentChapter();
+    return mode === 'explore360' && startTour();
+  },
   pauseTour,
-  isPlaying: () => tour.on,
+  isPlaying,
   getCurrentNode: () => ({
     ...describe(current),
     lighting,
-    transitioning: !!trans,
+    transitioning: !!trans || jumping,
     view: { yaw: view.yaw, pitch: view.pitch, fov: view.fov },
   }),
   getNodes: () => NODES.map(describe),
@@ -1307,7 +1931,7 @@ window.PLAZA_TOUR = {
    */
   lookAt(yawDeg, pitchDeg = 0) {
     if (![yawDeg, pitchDeg].every(Number.isFinite)) return false;
-    if ((trans?.to ?? current).type !== 'pano') return false;
+    if (mode !== 'explore360' || (trans?.to ?? current).type !== 'pano') return false;
     pauseTour();
     const look = { yaw: yawDeg * DEG, pitch: clamp(pitchDeg * DEG, PITCH_MIN, PITCH_MAX) };
     if (!trans) placeView(look.yaw, look.pitch);
@@ -1320,7 +1944,7 @@ window.PLAZA_TOUR = {
   },
   /** setView({ yaw, pitch, fov }) in radians / degrees. Applies immediately. */
   setView({ yaw = view.yaw, pitch = view.pitch, fov = view.fov } = {}) {
-    if (trans || current.type !== 'pano' || ![yaw, pitch, fov].every(Number.isFinite)) return false;
+    if (mode !== 'explore360' || trans || current.type !== 'pano' || ![yaw, pitch, fov].every(Number.isFinite)) return false;
     pauseTour();
     placeView(yaw, clamp(pitch, PITCH_MIN, PITCH_MAX));
     view.fov = view.fovTo = clamp(fov, FOV_MIN, FOV_MAX);
@@ -1335,9 +1959,11 @@ resize();
 setCollapsed(window.innerWidth <= 760); // phones start with just the section tabs
 paintLighting();
 paint();
+paintMode();
+paintSpeed();
 requestAnimationFrame(frame);
 
-/** Compile shaders and upload ring geometry behind the exterior plate, not mid-walk. */
+/** Compile shaders and upload ring geometry behind the film, not mid-walk. */
 function warmUp() {
   if (!renderer || current.type !== 'exterior' || trans) return;
   buildRings(NODE_MAP.get('entrance'));
@@ -1347,8 +1973,12 @@ function warmUp() {
   buildRings(current);
 }
 
-setLighting('day').finally(() => {
-  warmUp();
-  preloadNeighbors(current);
-  for (const p of plates) loadPlate(p).catch(() => {});
-});
+// Rooms and exterior plates load on the first step into 360°, leaving the
+// connection to the film until then.
+warmUp();
+
+if (films[0].error) filmFailed(films[0]);
+else if (calm()) {
+  walk.blocked = true; // guests who ask for less motion choose when it begins
+  showChapter(0, { play: false });
+} else showChapter(0);
