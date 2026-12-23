@@ -1,21 +1,21 @@
 import * as THREE from 'three';
-import { NODES, NODE_MAP, SECTIONS, LIGHTING, ELEVATOR_FLOORS, TOUR, DIRECTORY_GROUPS } from './nodes.js?v=7b';
+import { NODES, NODE_MAP, SECTIONS, LIGHTING, ELEVATOR_FLOORS, TOUR, DIRECTORY_GROUPS } from './nodes.js?v=8';
 
 /* ───────────── Constants & Helpers ───────────── */
 
 const TAU = Math.PI * 2;
 const DEG = Math.PI / 180;
 
-const FOV_HOME = 75;
+const FOV_HOME = 66;
 const FOV_MIN = 46;
-const FOV_MAX = 82;
-const FOV_GLIDE = 44;
-const FOV_ARRIVE = 82;
+const FOV_MAX = 72;
+const FOV_GLIDE = 48;
+const FOV_ARRIVE = 70;
 const SETTLE_RATE = 3.2;
 const ZOOM_RATE = 7;
 const SPHERE_R = 50;
-const PITCH_MIN = -50 * DEG;
-const PITCH_MAX = 55 * DEG;
+const PITCH_MIN = -42 * DEG;
+const PITCH_MAX = 42 * DEG;
 const FLOOR_Y = -155;
 const RING_R = 25;
 const RING_SCALE = 0.1;
@@ -26,6 +26,7 @@ const HOLD_AT = 0.46;
 const MAX_TURN = 58 * DEG;
 const KEY_TURN = 1.05;
 const GLIDE_PITCH = -0.05;
+const PLAQUE_PITCH = 58 * DEG; // blank molding above the corridor doors
 
 // Unhurried default 1x pacing: 7.0 seconds per interior room!
 const ROOM_DWELL_S = 7.0;
@@ -87,6 +88,13 @@ const el = {
   ccSuiteNo: $('cc-suite-no'),
   ccSuiteTitle: $('cc-suite-title'),
   btnOpenDoor: $('btn-open-suite-door'),
+  bedroomCta: $('bedroom-cta'),
+  bcKicker: $('bc-kicker'),
+  bcTitle: $('bc-title'),
+  btnOpenBedroom: $('btn-open-bedroom-door'),
+  plaque: $('corridor-plaque'),
+  cpNo: $('cp-no'),
+  cpTitle: $('cp-title'),
   lighting: $('lighting'),
   hint: $('hint'),
   spaces: $('spaces'),
@@ -101,7 +109,6 @@ const el = {
   btnNext: $('btn-next'),
   speedPills: $('speed-pills'),
   status: $('tour-status'),
-  progress: $('tour-progress'),
   progressBar: $('tour-progress').firstElementChild,
 };
 
@@ -142,45 +149,90 @@ const camera = new THREE.PerspectiveCamera(FOV_HOME, 1, 0.1, 200);
 const sphereGeo = new THREE.SphereGeometry(SPHERE_R, 72, 48);
 sphereGeo.scale(-1, 1, 1);
 
-const sphereMatA = new THREE.MeshBasicMaterial({ transparent: true, opacity: 1, depthWrite: false });
-const sphereMatB = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
-const sphereA = new THREE.Mesh(sphereGeo, sphereMatA);
-const sphereB = new THREE.Mesh(sphereGeo, sphereMatB);
-sphereA.rotation.y = Math.PI / 2;
-sphereB.rotation.y = Math.PI / 2;
-scene.add(sphereA, sphereB);
+const boxGeo = new THREE.BoxGeometry(SPHERE_R * 2, SPHERE_R * 2, SPHERE_R * 2);
+
+const CUBE_VERTEX = `
+  varying vec3 vDir;
+  void main() {
+    vDir = position;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+// Same X flip three.js applies to CubeTexture backgrounds. The +Z face lands at yaw 0 (the hero view), +X to its right.
+const CUBE_FRAGMENT = `
+  uniform samplerCube cubeMap;
+  uniform float opacity;
+  varying vec3 vDir;
+  void main() {
+    gl_FragColor = vec4(textureCube(cubeMap, vec3(-vDir.x, vDir.yz)).rgb, opacity);
+    #include <colorspace_fragment>
+  }
+`;
+
+/** One crossfadeable panorama layer that shows either an equirectangular sphere or a 6-face skybox. */
+function createLayer(renderOrder) {
+  const sphereMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+  const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+  sphere.rotation.y = Math.PI / 2;
+  const cubeMat = new THREE.ShaderMaterial({
+    uniforms: { cubeMap: { value: null }, opacity: { value: 0 } },
+    vertexShader: CUBE_VERTEX,
+    fragmentShader: CUBE_FRAGMENT,
+    side: THREE.BackSide,
+    transparent: true,
+    depthWrite: false,
+  });
+  const cube = new THREE.Mesh(boxGeo, cubeMat);
+  sphere.visible = cube.visible = false;
+  sphere.renderOrder = cube.renderOrder = renderOrder; // always behind the floor rings
+  scene.add(sphere, cube);
+
+  return {
+    setTexture(tex) {
+      const isCube = Boolean(tex.isCubeTexture);
+      if (isCube) cubeMat.uniforms.cubeMap.value = tex;
+      else {
+        sphereMat.map = tex;
+        sphereMat.needsUpdate = true;
+      }
+      cube.visible = isCube;
+      sphere.visible = !isCube;
+    },
+    setOpacity(v) {
+      sphereMat.opacity = v;
+      cubeMat.uniforms.opacity.value = v;
+    },
+  };
+}
+const baseLayer = createLayer(-2);
+const fadeLayer = createLayer(-1);
 
 const ringGroup = new THREE.Group();
 scene.add(ringGroup);
 
 const texLoader = new THREE.TextureLoader();
+const cubeLoader = new THREE.CubeTextureLoader();
 const texCache = new Map();
 const texPending = new Map();
 
-function loadTexture(src) {
-  if (texCache.has(src)) return Promise.resolve(texCache.get(src));
-  if (texPending.has(src)) return texPending.get(src);
-  const p = new Promise((resolve, reject) => {
-    texLoader.load(
-      src,
-      (tex) => {
-        tex.colorSpace = THREE.SRGBColorSpace;
-        tex.minFilter = THREE.LinearMipmapLinearFilter;
-        tex.magFilter = THREE.LinearFilter;
-        tex.generateMipmaps = true;
-        if (renderer) tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        texCache.set(src, tex);
-        texPending.delete(src);
-        resolve(tex);
-      },
-      undefined,
-      (err) => {
-        texPending.delete(src);
-        reject(err);
-      }
-    );
-  });
-  texPending.set(src, p);
+/** Loads a node's panorama: node.cubemap ([px, nx, py, ny, pz, nz]) when present, otherwise its equirectangular src. */
+function loadPano(node) {
+  const isCube = Array.isArray(node.cubemap) && node.cubemap.length === 6;
+  const key = isCube ? node.cubemap.join('|') : node.src;
+  if (texCache.has(key)) return Promise.resolve(texCache.get(key));
+  if (texPending.has(key)) return texPending.get(key);
+  const p = (isCube ? cubeLoader.loadAsync(node.cubemap) : texLoader.loadAsync(node.src))
+    .then((tex) => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearMipmapLinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = true;
+      if (renderer) tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      texCache.set(key, tex);
+      return tex;
+    })
+    .finally(() => texPending.delete(key));
+  texPending.set(key, p);
   return p;
 }
 
@@ -188,7 +240,7 @@ function preloadNeighbors(node) {
   if (!node?.links) return;
   for (const l of node.links) {
     const target = NODE_MAP.get(l.to);
-    if (target && target.type === 'pano') loadTexture(target.src).catch(() => {});
+    if (target && target.type === 'pano') loadPano(target).catch(() => {});
   }
 }
 
@@ -300,6 +352,20 @@ function positionTip() {
   const sy = (-v.y * 0.5 + 0.5) * window.innerHeight;
   el.tip.style.left = `${clamp(sx, 80, window.innerWidth - 80)}px`;
   el.tip.style.top = `${clamp(sy, 54, window.innerHeight - 60)}px`;
+}
+
+/** Keeps the suite badge on the blank molding above the doors, or pinned under the header when the molding is out of frame. */
+const plaqueDir = new THREE.Vector3();
+function positionPlaque() {
+  if (!current.isCorridor) return;
+  const pitch = Math.min(PLAQUE_PITCH, view.pitch + view.fov * DEG * 0.36);
+  plaqueDir.set(0, Math.sin(pitch), Math.cos(pitch)).project(camera); // doors sit at yaw 0 (+Z)
+  const facing = Math.cos(view.yaw) > 0.2;
+  el.plaque.style.visibility = facing ? 'visible' : 'hidden';
+  if (!facing) return;
+  const x = Math.round((plaqueDir.x * 0.5 + 0.5) * window.innerWidth);
+  const y = Math.round(Math.max(146, (-plaqueDir.y * 0.5 + 0.5) * window.innerHeight));
+  el.plaque.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
 }
 
 /* ───────────── Exterior & Slow Architectural Ken Burns Drift ───────────── */
@@ -438,7 +504,7 @@ async function rideElevator(targetNode, recordHistory = true) {
   const floorTitle = targetNode.suiteTitle || targetNode.short || targetNode.name;
 
   // Preload destination 6K panorama immediately while video starts
-  const texPromise = targetNode.type === 'pano' ? loadTexture(targetNode.src).catch(() => null) : Promise.resolve(null);
+  const texPromise = targetNode.type === 'pano' ? loadPano(targetNode).catch(() => null) : Promise.resolve(null);
   let swapped = false;
 
   el.voDir.textContent = goingUp ? '▲' : '▼';
@@ -496,55 +562,66 @@ async function rideElevator(targetNode, recordHistory = true) {
 
 /* ───────────── Real Photorealistic Hands-Free Brass-Lever Suite Door Opening ───────────── */
 
-async function openSuiteDoor(corridorNode, targetNode, recordHistory = true) {
+async function playDoorTransition(targetNode, { video, number, label, recordHistory }) {
   if (overlayBusy || !targetNode) return;
   overlayBusy = true;
 
-  const texPromise = loadTexture(targetNode.src).catch(() => null);
-  const doorVid = corridorNode.doorVideo || './assets/video/door-enter-king.mp4';
+  const texPromise = loadPano(targetNode).catch(() => null);
   let swapped = false;
+  const swap = async () => {
+    const tex = await texPromise;
+    if (swapped) return;
+    swapped = true;
+    if (recordHistory && current.id !== targetNode.id) history.push(current.id);
+    applyNodeImmediate(targetNode, tex, true);
+  };
 
   el.voDir.textContent = '';
-  el.voNum.textContent = (corridorNode.suiteNo || '').toUpperCase();
-  el.voLabel.textContent = (corridorNode.suiteTitle || targetNode.short || '').toUpperCase();
+  el.voNum.textContent = number.toUpperCase();
+  el.voLabel.textContent = label.toUpperCase();
   el.voHud.hidden = false;
-
   el.videoOverlay.classList.remove('fading');
   el.videoOverlay.classList.add('active');
 
   if (calm()) {
-    const tex = await texPromise;
-    if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
-    applyNodeImmediate(targetNode, tex, true);
+    await swap();
     await wait(200);
   } else {
-    await playFullscreenVideo(doorVid, {
-      playbackRate: 0.85,
-      onMidpoint: async () => {
-        const tex = await texPromise;
-        if (!swapped) {
-          swapped = true;
-          if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
-          applyNodeImmediate(targetNode, tex, true);
-        }
-      },
-    });
-    if (!swapped) {
-      const tex = await texPromise;
-      if (recordHistory && current && current.id !== targetNode.id) history.push(current.id);
-      applyNodeImmediate(targetNode, tex, true);
-    }
+    await playFullscreenVideo(video, { playbackRate: 0.85, onMidpoint: swap });
+    await swap();
   }
 
-  // Seamless dissolve from the video's final inside-room frame straight into the 6K 360° room
+  // Frame the tour's opening angle while still covered, then dissolve from the video's last frame into the 6K room
+  if (tour.on) beginStop();
   el.videoOverlay.classList.add('fading');
   await wait(380);
   el.transVideo.pause();
   el.videoOverlay.classList.remove('active', 'fading');
   el.voHud.hidden = true;
   overlayBusy = false;
+}
 
-  if (tour.on) beginStop();
+function openSuiteDoor(corridorNode, targetNode, recordHistory = true) {
+  return playDoorTransition(targetNode, {
+    video: corridorNode.doorVideo,
+    number: corridorNode.suiteNo,
+    label: corridorNode.suiteTitle,
+    recordHistory,
+  });
+}
+
+/* ───────────── Interior Bedroom Door Opening (foyer / parlor → bedroom) ───────────── */
+
+const linkTo = (node, id) => node.links?.find((l) => l.to === id);
+const bedroomLink = (node) => node.links?.find((l) => l.openInteriorDoor);
+
+function openInteriorDoor(fromNode, targetNode, link, recordHistory = true) {
+  return playDoorTransition(targetNode, {
+    video: link.doorVideo,
+    number: `Floor ${fromNode.floor}`,
+    label: link.doorLabel,
+    recordHistory,
+  });
 }
 
 /* ───────────── Node Switching & Forward-Dolly Walk Transitions ───────────── */
@@ -560,11 +637,9 @@ function applyNodeImmediate(node, tex, dollyIn = false) {
   } else {
     el.exterior.classList.add('hidden');
     if (tex) {
-      sphereMatA.map = tex;
-      sphereMatA.opacity = 1;
-      sphereMatA.needsUpdate = true;
-      sphereMatB.opacity = 0;
-      sphereMatB.needsUpdate = true;
+      baseLayer.setTexture(tex);
+      baseLayer.setOpacity(1);
+      fadeLayer.setOpacity(0);
     }
     view.yaw = view.yawTo = node.initialYaw;
     view.pitch = view.pitchTo = node.initialPitch;
@@ -576,6 +651,7 @@ function applyNodeImmediate(node, tex, dollyIn = false) {
     preloadNeighbors(node);
     if (node.isCorridor && node.doorVideo) preloadTransitionVideo(node.doorVideo);
     else if (node.isElevator) preloadTransitionVideo(ELEVATOR_VIDEO);
+    else preloadTransitionVideo(bedroomLink(node)?.doorVideo);
   }
   paint();
 }
@@ -588,10 +664,16 @@ async function visit(id, options = {}) {
   if (target.id === current.id && !options.force) return;
 
   // Detect if we should trigger the hands-free brass-lever door opening
-  const activeLink = current.links?.find((l) => l.to === target.id);
+  const activeLink = linkTo(current, target.id);
   const shouldOpenDoor = !instant && (openDoor || (current.isCorridor && current.enters === target.id));
   if (shouldOpenDoor) {
     await openSuiteDoor(current, target, record);
+    return;
+  }
+
+  // Closed bedroom door between a foyer / parlor and its bedroom (CTA, floor ring, keyboard and Play Tour all land here)
+  if (!instant && activeLink?.openInteriorDoor) {
+    await openInteriorDoor(current, target, activeLink, record);
     return;
   }
 
@@ -609,7 +691,7 @@ async function visit(id, options = {}) {
 
   if (instant || calm() || !renderer) {
     const doneBusy = busy();
-    const tex = target.type === 'pano' ? await loadTexture(target.src).catch(() => null) : null;
+    const tex = target.type === 'pano' ? await loadPano(target).catch(() => null) : null;
     doneBusy();
     if (record && current.id !== target.id) history.push(current.id);
     applyNodeImmediate(target, tex, false);
@@ -620,7 +702,7 @@ async function visit(id, options = {}) {
   // Exterior -> Interior smooth zoom-in
   if (current.type === 'exterior' && target.type === 'pano') {
     const doneBusy = busy();
-    const tex = await loadTexture(target.src).catch(() => null);
+    const tex = await loadPano(target).catch(() => null);
     doneBusy();
     if (record) history.push(current.id);
     el.stage.style.transition = `transform ${ENTER_MS}ms var(--ease), opacity ${ENTER_MS}ms ease`;
@@ -664,7 +746,7 @@ async function visit(id, options = {}) {
     doneBusy,
     swapped: false,
   };
-  loadTexture(target.src)
+  loadPano(target)
     .then((tex) => {
       if (trans && trans.to.id === target.id) trans.tex = tex;
     })
@@ -1081,14 +1163,20 @@ function paint() {
   // Show interactive Brass Elevator panel only when inside elevator-cab
   el.elevatorPanel.hidden = !current.isElevator;
 
-  // Show Suite Corridor CTA banner when standing outside a suite door
-  document.body.classList.toggle('has-corridor-cta', !!current.isCorridor);
+  // Suite door CTA + plaque in corridors, bedroom door CTA in foyers and parlors
+  const bedroom = bedroomLink(current);
+  document.body.classList.toggle('has-door-cta', Boolean(current.isCorridor || bedroom));
+  el.corridorCta.hidden = el.plaque.hidden = !current.isCorridor;
   if (current.isCorridor) {
     el.ccSuiteNo.textContent = `FLOOR ${current.floor} · ${current.suiteNo.toUpperCase()}`;
     el.ccSuiteTitle.textContent = current.suiteTitle;
-    el.corridorCta.hidden = false;
-  } else {
-    el.corridorCta.hidden = true;
+    el.cpNo.textContent = current.suiteNo;
+    el.cpTitle.textContent = current.suiteTitle;
+  }
+  el.bedroomCta.hidden = !bedroom;
+  if (bedroom) {
+    el.bcKicker.textContent = `Floor ${current.floor} · Bedroom`;
+    el.bcTitle.textContent = bedroom.doorLabel;
   }
 
   if (current.type === 'pano' && !hintShown) {
@@ -1137,6 +1225,10 @@ el.btnNext.addEventListener('click', () => stepTour(1));
 el.btnOpenDoor.addEventListener('click', () => {
   if (current.isCorridor && current.enters) visit(current.enters, { openDoor: true });
 });
+el.btnOpenBedroom.addEventListener('click', () => {
+  const link = bedroomLink(current);
+  if (link) visit(link.to);
+});
 for (const b of el.speedPills.querySelectorAll('button')) {
   b.addEventListener('click', () => setSpeed(Number(b.dataset.speed)));
 }
@@ -1174,12 +1266,10 @@ function step(now) {
       if (trans.tex && p >= 0.42) {
         if (!trans.swapped) {
           trans.swapped = true;
-          sphereMatB.map = trans.tex;
-          sphereMatB.needsUpdate = true;
+          fadeLayer.setTexture(trans.tex);
         }
-        const blend = smoothstep(0.42, 0.96, p);
-        sphereMatB.opacity = blend;
-        sphereMatA.opacity = 1 - blend;
+        // The base layer stays opaque underneath so the crossfade never dips to black
+        fadeLayer.setOpacity(smoothstep(0.42, 0.96, p));
       }
 
       if (p >= 1) {
@@ -1232,7 +1322,10 @@ function step(now) {
     const lookX = -Math.sin(view.yaw) * Math.cos(view.pitch);
     const lookY = Math.sin(view.pitch);
     const lookZ = Math.cos(view.yaw) * Math.cos(view.pitch);
+    camera.up.set(0, 1, 0); // level horizon: no roll
     camera.lookAt(lookX, lookY, lookZ);
+    camera.updateMatrixWorld();
+    positionPlaque();
     renderer.clear();
     renderer.render(scene, camera);
   }
@@ -1273,6 +1366,6 @@ buildSidebar();
 buildElevatorPanel();
 setLighting('limo', 0);
 paint();
-loadTexture('./assets/entrance.jpg').catch(() => {});
-loadTexture('./assets/lobby-center.jpg').catch(() => {});
+loadPano(NODE_MAP.get('entrance')).catch(() => {});
+loadPano(NODE_MAP.get('lobby-center')).catch(() => {});
 requestAnimationFrame(step);

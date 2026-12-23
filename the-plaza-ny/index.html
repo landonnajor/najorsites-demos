@@ -7,9 +7,9 @@
   <meta name="description" content="Explore The Plaza Hotel & Residences in New York in 6K photorealistic 360° — from Fifth Avenue arrival through every lobby venue, the historic brass elevator, and every room tier up to Penthouse 1802.">
   <meta name="theme-color" content="#14110d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Ctext x='16' y='23' font-family='Didot,Georgia,serif' font-size='20' fill='%23ead9b5' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="./assets/ext-overhead-limo.jpg?v=7b">
-  <link rel="modulepreload" href="./nodes.js?v=7b">
-  <link rel="stylesheet" href="./styles.css?v=7b">
+  <link rel="preload" as="image" href="./assets/ext-overhead-limo.jpg?v=8">
+  <link rel="modulepreload" href="./nodes.js?v=8">
+  <link rel="stylesheet" href="./styles.css?v=8">
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
   </script>
@@ -47,6 +47,21 @@
         <strong id="cc-suite-title">The Royal Suite</strong>
       </div>
       <button id="btn-open-suite-door" type="button">Open Suite Door →</button>
+    </div>
+
+    <!-- Bedroom Door Callout Banner (shown in any foyer or parlor with a closed bedroom door) -->
+    <div id="bedroom-cta" hidden>
+      <div class="cc-info">
+        <span id="bc-kicker" class="cc-kicker">Bedroom</span>
+        <strong id="bc-title">Plaza King Bedroom</strong>
+      </div>
+      <button id="btn-open-bedroom-door" type="button">Open Bedroom Door →</button>
+    </div>
+
+    <!-- Suite badge anchored to the blank molding above the corridor doors (decorative: the crumb and CTA carry the same text) -->
+    <div id="corridor-plaque" aria-hidden="true" hidden>
+      <span id="cp-no"></span>
+      <span id="cp-title"></span>
     </div>
 
     <!-- Photorealistic First-Person Video Transition Overlay (Brass Elevator & Hands-Free Suite Door Opening) -->
@@ -129,6 +144,6 @@
   <p id="announce" class="sr-only" aria-live="polite"></p>
   <noscript><p class="noscript">Please enable JavaScript to walk through The Plaza.</p></noscript>
 
-  <script type="module" src="./app.js?v=7b"></script>
+  <script type="module" src="./app.js?v=8"></script>
 </body>
 </html>

@@ -573,13 +573,15 @@ body.touring #tour-status { opacity: 1; }
   text-overflow: ellipsis;
 }
 
-/* ───────────── Suite Corridor Callout ───────────── */
+/* ───────────── Suite Corridor & Bedroom Door Callouts ───────────── */
 
-#corridor-cta {
+#corridor-cta, #bedroom-cta {
   position: fixed;
   left: 50%;
   bottom: 112px;
   transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 28px);
   z-index: 18;
   display: flex;
   align-items: center;
@@ -592,8 +594,9 @@ body.touring #tour-status { opacity: 1; }
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
-#corridor-cta[hidden] { display: none; }
+#corridor-cta[hidden], #bedroom-cta[hidden] { display: none; }
 .cc-info {
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -603,13 +606,14 @@ body.touring #tour-status { opacity: 1; }
   text-transform: uppercase;
   color: var(--gold);
 }
-#cc-suite-title {
+#cc-suite-title, #bc-title {
   font-family: 'Didot', Georgia, serif;
   font-size: 15px;
   font-weight: 500;
   color: var(--champagne);
 }
-#btn-open-suite-door {
+#btn-open-suite-door, #btn-open-bedroom-door {
+  flex: none;
   padding: 9px 16px;
   border-radius: 99px;
   font-size: 12.5px;
@@ -620,7 +624,41 @@ body.touring #tour-status { opacity: 1; }
   white-space: nowrap;
   transition: filter 0.2s, transform 0.2s;
 }
-#btn-open-suite-door:hover { filter: brightness(1.07); transform: scale(1.02); }
+#btn-open-suite-door:hover, #btn-open-bedroom-door:hover { filter: brightness(1.07); transform: scale(1.02); }
+
+/* ───────────── Corridor Suite Plaque (positioned per frame in app.js) ───────────── */
+
+#corridor-plaque {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 20px 9px;
+  border-radius: 10px;
+  background: rgb(18 14 10 / 0.92);
+  border: 1px solid var(--gold);
+  box-shadow: 0 8px 26px rgb(0 0 0 / 0.4);
+  white-space: nowrap;
+  pointer-events: none;
+}
+#corridor-plaque[hidden] { display: none; }
+#cp-no {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+#cp-title {
+  font-family: 'Didot', 'Bodoni MT', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--paper);
+}
 
 /* ───────────── Photorealistic First-Person Video Transition Overlay ───────────── */
 
@@ -736,7 +774,7 @@ body[data-mode='pano'] #lighting { display: none; }
   z-index: 12;
   transition: opacity 0.5s;
 }
-body[data-mode='exterior'] #hint, #hint.quiet, body.has-corridor-cta #hint, body:has(#corridor-cta:not([hidden])) #hint { opacity: 0; visibility: hidden; }
+body[data-mode='exterior'] #hint, #hint.quiet, body.has-door-cta #hint { opacity: 0; visibility: hidden; }
 .coarse { display: none; }
 @media (pointer: coarse) {
   .fine { display: none; }
@@ -919,12 +957,15 @@ body.touring #tour-progress { opacity: 1; }
     width: calc(100vw - 24px);
     max-height: 40vh;
   }
-  #corridor-cta {
+  #corridor-cta, #bedroom-cta {
     bottom: 168px;
     width: calc(100vw - 28px);
     padding: 9px 10px 9px 15px;
+    gap: 10px;
+    border-radius: 26px;
     justify-content: space-between;
   }
+  #cc-suite-title, #bc-title { font-size: 13.5px; line-height: 1.2; }
   #vo-hud { padding: 7px 14px; gap: 7px; }
   .vo-label { font-size: 10.5px; }
 }
