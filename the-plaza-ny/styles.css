@@ -903,6 +903,7 @@ body.touring #tour-progress { opacity: 1; }
 
 @media (max-width: 720px) {
   #top-scrim { height: 108px; }
+  #hint { display: none !important; }
   #brand-title h1 { font-size: 18px; }
   #crumb { font-size: 11px; max-width: 58vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #brand-actions { display: none; }
