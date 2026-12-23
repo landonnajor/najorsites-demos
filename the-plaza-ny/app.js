@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { NODES, NODE_MAP, SECTIONS, LIGHTING, ELEVATOR_FLOORS, TOUR, DIRECTORY_GROUPS } from './nodes.js';
+import { NODES, NODE_MAP, SECTIONS, LIGHTING, ELEVATOR_FLOORS, TOUR, DIRECTORY_GROUPS } from './nodes.js?v=7b';
 
 /* ───────────── Constants & Helpers ───────────── */
 
@@ -1082,6 +1082,7 @@ function paint() {
   el.elevatorPanel.hidden = !current.isElevator;
 
   // Show Suite Corridor CTA banner when standing outside a suite door
+  document.body.classList.toggle('has-corridor-cta', !!current.isCorridor);
   if (current.isCorridor) {
     el.ccSuiteNo.textContent = `FLOOR ${current.floor} · ${current.suiteNo.toUpperCase()}`;
     el.ccSuiteTitle.textContent = current.suiteTitle;

@@ -578,7 +578,7 @@ body.touring #tour-status { opacity: 1; }
 #corridor-cta {
   position: fixed;
   left: 50%;
-  bottom: 108px;
+  bottom: 112px;
   transform: translateX(-50%);
   z-index: 18;
   display: flex;
@@ -724,7 +724,7 @@ body[data-mode='pano'] #lighting { display: none; }
 #hint {
   position: fixed;
   left: 50%;
-  bottom: 84px;
+  bottom: 110px;
   transform: translateX(-50%);
   margin: 0;
   padding: 5px 12px;
@@ -736,7 +736,7 @@ body[data-mode='pano'] #lighting { display: none; }
   z-index: 12;
   transition: opacity 0.5s;
 }
-body[data-mode='exterior'] #hint, #hint.quiet { opacity: 0; }
+body[data-mode='exterior'] #hint, #hint.quiet, body.has-corridor-cta #hint, body:has(#corridor-cta:not([hidden])) #hint { opacity: 0; visibility: hidden; }
 .coarse { display: none; }
 @media (pointer: coarse) {
   .fine { display: none; }

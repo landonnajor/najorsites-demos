@@ -16,10 +16,10 @@ export const SECTIONS = [
 ];
 
 export const LIGHTING = [
-  { id: 'limo', label: 'Overhead Arrival', src: './assets/ext-overhead-limo.jpg' },
-  { id: 'day', label: 'Daylight', src: './assets/ext-day.jpg' },
-  { id: 'golden', label: 'Golden Hour', src: './assets/ext-golden.jpg' },
-  { id: 'night', label: 'Blue Hour', src: './assets/ext-night.jpg' },
+  { id: 'limo', label: 'Overhead Arrival', src: './assets/ext-overhead-limo.jpg?v=7b' },
+  { id: 'day', label: 'Daylight', src: './assets/ext-day.jpg?v=7b' },
+  { id: 'golden', label: 'Golden Hour', src: './assets/ext-golden.jpg?v=7b' },
+  { id: 'night', label: 'Blue Hour', src: './assets/ext-night.jpg?v=7b' },
 ];
 
 export const ELEVATOR_FLOORS = [
@@ -56,7 +56,7 @@ const pano = (id, section, floor, name, short, crumb, turn, links, extra = {}) =
   name,
   short,
   crumb,
-  src: `./assets/${extra.asset || id}.jpg`,
+  src: `./assets/${extra.asset || id}.jpg?v=7b`,
   initialYaw: HERO + turn,
   initialPitch: extra.pitch ?? PITCH,
   links,
@@ -173,7 +173,7 @@ export const NODES = [
   }),
 
   /* ───────────── Floor 4 · Plaza King Room ───────────── */
-  corridor('corr-4', 'rooms', 4, 'Room 412', 'Plaza King Room', 'single', 'room-plaza-king', 'corr-7', './assets/video/door-enter-king.mp4'),
+  corridor('corr-4', 'rooms', 4, 'Room 412', 'Plaza King Room', 'single', 'room-plaza-king', 'corr-7', './assets/video/door-enter-king.mp4?v=7b'),
   pano('room-plaza-king', 'rooms', 4, 'Plaza King Room — Bedroom', 'Plaza King', 'Floor 4 · Room 412 — Plaza King Room', -Math.PI / 2, [
     { to: 'room-plaza-bath', label: 'Walk into 24K Gold Marble Bath', yaw: at(0.67), dist: 258, primary: true },
     { to: 'corr-4', label: 'Step Out to Floor 4 Corridor', yaw: at(0), dist: 265 },
@@ -184,7 +184,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 7 · Deluxe Rose Suite ───────────── */
-  corridor('corr-7', 'rooms', 7, 'Suite 708', 'Deluxe Rose Suite', 'single', 'suite-deluxe-rose', 'corr-10', './assets/video/door-enter-deluxe-rose.mp4'),
+  corridor('corr-7', 'rooms', 7, 'Suite 708', 'Deluxe Rose Suite', 'single', 'suite-deluxe-rose', 'corr-10', './assets/video/door-enter-deluxe-rose.mp4?v=7b'),
   pano('suite-deluxe-rose', 'rooms', 7, 'Deluxe Rose Suite — Sunlit Parlor', 'Deluxe Rose Parlor', 'Floor 7 · Suite 708 — Deluxe Rose Suite', 0, [
     { to: 'suite-deluxe-rose-bed', label: 'Walk into King Bedroom', yaw: at(0.69), dist: 262, primary: true },
     { to: 'corr-7', label: 'Step Out to Floor 7 Corridor', yaw: at(0), dist: 268 },
@@ -195,7 +195,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 10 · Edwardian Suite ───────────── */
-  corridor('corr-10', 'rooms', 10, 'Suite 1004', 'Edwardian Suite', 'single', 'suite-edwardian', 'corr-14', './assets/video/door-enter-edwardian.mp4'),
+  corridor('corr-10', 'rooms', 10, 'Suite 1004', 'Edwardian Suite', 'single', 'suite-edwardian', 'corr-14', './assets/video/door-enter-edwardian.mp4?v=7b'),
   pano('suite-edwardian', 'rooms', 10, 'Edwardian Suite — Formal Salon', 'Edwardian Salon', 'Floor 10 · Suite 1004 — Edwardian Suite', 0, [
     { to: 'suite-edwardian-bed', label: 'Walk into Fifth Ave Bedroom', yaw: at(0.79), dist: 268, primary: true },
     { to: 'corr-10', label: 'Step Out to Floor 10 Corridor', yaw: at(0.06), dist: 268 },
@@ -206,7 +206,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 14 · Carnegie Partial Park View Suite ───────────── */
-  corridor('corr-14', 'rooms', 14, 'Suite 1406', 'Carnegie Park View Suite', 'double', 'suite-carnegie', 'corr-16', './assets/video/door-enter-carnegie.mp4'),
+  corridor('corr-14', 'rooms', 14, 'Suite 1406', 'Carnegie Park View Suite', 'double', 'suite-carnegie', 'corr-16', './assets/video/door-enter-carnegie.mp4?v=7b'),
   pano('suite-carnegie', 'rooms', 14, 'Carnegie Suite — Living & Dining', 'Carnegie Living', 'Floor 14 · Suite 1406 — Carnegie Suite', 0, [
     { to: 'suite-carnegie-bed', label: 'Walk into Park View Bedroom', yaw: at(0.5), dist: 262, primary: true },
     { to: 'corr-14', label: 'Step Out to Floor 14 Corridor', yaw: at(0), dist: 268 },
@@ -217,7 +217,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 16 · Legacy Suite ───────────── */
-  corridor('corr-16', 'rooms', 16, 'Suite 1602', 'Legacy Suite', 'double', 'suite-legacy', 'corr-18', './assets/video/door-enter-legacy.mp4'),
+  corridor('corr-16', 'rooms', 16, 'Suite 1602', 'Legacy Suite', 'double', 'suite-legacy', 'corr-18', './assets/video/door-enter-legacy.mp4?v=7b'),
   pano('suite-legacy', 'rooms', 16, 'Legacy Suite — Entertaining Parlor', 'Legacy Parlor', 'Floor 16 · Suite 1602 — Legacy Suite', 0, [
     { to: 'suite-legacy-bed', label: 'Walk into Primary Suite & Bath', yaw: at(0.75), dist: 265, primary: true },
     { to: 'corr-16', label: 'Step Out to Floor 16 Corridor', yaw: at(0), dist: 268 },
@@ -228,7 +228,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 18 · The Royal Suite ───────────── */
-  corridor('corr-18', 'rooms', 18, 'Suite 1800', 'The Royal Suite', 'double', 'suite-royal', 'corr-20', './assets/video/door-enter-royal.mp4'),
+  corridor('corr-18', 'rooms', 18, 'Suite 1800', 'The Royal Suite', 'double', 'suite-royal', 'corr-20', './assets/video/door-enter-royal.mp4?v=7b'),
   pano('suite-royal', 'rooms', 18, 'The Royal Suite — Grand Piano Salon', 'Royal Piano Salon', 'Floor 18 · Suite 1800 — The Royal Suite', 0, [
     { to: 'suite-royal-dining', label: 'Walk into Formal Dining (12)', yaw: at(0.36), dist: 265, primary: true },
     { to: 'suite-royal-bed', label: 'Walk to Royal Master Bedroom', yaw: at(0.68), dist: 270 },
@@ -244,7 +244,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 20 · The Penthouse Suite (Residence 1802) ───────────── */
-  corridor('corr-20', 'penthouse', 20, 'Residence 1802', 'The Penthouse Suite', 'double', 'ph-foyer', null, './assets/video/door-enter-penthouse.mp4'),
+  corridor('corr-20', 'penthouse', 20, 'Residence 1802', 'The Penthouse Suite', 'double', 'ph-foyer', null, './assets/video/door-enter-penthouse.mp4?v=7b'),
   pano('ph-foyer', 'penthouse', 20, 'Penthouse 1802 — Private Grand Foyer', 'Private Foyer', `${PH} — Private Foyer`, 0, [
     { to: 'salon-center', label: 'Walk to Central Park Living Salon', yaw: at(0.5), dist: 275, primary: true },
     { to: 'dining', label: 'Walk to Formal Dining Gallery', yaw: at(0.87), dist: 262 },
