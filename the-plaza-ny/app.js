@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { NODES, NODE_MAP, SECTIONS, LIGHTING, ELEVATOR_FLOORS, TOUR, DIRECTORY_GROUPS } from './nodes.js?v=8';
+import { NODES, NODE_MAP, SECTIONS, EXTERIOR_VIEWS, EXTERIOR_ORBIT, ELEVATOR_FLOORS, TOUR, DIRECTORY_GROUPS } from './nodes.js?v=9';
 
 /* ───────────── Constants & Helpers ───────────── */
 
@@ -34,6 +34,18 @@ const PAN_SWEEP = 42 * DEG;
 const EXT_DRIFT_S = 6.5;
 const LIGHT_S = 0.85;
 
+// 360° exterior orbit
+const ORBIT_N = EXTERIOR_ORBIT.frameCount;
+const ORBIT_STEP = 360 / ORBIT_N;
+const ORBIT_FOLLOW = 22;        // how tightly the view tracks the pointer
+const ORBIT_FRICTION = 2.8;     // momentum decay per second
+const ORBIT_MAX_SPIN = 540;     // deg/s
+const ORBIT_KEY_SPEED = 80;     // deg/s while a key is held
+const ORBIT_KEY_HOLD_MS = 200;  // a shorter tap moves exactly one frame
+const ORBIT_AUTO_SPEED = 18;    // deg/s: one lap in 20 seconds
+const ORBIT_RESUME_MS = 1800;   // auto-orbit resumes this long after a drag
+const ORBIT_TOUR_SPEED = 26;    // deg/s average during Play Tour
+
 const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -65,6 +77,11 @@ const el = {
   stage: $('ext-stage'),
   layers: $('ext-layers'),
   hotspot: $('ext-hotspot'),
+  orbit: $('ext-orbit'),
+  orbitHint: $('orbit-hint'),
+  orbitReadout: $('orbit-readout'),
+  autoOrbit: $('btn-auto-orbit'),
+  walkInside: $('btn-walk-inside'),
   tip: $('ring-tip'),
   crumb: $('crumb'),
   back: $('btn-back'),
@@ -370,45 +387,278 @@ function positionPlaque() {
 
 /* ───────────── Exterior & Slow Architectural Ken Burns Drift ───────────── */
 
-let lighting = LIGHTING[0].id;
+let lighting = EXTERIOR_VIEWS[0].id;
 const extImgs = new Map();
 let extDriftT = 0;
+let revealToken = 0;
 
-for (const item of LIGHTING) {
+for (const item of EXTERIOR_VIEWS) {
+  if (item.type === 'orbit') continue;
   const img = document.createElement('img');
-  img.src = item.src;
   img.alt = `The Plaza Hotel — ${item.label}`;
   img.decoding = 'async';
-  img.style.transition = `opacity ${LIGHT_S}s ease`;
-  if (item.id === lighting) img.style.opacity = '1';
+  img.dataset.src = item.src; // fetched on demand, or once the orbit frames are in
   el.layers.append(img);
   extImgs.set(item.id, img);
 }
 
+function loadStill(id) {
+  const img = extImgs.get(id);
+  if (!img.src) img.src = img.dataset.src;
+  return img;
+}
+
+const isOrbitActive = () => current.type === 'exterior' && lighting === 'orbit';
+
 function setLighting(id, durationS = LIGHT_S) {
-  if (!extImgs.has(id)) return;
+  if (!EXTERIOR_VIEWS.some((v) => v.id === id)) return;
   lighting = id;
+  revealToken += 1;
+  el.orbit.style.transitionDuration = `${durationS}s`;
+  if (id === 'orbit') {
+    orbit.vel = 0;
+    orbit.to = orbit.angle;
+    document.body.dataset.extView = 'orbit';
+    loadOrbit();
+  } else {
+    revealStill(id, durationS, revealToken);
+  }
+  paintLighting();
+  paintSidebarActive();
+}
+
+/** Crossfades to a still once it is decoded, so the outgoing view never fades to an empty stage. */
+async function revealStill(id, durationS, token) {
+  const doneBusy = busy();
+  await loadStill(id).decode().catch(() => {});
+  doneBusy();
+  if (token !== revealToken) return;
   for (const [key, img] of extImgs) {
     img.style.transition = `opacity ${durationS}s ease`;
     img.style.opacity = key === id ? '1' : '0';
   }
   // Adjust canopy hotspot position for overhead limo vs Grand Army Plaza facade shots
-  const hs = current.links?.[0];
-  if (id === 'limo') {
-    el.hotspot.style.left = '45.5%';
-    el.hotspot.style.top = '64.5%';
-    el.stage.style.transformOrigin = '45.5% 64.5%';
-  } else {
-    el.hotspot.style.left = '38.5%';
-    el.hotspot.style.top = '85.5%';
-    el.stage.style.transformOrigin = '38.5% 85.5%';
-  }
-  if (hs) el.hotspot.querySelector('.hs-label').textContent = 'Enter The Plaza →';
-  paintLighting();
-  paintSidebarActive();
+  const [left, top] = id === 'limo' ? ['45.5%', '64.5%'] : ['38.5%', '85.5%'];
+  el.hotspot.style.left = left;
+  el.hotspot.style.top = top;
+  el.stage.style.transformOrigin = `${left} ${top}`;
+  document.body.dataset.extView = 'still';
 }
 
 el.hotspot.addEventListener('click', () => {
+  pauseTour();
+  visit('entrance');
+});
+
+/* ───────────── Interactive 360° Building Orbit ───────────── */
+
+const orbitCtx = el.orbit.getContext('2d', { alpha: true });
+const orbitFrames = new Array(ORBIT_N).fill(null);
+const orbit = {
+  angle: 0,          // displayed angle in degrees, unwrapped
+  to: 0,             // angle the display is easing toward
+  vel: 0,            // momentum in deg/s
+  auto: false,
+  resumeAt: 0,
+  holdAt: 0,
+  pointer: null,     // { id, x, startX, moved, t }
+  loading: false,
+  drawn: '',
+  label: '',
+};
+
+const wrap = (v, n) => ((v % n) + n) % n;
+const orbitAngle = () => wrap(orbit.angle, 360);
+const orbitFrame = () => Math.round(orbitAngle() / ORBIT_STEP) % ORBIT_N;
+
+async function loadOrbitFrame(i) {
+  if (orbitFrames[i]) return;
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = EXTERIOR_ORBIT.srcFor(i);
+  try {
+    await img.decode();
+    orbitFrames[i] = img;
+    orbit.drawn = ''; // a closer frame may now be available
+  } catch { /* the nearest loaded frame stands in */ }
+}
+
+async function loadOrbitBatch(indices, lanes = 6) {
+  const queue = [...indices];
+  await Promise.all(Array.from({ length: lanes }, async () => {
+    while (queue.length) await loadOrbitFrame(queue.shift());
+  }));
+}
+
+/** Frame 0 for instant display, every 4th frame for coarse scrubbing, then the rest, then the still views. */
+async function loadOrbit() {
+  if (orbit.loading || orbitFrames.every(Boolean)) return;
+  orbit.loading = true;
+  const all = orbitFrames.map((_, i) => i);
+  await loadOrbitFrame(0);
+  await loadOrbitBatch(all.filter((i) => i % 4 === 0));
+  if (!orbitFrames.some(Boolean)) {
+    orbit.loading = false;
+    if (lighting === 'orbit') {
+      setLighting('limo');
+      toast('360° orbit could not load — showing Overhead Arrival');
+    }
+    return;
+  }
+  await loadOrbitBatch(all);
+  orbit.loading = false;
+  for (const id of extImgs.keys()) loadStill(id);
+}
+
+function nearestOrbitFrame(i) {
+  for (let d = 0; d <= ORBIT_N / 2; d++) {
+    const img = orbitFrames[wrap(i + d, ORBIT_N)] || orbitFrames[wrap(i - d, ORBIT_N)];
+    if (img) return img;
+  }
+  return null;
+}
+
+function resizeOrbit() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  el.orbit.width = Math.round(window.innerWidth * dpr);
+  el.orbit.height = Math.round(window.innerHeight * dpr);
+  orbitCtx.imageSmoothingQuality = 'high';
+  orbit.drawn = '';
+  if (isOrbitActive()) drawOrbit();
+}
+window.addEventListener('resize', resizeOrbit);
+
+function drawOrbitImage(img, alpha) {
+  const { width: w, height: h } = el.orbit;
+  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight); // object-fit: cover
+  const dw = img.naturalWidth * s;
+  const dh = img.naturalHeight * s;
+  orbitCtx.globalAlpha = alpha;
+  orbitCtx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+}
+
+/** Draws the current frame. Slow automatic motion dissolves between neighbours, because 6° steps read as stutter at that speed. */
+function drawOrbit(dissolve = false) {
+  const pos = orbitAngle() / ORBIT_STEP;
+  const a = Math.floor(pos) % ORBIT_N;
+  const b = (a + 1) % ORBIT_N;
+  const blend = dissolve && orbitFrames[a] && orbitFrames[b] ? smoothstep(0.1, 0.9, pos - Math.floor(pos)) : 0;
+  const base = blend ? orbitFrames[a] : nearestOrbitFrame(orbitFrame());
+  const key = blend ? `${a}+${blend.toFixed(2)}` : `${orbitFrame()}`;
+  if (base && key !== orbit.drawn) {
+    orbit.drawn = key;
+    drawOrbitImage(base, 1);
+    if (blend) drawOrbitImage(orbitFrames[b], blend);
+  }
+
+  const deg = Math.round(orbitAngle()) % 360;
+  const spot = EXTERIOR_ORBIT.landmarks.reduce((best, l) => (
+    Math.abs(wrap(deg - l.deg + 180, 360) - 180) < Math.abs(wrap(deg - best.deg + 180, 360) - 180) ? l : best
+  ));
+  const label = `${deg}° · ${spot.label}`;
+  if (label !== orbit.label) {
+    orbit.label = label;
+    el.orbitReadout.textContent = label;
+  }
+  // Kept out of automatic motion so screen readers are not flooded
+  if (!dissolve && el.orbit.getAttribute('aria-valuetext') !== label) {
+    el.orbit.setAttribute('aria-valuenow', String(deg));
+    el.orbit.setAttribute('aria-valuetext', label);
+  }
+}
+
+function stepOrbit(now, dt) {
+  const touring = tour.on && !calm(); // updateTour drives the angle
+  const steering = Boolean(orbit.pointer) || keys.has('left') || keys.has('right');
+  if (steering) orbit.resumeAt = now + ORBIT_RESUME_MS;
+  const auto = orbit.auto && !tour.on && !steering && now >= orbit.resumeAt;
+
+  if (!touring) {
+    if (now >= orbit.holdAt) {
+      if (keys.has('left')) orbit.to -= ORBIT_KEY_SPEED * dt;
+      if (keys.has('right')) orbit.to += ORBIT_KEY_SPEED * dt;
+    }
+    if (auto) orbit.to += ORBIT_AUTO_SPEED * dt;
+    if (!orbit.pointer) {
+      orbit.to += orbit.vel * dt;
+      orbit.vel *= Math.exp(-ORBIT_FRICTION * dt);
+      if (Math.abs(orbit.vel) < 1) orbit.vel = 0;
+    }
+    orbit.angle = calm() ? orbit.to : lerp(orbit.angle, orbit.to, damp(ORBIT_FOLLOW, dt));
+    if (Math.abs(orbit.to - orbit.angle) < 0.01) orbit.angle = orbit.to;
+  }
+  drawOrbit(touring || (auto && Math.abs(orbit.vel) < ORBIT_AUTO_SPEED));
+}
+
+function setOrbitFrame(f) {
+  if (!Number.isFinite(f)) return;
+  pauseTour();
+  setAutoOrbit(false);
+  orbit.vel = 0;
+  orbit.angle = orbit.to = wrap(Math.round(f), ORBIT_N) * ORBIT_STEP;
+  drawOrbit();
+}
+
+function setAutoOrbit(on) {
+  orbit.auto = on;
+  orbit.resumeAt = 0;
+  el.autoOrbit.setAttribute('aria-pressed', String(on));
+}
+
+const dismissOrbitHint = () => el.orbitHint.classList.add('gone');
+
+/** One frame per key tap; stepOrbit takes over once the key is held. */
+function nudgeOrbit(dir) {
+  dismissOrbitHint();
+  orbit.vel = 0;
+  orbit.to = (Math.round(orbit.to / ORBIT_STEP) + dir) * ORBIT_STEP;
+  orbit.holdAt = performance.now() + ORBIT_KEY_HOLD_MS;
+}
+
+el.orbit.addEventListener('pointerdown', (e) => {
+  if (!isOrbitActive() || orbit.pointer || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  el.orbit.setPointerCapture(e.pointerId);
+  pauseTour();
+  orbit.vel = 0;
+  orbit.to = orbit.angle;
+  orbit.pointer = { id: e.pointerId, x: e.clientX, startX: e.clientX, moved: false, t: e.timeStamp };
+  el.orbit.classList.add('dragging');
+});
+
+el.orbit.addEventListener('pointermove', (e) => {
+  const p = orbit.pointer;
+  if (!p || p.id !== e.pointerId) return;
+  if (!p.moved && Math.abs(e.clientX - p.startX) >= 4) {
+    p.moved = true;
+    dismissOrbitHint();
+  }
+  // The building follows the pointer: dragging left walks the camera right, toward Central Park South
+  const lapPx = window.innerWidth <= 720 ? 300 : 500;
+  const d = -(e.clientX - p.x) * (360 / lapPx);
+  const dt = clamp((e.timeStamp - p.t) / 1000, 0.004, 0.1);
+  p.x = e.clientX;
+  p.t = e.timeStamp;
+  orbit.to += d;
+  orbit.vel = clamp(lerp(orbit.vel, d / dt, 0.35), -ORBIT_MAX_SPIN, ORBIT_MAX_SPIN);
+});
+
+function releaseOrbit(e) {
+  const p = orbit.pointer;
+  if (!p || p.id !== e.pointerId) return;
+  if (calm() || !p.moved || e.timeStamp - p.t > 70) orbit.vel = 0;
+  orbit.pointer = null;
+  el.orbit.classList.remove('dragging');
+}
+el.orbit.addEventListener('pointerup', releaseOrbit);
+el.orbit.addEventListener('pointercancel', releaseOrbit);
+el.orbit.addEventListener('lostpointercapture', releaseOrbit);
+
+el.autoOrbit.addEventListener('click', () => {
+  pauseTour();
+  dismissOrbitHint();
+  setAutoOrbit(!orbit.auto);
+});
+el.walkInside.addEventListener('click', () => {
   pauseTour();
   visit('entrance');
 });
@@ -705,8 +955,9 @@ async function visit(id, options = {}) {
     const tex = await loadPano(target).catch(() => null);
     doneBusy();
     if (record) history.push(current.id);
-    el.stage.style.transition = `transform ${ENTER_MS}ms var(--ease), opacity ${ENTER_MS}ms ease`;
-    el.stage.style.transform = 'scale(1.55)';
+    const zoomed = lighting === 'orbit' ? el.orbit : el.stage;
+    zoomed.style.transition = `transform ${ENTER_MS}ms var(--ease), opacity ${ENTER_MS}ms ease`;
+    zoomed.style.transform = 'scale(1.55)';
     el.exterior.style.transition = `opacity ${ENTER_MS * 0.7}ms ease`;
     applyNodeImmediate(target, tex, true);
     el.exterior.classList.remove('hidden');
@@ -714,8 +965,8 @@ async function visit(id, options = {}) {
     await wait(ENTER_MS * 0.75);
     el.exterior.classList.add('hidden');
     el.exterior.style.opacity = '1';
-    el.stage.style.transition = '';
-    el.stage.style.transform = '';
+    zoomed.style.transition = '';
+    zoomed.style.transform = '';
     if (tour.on) beginStop();
     return;
   }
@@ -781,6 +1032,8 @@ const tour = {
   duration: ROOM_DWELL_S,
   yawStart: Math.PI,
   yawEnd: Math.PI,
+  orbitStart: 0,
+  orbitEnd: 0,
 };
 
 function beginStop() {
@@ -788,6 +1041,13 @@ function beginStop() {
   tour.elapsed = 0;
   if (current.type === 'exterior') {
     tour.duration = EXT_DRIFT_S;
+    if (lighting === 'orbit') {
+      // Finish the lap so the walk inside always starts from the Fifth Avenue front
+      orbit.vel = 0;
+      tour.orbitStart = orbit.angle;
+      tour.orbitEnd = (Math.floor(orbit.angle / 360 + 0.01) + 1) * 360;
+      if (!calm()) tour.duration = Math.max(EXT_DRIFT_S, (tour.orbitEnd - tour.orbitStart) / ORBIT_TOUR_SPEED);
+    }
   } else {
     tour.duration = current.dwellSec || ROOM_DWELL_S;
     const baseYaw = current.initialYaw;
@@ -813,6 +1073,8 @@ function updateTour(dt) {
     // Subtle calm breathing zoom so you can take in architectural details
     view.fovTo = FOV_HOME - Math.sin(p * Math.PI) * 3.2;
     view.fovRate = 2.0;
+  } else if (lighting === 'orbit' && !calm()) {
+    orbit.angle = orbit.to = lerp(tour.orbitStart, tour.orbitEnd, panEase(p));
   }
 
   const idx = TOUR.indexOf(current.id);
@@ -924,6 +1186,8 @@ function paintSidebarActive() {
 
 function setSidebar(open) {
   sidebarOpen = open;
+  const hadFocus = el.sidebar.contains(document.activeElement);
+  el.sidebar.inert = !open; // keeps the off-screen directory out of the tab order
   el.sidebar.classList.toggle('open', open);
   el.sidebar.setAttribute('aria-hidden', String(!open));
   el.menuBtn.setAttribute('aria-expanded', String(open));
@@ -931,7 +1195,9 @@ function setSidebar(open) {
     el.sidebarBackdrop.hidden = false;
     requestAnimationFrame(() => el.sidebarBackdrop.classList.add('open'));
     paintSidebarActive();
+    el.closeSidebar.focus({ preventScroll: true });
   } else {
+    if (hadFocus) el.menuBtn.focus({ preventScroll: true });
     el.sidebarBackdrop.classList.remove('open');
     setTimeout(() => { if (!sidebarOpen) el.sidebarBackdrop.hidden = true; }, 300);
   }
@@ -1077,6 +1343,7 @@ window.addEventListener('keydown', (e) => {
   e.preventDefault();
   if (action === 'left' || action === 'right') {
     pauseTour();
+    if (isOrbitActive() && !e.repeat) nudgeOrbit(action === 'left' ? -1 : 1);
     keys.add(action);
   } else if (e.repeat) return;
   else if (action === 'play') togglePlay();
@@ -1097,7 +1364,7 @@ function button(text, onClick) {
   return b;
 }
 
-const lightButtons = LIGHTING.map((s) => {
+const lightButtons = EXTERIOR_VIEWS.map((s) => {
   const b = button(s.label, () => {
     pauseTour();
     setLighting(s.id);
@@ -1121,6 +1388,7 @@ const tabButtons = SECTIONS.map((s) => {
 });
 const toggle = button('', () => setCollapsed(!el.spaces.classList.contains('collapsed')));
 toggle.id = 'space-toggle';
+toggle.setAttribute('aria-label', 'Show rooms in this section');
 toggle.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
 el.tabs.append(toggle);
 
@@ -1241,8 +1509,8 @@ function step(now) {
   const dt = clamp((now - lastFrame) / 1000, 0.001, 0.08);
   lastFrame = now;
 
-  // 1. Slow, calm Ken Burns architectural drift on the Overhead Limo Arrival
-  if (current.type === 'exterior' && !calm() && !el.stage.style.transition) {
+  // 1. Slow, calm Ken Burns architectural drift on the still exterior views
+  if (current.type === 'exterior' && lighting !== 'orbit' && !calm() && !el.stage.style.transition) {
     extDriftT += dt;
     const wave = 0.5 - 0.5 * Math.cos((extDriftT / 14) * TAU);
     const s = 1.0 + wave * 0.075;
@@ -1313,6 +1581,7 @@ function step(now) {
     positionTip();
   } else {
     updateTour(dt);
+    if (isOrbitActive()) stepOrbit(now, dt);
   }
 
   // 4. Render 3D 360° scene
@@ -1360,11 +1629,19 @@ window.PLAZA_TOUR = {
   }),
 };
 
+window.__plazaOrbit = {
+  getFrame: orbitFrame,
+  setFrame: setOrbitFrame,
+  getAngle: orbitAngle,
+  isOrbitActive,
+};
+
 /* ───────────── Boot ───────────── */
 
 buildSidebar();
 buildElevatorPanel();
-setLighting('limo', 0);
+resizeOrbit();
+setLighting(EXTERIOR_VIEWS[0].id, 0);
 paint();
 loadPano(NODE_MAP.get('entrance')).catch(() => {});
 loadPano(NODE_MAP.get('lobby-center')).catch(() => {});

@@ -35,6 +35,11 @@ button:focus-visible {
   outline: 2px solid var(--champagne);
   outline-offset: 2px;
 }
+/* Inset where a scroll container would clip the ring */
+#space-tabs button:focus-visible,
+#space-pills button:focus-visible,
+#lighting button:focus-visible { outline-offset: -2px; }
+#space-pills button[aria-current='location']:focus-visible { outline-color: var(--ink); outline-offset: -4px; }
 
 #tour {
   position: fixed;
@@ -150,6 +155,97 @@ body[data-mode='exterior'] #view { visibility: hidden; }
   from { transform: scale(1); opacity: 0.85; }
   to { transform: scale(2.1); opacity: 0; }
 }
+
+/* ───────────── Interactive 360° Building Orbit ───────────── */
+
+#ext-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  transition: opacity 0.85s ease, visibility 0.85s;
+}
+#ext-orbit.dragging { cursor: grabbing; }
+#ext-orbit:focus-visible { outline: 2px solid var(--champagne); outline-offset: -5px; }
+body[data-ext-view='still'] #ext-orbit { opacity: 0; visibility: hidden; pointer-events: none; }
+body[data-ext-view='still'] #orbit-ui, body[data-ext-view='orbit'] #ext-hotspot { display: none; }
+
+#orbit-ui {
+  position: absolute;
+  left: 50%;
+  bottom: 162px;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: min(960px, calc(100% - 28px));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+#orbit-ui button { pointer-events: auto; }
+#orbit-hint, #orbit-readout, #btn-auto-orbit {
+  margin: 0;
+  border-radius: 99px;
+  background: rgb(18 15 11 / 0.66);
+  border: 1px solid var(--hair);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font-size: 12px;
+  white-space: nowrap;
+}
+#orbit-hint {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 15px;
+  color: var(--champagne);
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+#orbit-hint.gone { opacity: 0; visibility: hidden; }
+#orbit-readout {
+  justify-self: end;
+  padding: 8px 14px;
+  color: rgb(247 243 235 / 0.9);
+  font-variant-numeric: tabular-nums;
+}
+#btn-walk-inside {
+  padding: 11px 20px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: linear-gradient(135deg, #f3e0b2, #cca358);
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.4);
+  white-space: nowrap;
+  transition: filter 0.2s;
+}
+#btn-walk-inside:hover { filter: brightness(1.07); }
+#btn-auto-orbit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-weight: 500;
+  color: rgb(247 243 235 / 0.9);
+  transition: border-color 0.2s, color 0.2s;
+}
+#btn-auto-orbit i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+#btn-auto-orbit:hover, #btn-auto-orbit[aria-pressed='true'] { color: var(--champagne); border-color: var(--hair-strong); }
+#btn-auto-orbit[aria-pressed='true'] i { background: var(--gold-bright); box-shadow: 0 0 8px var(--gold); }
 
 /* ───────────── Ring Tooltip ───────────── */
 
@@ -374,11 +470,10 @@ body.touring #tour-status { opacity: 1; }
   flex-direction: column;
   background: linear-gradient(180deg, rgb(20 16 12 / 0.96), rgb(13 10 7 / 0.98));
   border-right: 1px solid var(--hair-strong);
-  box-shadow: 24px 0 60px rgb(0 0 0 / 0.65);
   transform: translateX(-102%);
   transition: transform 0.38s var(--ease);
 }
-#sidebar.open { transform: translateX(0); }
+#sidebar.open { transform: translateX(0); box-shadow: 24px 0 60px rgb(0 0 0 / 0.65); }
 
 .sb-header {
   display: flex;
@@ -736,7 +831,7 @@ body.touring #tour-status { opacity: 1; }
 #lighting {
   position: fixed;
   left: 50%;
-  bottom: 92px;
+  bottom: 106px;
   transform: translateX(-50%);
   z-index: 16;
   display: inline-flex;
@@ -949,6 +1044,9 @@ body.touring #tour-progress { opacity: 1; }
   #speed-pills { display: none; }
   #lighting { bottom: 164px; max-width: calc(100vw - 24px); overflow-x: auto; }
   #lighting button { padding: 6px 10px; font-size: 11.5px; }
+  #orbit-ui { bottom: 218px; grid-template-columns: auto auto; justify-content: center; gap: 9px; }
+  #btn-walk-inside { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  #orbit-readout, #btn-auto-orbit { font-size: 11.5px; padding: 8px 12px; }
   #elevator-panel {
     right: 50%;
     top: auto;

@@ -7,14 +7,14 @@
   <meta name="description" content="Explore The Plaza Hotel & Residences in New York in 6K photorealistic 360° — from Fifth Avenue arrival through every lobby venue, the historic brass elevator, and every room tier up to Penthouse 1802.">
   <meta name="theme-color" content="#14110d">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110d'/%3E%3Ctext x='16' y='23' font-family='Didot,Georgia,serif' font-size='20' fill='%23ead9b5' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="./assets/ext-overhead-limo.jpg?v=8">
-  <link rel="modulepreload" href="./nodes.js?v=8">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="preload" as="image" href="./assets/orbit/orbit-00.webp?v=9" type="image/webp" fetchpriority="high">
+  <link rel="modulepreload" href="./nodes.js?v=9">
+  <link rel="stylesheet" href="./styles.css?v=9">
   <script type="importmap">
     { "imports": { "three": "https://unpkg.com/three@0.169.0/build/three.module.js" } }
   </script>
 </head>
-<body data-mode="exterior">
+<body data-mode="exterior" data-ext-view="orbit">
   <main id="tour" aria-label="The Plaza 6K 360° architectural walkthrough">
     <canvas id="view" aria-label="360 degree view. Drag to look around."></canvas>
     <div id="top-scrim" aria-hidden="true"></div>
@@ -26,6 +26,18 @@
           <span class="hs-label">Enter The Plaza →</span>
           <span class="hs-ring" aria-hidden="true"></span>
         </button>
+      </div>
+
+      <!-- Interactive 360° building orbit (default exterior view) -->
+      <canvas id="ext-orbit" tabindex="0" role="slider" aria-label="360° orbit around The Plaza. Drag, or use the left and right arrow keys." aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+      <div id="orbit-ui">
+        <p id="orbit-hint" aria-hidden="true">
+          <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 10.4C3.2 9.9 1 8.6 1 7c0-2.2 4-4 9-4s9 1.8 9 4c0 1.9-3 3.5-7 3.9"/><path d="m14.2 8.6-2.4 2.3 2.6 2.1"/></svg>
+          <span>Drag to orbit 360° around The Plaza</span>
+        </p>
+        <p id="orbit-readout" aria-hidden="true"></p>
+        <button id="btn-walk-inside" type="button">Walk Inside Fifth Avenue Entrance <span aria-hidden="true">→</span></button>
+        <button id="btn-auto-orbit" type="button" aria-pressed="false"><i aria-hidden="true"></i>Auto-Orbit</button>
       </div>
     </div>
 
@@ -119,7 +131,7 @@
 
   <!-- Collapsible Hamburger Sidebar Directory -->
   <div id="sidebar-backdrop" hidden></div>
-  <aside id="sidebar" aria-label="Complete Hotel Directory" aria-hidden="true">
+  <aside id="sidebar" aria-label="Complete Hotel Directory" aria-hidden="true" inert>
     <div class="sb-header">
       <div>
         <span class="sb-eyebrow">The Plaza · Fifth Avenue</span>
@@ -144,6 +156,6 @@
   <p id="announce" class="sr-only" aria-live="polite"></p>
   <noscript><p class="noscript">Please enable JavaScript to walk through The Plaza.</p></noscript>
 
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=9"></script>
 </body>
 </html>

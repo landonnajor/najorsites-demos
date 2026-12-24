@@ -1,5 +1,5 @@
 /**
- * The Plaza Hotel & Residences, New York — Complete Photorealistic 6K Building Graph (v8)
+ * The Plaza Hotel & Residences, New York — Complete Photorealistic 6K Building Graph (v9)
  * 40 connected stops across Arrival, Floor 1 Public Venues, Historic Brass Elevator,
  * and every Guestroom & Suite tier from Floor 4 (Plaza King) up to Floor 20 (Penthouse 1802).
  */
@@ -15,11 +15,25 @@ export const SECTIONS = [
   { id: 'penthouse', label: 'Penthouse 1802' },
 ];
 
-export const LIGHTING = [
-  { id: 'limo', label: 'Overhead Arrival', src: './assets/ext-overhead-limo.jpg?v=8' },
-  { id: 'day', label: 'Daylight', src: './assets/ext-day.jpg?v=8' },
-  { id: 'golden', label: 'Golden Hour', src: './assets/ext-golden.jpg?v=8' },
-  { id: 'night', label: 'Blue Hour', src: './assets/ext-night.jpg?v=8' },
+/** 60-frame drone orbit of the building: frame i is shot at i × 6°, starting square-on to Fifth Avenue. */
+export const EXTERIOR_ORBIT = {
+  frameCount: 60,
+  srcFor: (i) => `./assets/orbit/orbit-${String(i).padStart(2, '0')}.webp?v=9`,
+  landmarks: [
+    { deg: 0,   label: 'Fifth Ave · Grand Army Plaza' },
+    { deg: 90,  label: 'Central Park South · 59th St' },
+    { deg: 180, label: 'West Façade · Central Park' },
+    { deg: 270, label: '58th Street · South Façade' },
+  ],
+};
+
+/** Exterior view switcher. The first entry is the default arrival view. */
+export const EXTERIOR_VIEWS = [
+  { id: 'orbit', label: '360° Building Orbit', type: 'orbit', src: './assets/orbit/orbit-00.webp?v=9' },
+  { id: 'limo', label: 'Overhead Arrival', src: './assets/ext-overhead-limo.jpg?v=9' },
+  { id: 'day', label: 'Daylight', src: './assets/ext-day.jpg?v=9' },
+  { id: 'golden', label: 'Golden Hour', src: './assets/ext-golden.jpg?v=9' },
+  { id: 'night', label: 'Blue Hour', src: './assets/ext-night.jpg?v=9' },
 ];
 
 export const ELEVATOR_FLOORS = [
@@ -33,7 +47,7 @@ export const ELEVATOR_FLOORS = [
   { floor: 20, label: '20', title: 'The Penthouse Suite',       subtitle: 'Residence 1802 · 8-Room Duplex & Park Terrace',     to: 'corr-20' },
 ];
 
-/** Complete unhurried Play Tour route (starts at overhead limo arrival, walks all venues, rides elevator floor-by-floor through every tier). */
+/** Complete unhurried Play Tour route (starts at the exterior arrival, walks all venues, rides elevator floor-by-floor through every tier). */
 export const TOUR = [
   'exterior',
   'entrance', 'lobby-center', 'concierge', 'palm-court', 'champagne-bar',
@@ -56,7 +70,7 @@ const pano = (id, section, floor, name, short, crumb, turn, links, extra = {}) =
   name,
   short,
   crumb,
-  src: `./assets/${extra.asset || id}.jpg?v=8`,
+  src: `./assets/${extra.asset || id}.jpg?v=9`,
   initialYaw: HERO + turn,
   initialPitch: extra.pitch ?? PITCH,
   links,
@@ -92,7 +106,7 @@ const corridor = (id, section, floor, suiteNo, suiteTitle, doorType, enters, nex
 /** Marks a link as passing through a closed interior bedroom door (plays the door video, then opens on the bedroom). */
 const bedroomDoor = (style, doorLabel) => ({
   openInteriorDoor: true,
-  doorVideo: `./assets/video/door-interior-bedroom-${style}.mp4?v=8`,
+  doorVideo: `./assets/video/door-interior-bedroom-${style}.mp4?v=9`,
   doorLabel,
 });
 
@@ -106,10 +120,10 @@ export const NODES = [
     type: 'exterior',
     section: 'arrival',
     floor: 0,
-    name: 'Fifth Avenue Overhead Arrival',
-    short: 'Overhead Arrival',
+    name: 'The Plaza — Fifth Avenue Exterior',
+    short: 'Exterior',
     crumb: 'Arrival — Fifth Avenue & Grand Army Plaza',
-    src: LIGHTING[0].src,
+    src: EXTERIOR_VIEWS[0].src,
     initialYaw: HERO,
     initialPitch: 0,
     links: [
@@ -180,7 +194,7 @@ export const NODES = [
   }),
 
   /* ───────────── Floor 4 · Plaza King Room ───────────── */
-  corridor('corr-4', 'rooms', 4, 'Room 412', 'Plaza King Room', 'single', 'room-plaza-foyer', 'corr-7', './assets/video/door-enter-king.mp4?v=8'),
+  corridor('corr-4', 'rooms', 4, 'Room 412', 'Plaza King Room', 'single', 'room-plaza-foyer', 'corr-7', './assets/video/door-enter-king.mp4?v=9'),
   pano('room-plaza-foyer', 'rooms', 4, 'Plaza King Room — Private Entry Foyer', 'Plaza King Foyer', 'Floor 4 · Room 412 — Private Entry Foyer', 0, [
     { to: 'room-plaza-king', label: 'Open Bedroom Door', yaw: at(0), dist: 255, primary: true, ...bedroomDoor('classic', 'PLAZA KING BEDROOM') },
     { to: 'room-plaza-bath', label: 'Walk into 24K Gold Marble Bath', yaw: at(0.42), dist: 255 },
@@ -197,7 +211,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 7 · Deluxe Rose Suite ───────────── */
-  corridor('corr-7', 'rooms', 7, 'Suite 708', 'Deluxe Rose Suite', 'single', 'suite-deluxe-rose', 'corr-10', './assets/video/door-enter-deluxe-rose.mp4?v=8'),
+  corridor('corr-7', 'rooms', 7, 'Suite 708', 'Deluxe Rose Suite', 'single', 'suite-deluxe-rose', 'corr-10', './assets/video/door-enter-deluxe-rose.mp4?v=9'),
   pano('suite-deluxe-rose', 'rooms', 7, 'Deluxe Rose Suite — Sunlit Parlor', 'Deluxe Rose Parlor', 'Floor 7 · Suite 708 — Deluxe Rose Suite', 0, [
     { to: 'suite-deluxe-rose-bed', label: 'Walk into King Bedroom', yaw: at(0.69), dist: 262, primary: true, ...bedroomDoor('classic', 'DELUXE ROSE BEDROOM') },
     { to: 'corr-7', label: 'Step Out to Floor 7 Corridor', yaw: at(0), dist: 268 },
@@ -208,7 +222,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 10 · Edwardian Suite ───────────── */
-  corridor('corr-10', 'rooms', 10, 'Suite 1004', 'Edwardian Suite', 'single', 'suite-edwardian', 'corr-14', './assets/video/door-enter-edwardian.mp4?v=8'),
+  corridor('corr-10', 'rooms', 10, 'Suite 1004', 'Edwardian Suite', 'single', 'suite-edwardian', 'corr-14', './assets/video/door-enter-edwardian.mp4?v=9'),
   pano('suite-edwardian', 'rooms', 10, 'Edwardian Suite — Formal Salon', 'Edwardian Salon', 'Floor 10 · Suite 1004 — Edwardian Suite', 0, [
     { to: 'suite-edwardian-bed', label: 'Walk into Fifth Ave Bedroom', yaw: at(0.79), dist: 268, primary: true, ...bedroomDoor('classic', 'EDWARDIAN BEDROOM') },
     { to: 'corr-10', label: 'Step Out to Floor 10 Corridor', yaw: at(0.06), dist: 268 },
@@ -219,7 +233,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 14 · Carnegie Partial Park View Suite ───────────── */
-  corridor('corr-14', 'rooms', 14, 'Suite 1406', 'Carnegie Park View Suite', 'double', 'suite-carnegie', 'corr-16', './assets/video/door-enter-carnegie.mp4?v=8'),
+  corridor('corr-14', 'rooms', 14, 'Suite 1406', 'Carnegie Park View Suite', 'double', 'suite-carnegie', 'corr-16', './assets/video/door-enter-carnegie.mp4?v=9'),
   pano('suite-carnegie', 'rooms', 14, 'Carnegie Suite — Living & Dining', 'Carnegie Living', 'Floor 14 · Suite 1406 — Carnegie Suite', 0, [
     { to: 'suite-carnegie-bed', label: 'Walk into Park View Bedroom', yaw: at(0.5), dist: 262, primary: true, ...bedroomDoor('classic', 'CARNEGIE BEDROOM') },
     { to: 'corr-14', label: 'Step Out to Floor 14 Corridor', yaw: at(0), dist: 268 },
@@ -230,7 +244,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 16 · Legacy Suite ───────────── */
-  corridor('corr-16', 'rooms', 16, 'Suite 1602', 'Legacy Suite', 'double', 'suite-legacy', 'corr-18', './assets/video/door-enter-legacy.mp4?v=8'),
+  corridor('corr-16', 'rooms', 16, 'Suite 1602', 'Legacy Suite', 'double', 'suite-legacy', 'corr-18', './assets/video/door-enter-legacy.mp4?v=9'),
   pano('suite-legacy', 'rooms', 16, 'Legacy Suite — Entertaining Parlor', 'Legacy Parlor', 'Floor 16 · Suite 1602 — Legacy Suite', 0, [
     { to: 'suite-legacy-bed', label: 'Walk into Primary Suite & Bath', yaw: at(0.34), dist: 265, primary: true, ...bedroomDoor('classic', 'LEGACY MASTER SUITE') },
     { to: 'corr-16', label: 'Step Out to Floor 16 Corridor', yaw: at(0), dist: 268 },
@@ -241,7 +255,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 18 · The Royal Suite ───────────── */
-  corridor('corr-18', 'rooms', 18, 'Suite 1800', 'The Royal Suite', 'double', 'suite-royal', 'corr-20', './assets/video/door-enter-royal.mp4?v=8'),
+  corridor('corr-18', 'rooms', 18, 'Suite 1800', 'The Royal Suite', 'double', 'suite-royal', 'corr-20', './assets/video/door-enter-royal.mp4?v=9'),
   pano('suite-royal', 'rooms', 18, 'The Royal Suite — Grand Piano Salon', 'Royal Piano Salon', 'Floor 18 · Suite 1800 — The Royal Suite', 0, [
     { to: 'suite-royal-dining', label: 'Walk into Formal Dining (12)', yaw: at(0.36), dist: 265, primary: true },
     { to: 'suite-royal-bed', label: 'Walk to Royal Master Bedroom', yaw: at(0.68), dist: 270, ...bedroomDoor('royal', 'ROYAL MASTER BEDROOM') },
@@ -257,7 +271,7 @@ export const NODES = [
   ]),
 
   /* ───────────── Floor 20 · The Penthouse Suite (Residence 1802) ───────────── */
-  corridor('corr-20', 'penthouse', 20, 'Residence 1802', 'The Penthouse Suite', 'double', 'ph-foyer', null, './assets/video/door-enter-penthouse.mp4?v=8'),
+  corridor('corr-20', 'penthouse', 20, 'Residence 1802', 'The Penthouse Suite', 'double', 'ph-foyer', null, './assets/video/door-enter-penthouse.mp4?v=9'),
   pano('ph-foyer', 'penthouse', 20, 'Penthouse 1802 — Private Grand Foyer', 'Private Foyer', `${PH} — Private Foyer`, 0, [
     { to: 'salon-center', label: 'Walk to Central Park Living Salon', yaw: at(0.5), dist: 275, primary: true },
     { to: 'dining', label: 'Walk to Formal Dining Gallery', yaw: at(0.87), dist: 262 },
@@ -293,10 +307,10 @@ export const NODES = [
     { to: 'terrace', label: 'Walk to Central Park Terrace', yaw: at(0.45), dist: 268, primary: true },
     { to: 'primary-suite', label: 'Return to Primary Suite', yaw: at(0.04), dist: 255 },
   ]),
-  pano('terrace', 'penthouse', 20, 'Penthouse — Private Central Park Terrace', 'Park Terrace', `${PH} — Central Park Terrace`, Math.PI / 2, [
+  pano('terrace', 'penthouse', 20, 'Penthouse — Private Central Park Terrace', 'Park Terrace', `${PH} — Central Park Terrace`, 0, [
     { to: 'salon-center', label: 'Return to Living Salon', yaw: at(0.04), dist: 268, primary: true },
     { to: 'elevator-cab', label: 'Take Brass Elevator to Lobby', yaw: at(0.92), dist: 275, viaElevator: true },
-  ]),
+  ], { pitch: 0 }),
 ];
 
 export const NODE_MAP = new Map(NODES.map((n) => [n.id, n]));
@@ -307,6 +321,7 @@ export const DIRECTORY_GROUPS = [
     title: 'Arrival & Exterior',
     badge: 'Fifth Ave',
     items: [
+      { id: 'exterior', label: '360° Building Orbit', sub: 'Drag Around All Four Façades', lighting: 'orbit' },
       { id: 'exterior', label: 'Overhead Black Limo Arrival', sub: 'Fifth Avenue · Golden Hour', lighting: 'limo' },
       { id: 'exterior', label: 'Grand Army Plaza — Daylight', sub: 'Exterior Facade Study', lighting: 'day' },
       { id: 'exterior', label: 'Grand Army Plaza — Golden Hour', sub: 'Exterior Facade Study', lighting: 'golden' },
