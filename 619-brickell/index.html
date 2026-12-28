@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>619 Brickell by Nobu · Residence CD · Spec Walkthrough</title>
+<meta name="description" content="Interactive spec walkthrough of Collection Four Residence CD at 619 Brickell by Nobu, Miami.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b79f7e'/%3E%3Cpath d='M12 27c-3-6 2-8 0-13s1-7 4-9c5 1 5 5 4 9s3 8 0 13z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script>if (new URLSearchParams(location.search).get('capture') === '1') document.documentElement.classList.add('capture');</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js",
+    "three/addons/environments/RoomEnvironment.js": "./vendor/RoomEnvironment.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="Interactive 3D model of 619 Brickell and Residence CD. Drag to look around."></canvas>
+<div id="fade" class="on"></div>
+
+<header class="title ui">
+  <h1>619 Brickell <em>by Nobu</em></h1>
+  <p>13th Floor Investments &amp; Key International</p>
+  <p>Foster + Partners · 75 stories · 296 residences</p>
+  <hr>
+  <p class="unit">Collection Four · Residence CD · Floors 46–59</p>
+  <p>2 Bed · 2.5 Bath · 1,489 SF interior · 523 SF balcony · 2,012 SF total</p>
+  <p class="credit">Spec Walkthrough by Arch Studio</p>
+</header>
+
+<nav class="dock ui" aria-label="Viewer controls">
+  <div class="rooms" id="rooms" hidden>
+    <button data-room="living">Living</button>
+    <button data-room="kitchen">Kitchen</button>
+    <button data-room="primary">Primary Suite</button>
+    <button data-room="bath">Primary Bath</button>
+    <button data-room="bed2">Bedroom 2</button>
+    <button data-room="entry">Entry</button>
+  </div>
+  <div class="bar">
+    <div class="group" role="group" aria-label="View">
+      <button data-view="tower">Tower Exterior</button>
+      <button data-view="cutaway">Cutaway Floorplan</button>
+      <button data-view="inside">Inside Residence</button>
+      <button data-view="terrace">Terrace View</button>
+    </div>
+    <div class="group" role="group" aria-label="Lighting">
+      <button data-light="day">Daylight</button>
+      <button data-light="golden">Golden Hour</button>
+      <button data-light="blue">Blue Hour</button>
+    </div>
+    <button id="play" class="play">Play Walkthrough</button>
+  </div>
+  <div class="progress"><i id="progress"></i></div>
+</nav>
+<noscript>This viewer needs JavaScript and WebGL.</noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
