@@ -862,7 +862,7 @@ function poseAt(t) {
 // ───────────────────────── state and UI ─────────────────────────
 const $ = s => document.querySelector(s), press = (sel, key, v) => document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', b.dataset[key] === v));
 const look = (px, py, h, deg, tilt = 0) => { const p = uw(px, py, h), a = deg * DEG + ROT; return { pos: p, target: p.clone().add(V3(cos(a) * .5, tilt * .5, sin(a) * .5)), fov: 56, look: true }; };
-const ROOMS = { living: look(520, 700, 5.3, -28, -.05), kitchen: look(452, 690, 5.3, 186, -.08), primary: look(880, 850, 5.4, 30, -.1), bath: look(575, 1000, 5.4, 280, -.18), bed2: look(455, 480, 5.4, 218, -.1), entry: look(366, 884, 5.3, 300, -.06) };
+const ROOMS = { living: look(520, 700, 5.3, -28, -.05), kitchen: look(452, 690, 5.3, 186, -.08), primary: look(880, 850, 5.4, 30, -.1), bath: { ...look(530, 1000, 5.4, 300, -.22), fov: 64 }, bed2: look(455, 480, 5.4, 218, -.1), entry: look(366, 884, 5.3, 300, -.06) };
 const VIEWS = {
   tower: { pos: V3(700, 505, -1330), target: V3(70, 440, 0), fov: 36, min: 260, max: 5200, maxPolar: 1.62 },
   cutaway: { pos: uw(600, 1110, 82), target: uw(600, 670, 0), fov: 40, min: 16, max: 210, maxPolar: 1.35, cut: true },

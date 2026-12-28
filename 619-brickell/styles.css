@@ -38,7 +38,7 @@ button[aria-pressed=true]::after{content:"";position:absolute;left:14px;right:14
  .group button{padding:0 8px;font-size:11px;flex:1}
  button[aria-pressed=true]::after{left:8px;right:8px}
  .play{width:100%;border-radius:0 0 3px 3px}
- .rooms{max-width:100%;overflow-x:auto}.rooms button{padding:0 9px;font-size:11px}
+ .rooms{max-width:100%;flex-wrap:wrap;justify-content:center}.rooms button{padding:0 9px;font-size:11px}
 }
 @media (max-width:480px){.group button{white-space:normal;line-height:1.15}}
 @media (prefers-reduced-motion:reduce){#fade,button{transition:none}}
