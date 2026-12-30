@@ -336,7 +336,7 @@ const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), fsQuad = new THR
 const FS = (u, f, o = {}) => new THREE.ShaderMaterial({ uniforms: u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: 'varying vec2 vUv;\n' + f, ...o });
 const pass = (m, rt) => { fsQuad.material = m; renderer.setRenderTarget(rt); renderer.render(fsScene, fsCam); };
 const v2 = () => ({ value: new THREE.Vector2() });
-const accM = FS({ a: { value: null }, b: { value: null }, k: { value: 1 }, e: U.uExp }, `uniform sampler2D a,b; uniform float k; uniform vec3 e; void main(){ vec3 c=max(texture2D(a,vUv).rgb,0.); c=min(c,vec3(60.)); c/=1.+dot(c*e,vec3(.3,.5,.2)); vec3 p=k<1.?texture2D(b,vUv).rgb:vec3(0.); gl_FragColor=vec4(mix(p,c,k),1.); }`);
+const accM = FS({ a: { value: null }, b: { value: null }, k: { value: 1 }, e: U.uExp, fr: { value: new THREE.Vector4(2, 2, 2, 2) } }, `uniform sampler2D a,b; uniform float k; uniform vec3 e; uniform vec4 fr; void main(){ vec3 c=max(texture2D(a,vUv).rgb,0.); c=min(c,vec3(60.)); c/=1.+dot(c*e,vec3(.3,.5,.2)); vec3 p=k<1.?texture2D(b,vUv).rgb:vec3(0.); float kk=k; if(vUv.x>fr.x&&vUv.y>fr.y&&vUv.x<fr.z&&vUv.y<fr.w) kk=1.; gl_FragColor=vec4(mix(p,c,kk),1.); }`);
 const resolveM = `vec3 un(vec3 c,vec3 e){ return c/max(1.-dot(c*e,vec3(.3,.5,.2)),.012); }`;
 const downM = FS({ t: { value: null }, px: v2(), first: { value: 0 }, e: U.uExp }, `uniform sampler2D t; uniform vec2 px; uniform float first; uniform vec3 e; ${resolveM}
   vec3 s(vec2 o){ vec3 c=texture2D(t,vUv+o*px).rgb; if(first>.5){ c=un(c,e)*e; float l=max(c.r,max(c.g,c.b)); c=min(c,vec3(14.))*smoothstep(1.1,3.2,l); } return c; }
@@ -396,16 +396,24 @@ function post(src) {
   for (let i = n - 2; i >= 0; i--) { const s = i === n - 2 ? BL[(i + 1) * 2] : BL[(i + 1) * 2 + 1]; upM.uniforms.t.value = s.texture; upM.uniforms.px.value.set(1 / s.width, 1 / s.height); upM.uniforms.d.value = BL[i * 2].texture; upM.uniforms.w.value = .85; pass(upM, BL[i * 2 + 1]); }
   gradeM.uniforms.t.value = src.texture; gradeM.uniforms.b.value = BL[1].texture; gradeM.uniforms.asp.value = W / H; pass(gradeM, null);
 }
-function renderStill(n, t) { // supersampled, order-independent frame
+function renderStill(n, t) { accM.uniforms.fr.value.set(2, 2, 2, 2); // supersampled, order-independent frame
   applyCamera(); applyLight(light, t, true); U.uFrame.value = 0; reflections();
   for (let i = 0; i < n; i++) { U.uFrame.value = i; applyCamera(halton(i + 1, 2) - .5, halton(i + 1, 3) - .5); draw(RT, camera); accM.uniforms.a.value = RT.texture; accM.uniforms.b.value = ACC[i & 1].texture; accM.uniforms.k.value = 1 / (i + 1); pass(accM, ACC[(i + 1) & 1]); }
   applyCamera(); post(ACC[n & 1]);
 }
 let accLast = ACC[0];
+const frV = new THREE.Vector3();
+function fireRect() { // moving flames skip the resting-view accumulation so they stay crisp
+  let x0 = 9, y0 = 9, x1 = -9, y1 = -9;
+  for (let i = 0; i < 8; i++) { frV.set(FB.c.x + (i & 1 ? 1 : -1) * FB.h.x, FB.c.y + (i & 2 ? 1 : -1) * FB.h.y, FB.c.z + (i & 4 ? 1 : -1) * FB.h.z).applyMatrix4(camera.matrixWorldInverse);
+    if (frV.z > -.1) { accM.uniforms.fr.value.set(2, 2, 2, 2); return; }
+    frV.applyMatrix4(camera.projectionMatrix); const u = frV.x * .5 + .5, v = frV.y * .5 + .5; x0 = Math.min(x0, u); y0 = Math.min(y0, v); x1 = Math.max(x1, u); y1 = Math.max(y1, v); }
+  accM.uniforms.fr.value.set(x0, y0, x1, y1);
+}
 function renderLive(t, still, envNow) { // one MSAA sample, blended over time while the view rests
   applyCamera(); applyLight(light, t, envNow); U.uFrame.value = ++frameNo; reflections(); accI = still ? Math.min(accI + 1, 14) : 1;
   if (accI > 1) applyCamera((halton(frameNo % 64 + 1, 2) - .5) * .9, (halton(frameNo % 64 + 1, 3) - .5) * .9);
-  draw(RT, camera); accM.uniforms.a.value = RT.texture; accM.uniforms.b.value = ACC[frameNo & 1].texture; accM.uniforms.k.value = 1 / accI; const d = ACC[(frameNo + 1) & 1]; pass(accM, d); post(d);
+  draw(RT, camera); accM.uniforms.a.value = RT.texture; accM.uniforms.b.value = ACC[frameNo & 1].texture; accM.uniforms.k.value = 1 / accI; fireRect(); const d = ACC[(frameNo + 1) & 1]; pass(accM, d); post(d);
 }
 function resize(force) {
   const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; const pr = CAPTURE ? 1 : PR; const nw = Math.max(2, Math.round(w * pr)), nh = Math.max(2, Math.round(h * pr)); if (!force && nw === W && nh === H) return false;
