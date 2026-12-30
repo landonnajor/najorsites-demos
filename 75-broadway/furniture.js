@@ -180,8 +180,8 @@ export function buildFurniture(M, B, K) {
   const T = { x: -2.35, z: -24.5 }; diningTable(M, B, M4(T.x, 0, T.z, -.03));
   for (const [i, dx] of [-2.75, 0, 2.75].entries()) { diningChair(M, B, M4(T.x + dx - .25, 0, T.z + 2.4 + (i - 1) * .05, PI + [.05, -.04, .06][i])); diningChair(M, B, M4(T.x + dx + .62, 0, T.z - 2.4, [.04, -.06, .03][i])); }
   island(M, B); kitchenProps(M, B, K);
-  directorChair(M, B, M4(-13.05, -.05, -42.2, .55)); directorChair(M, B, M4(-10.6, -.05, -46.3, -.35));
-  const st = M4(-12.0, -.05, -44.6); B.add(M.teak, lathe([[0, 0], [.42, 0], [.44, .02], [.44, .08], [.3, .12], [.3, 1.3], [.62, 1.36], [.64, 1.38], [.64, 1.45], [.62, 1.47], [0, 1.47]], 56), st);
+  // balcony seating removed: from the room it read as a stray slab on the horizon
+  if (false) { const st = M4(-12.0, -.05, -44.6); B.add(M.teak, lathe([[0, 0], [.42, 0], [.44, .02], [.44, .08], [.3, .12], [.3, 1.3], [.62, 1.36], [.64, 1.38], [.64, 1.45], [.62, 1.47], [0, 1.47]], 56), st); }
 }
 // plan circles used by the camera clearance check
 export const OBSTACLES = [[-14.15, -19.75, 3.6], [-7.75, -17.35, 2.8], [-10.45, -7.05, 1.75], [-15.75, -12.0, 1.75], [TABLE.x, TABLE.z, 2.13], [-13.24, -23.5, 1.8], [-17.75, -14.8, .45], [-7.5, -24.5, 1.9], [-5.1, -24.5, 3.4], [-2.35, -24.5, 3.4], [.4, -24.5, 3.4], [2.6, -24.5, 1.9], [-1.6, -34.2, 2.3], [2.3, -34.2, 2.3], [6.2, -34.2, 2.3]];

@@ -22,12 +22,16 @@ export function buildShell(M, B) {
   const edge = [...living, ...BALC_EDGE.slice(3)]; // tip -> balcony end
   const back = [P(118, 170), P(290, 335), P(290, 515)];
   const cei = [...edge, P(290, 175), P(290, 515), ...rev(WALLS).slice(1)];
-  B.add(M.ceiling, polyMesh(rev(cei), H, { holes: [COVE], down: true }));
-  B.add(M.plaster, polyMesh(cei, H + 2.4)); // blocks the sun from above
+  // the visible ceiling stops inside the head track; the former overhang only keeps casting the same sun shadow
+  const ghost = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide, shadowSide: THREE.DoubleSide }); ghost.userData = { noAO: true, skipBake: true, noReceive: true };
+  const ceiIn = [...L.pathFrames(G).map(f => [f.x + f.nx * .06, f.z + f.nz * .06]), P(290, 512), ...rev(WALLS).slice(1)];
+  B.add(M.ceiling, polyMesh(rev(ceiIn), H, { holes: [COVE], down: true }));
+  B.add(ghost, polyMesh(rev(cei), H, { holes: [COVE], down: true }));
+  B.add(ghost, polyMesh(cei, H + 2.4)); // blocks the sun from above
   B.add(M.balconyFloor, polyMesh(rev([...edge, ...back, ...GLASS.filter((_, i) => i % 2 === 0)]), -.06));
   B.add(M.ceiling, polyMesh(rev([...edge, ...back, ...GLASS.filter((_, i) => i % 2 === 0)]), -1.1, { down: true }));
   // slab edges with a soft bronze nosing
-  B.add(M.slabEdge, sweep(edge, [[-.03, H - .001], [.03, H + .005], [.08, H + .05], [.1, H + .12], [.1, H + 2.3]]), null, 'keep');
+  B.add(ghost, sweep(edge, [[-.03, H - .001], [.03, H + .005], [.08, H + .05], [.1, H + .12], [.1, H + 2.3]]), null, 'keep');
   B.add(M.slabEdge, sweep(edge, [[0, -1.12], [.08, -1.05], [.1, -.2], [.07, -.08], [0, -.05]]), null, 'keep');
 
   // glazing tracks
@@ -101,28 +105,28 @@ export function buildShell(M, B) {
   // walls behind, return next to the drapery, rounded end, corridor and long diagonal wall
   const wall = (a, b, y0 = 0, y1 = H, m = M.plaster) => { const A = P(...a), C = P(...b); B.add(m, sweep([A, C], [[0, y0], [0, y1]]), null, 'keep'); };
   B.add(M.plaster, rbox(X(322) - X(284), H, 1.1, .02, 2), M4((X(284) + X(322)) / 2 - .01, H / 2, W + .4));
-  B.add(M.plaster, rbox(X(877) - X(280), H + 2.4, .5, .02, 1), M4((X(877) + X(280)) / 2, H / 2 + 1, W - .27));
+  B.add(M.plaster, rbox(X(877) - X(284), H, .5, .02, 1), M4((X(877) + X(284)) / 2, H / 2, W - .27)); B.add(ghost, rbox(X(877) - X(280), H + 2.4, .5, .02, 1), M4((X(877) + X(280)) / 2, H / 2 + 1, W - .27));
   B.add(M.plaster, sweep(spline([[826, 571], [848, 566], [866, 550], [874, 530], [875, 500], [875, 432]].map(p => P(...p)), 40), [[0, H], [0, 0]]), null, 'keep');
   B.add(M.plaster, rbox(X(1030) - X(866), H + 2.4, .5, .02, 1), M4((X(1030) + X(866)) / 2, H / 2 + 1, P(0, 440)[1] - .4)); const cz = P(0, 440)[1]; for (let i = 0; i < 4; i++) box3(M.oak, mix(X(874), X(1020), i / 4) + g, mix(X(874), X(1020), (i + 1) / 4) - g, .02, H - .02, cz - .1, cz, .012);
   B.add(M.plaster, rbox(.5, H + 2.4, 10, .02, 1), M4(X(1018) + .2, H / 2 + 1, P(0, 500)[1]));
   // solid backing for the corridor and closed ends to the ceiling void, so no sun slips in
   B.add(M.plaster, rbox(.6, H + 2.4, 5.6, .02, 1), M4(X(875) - .36, H / 2 + 1.1, P(0, 474)[1]));
-  B.add(M.plaster, rbox(.4, 2.3, 21, .02, 1), M4(X(290) + .1, H + 1.22, P(0, 340)[1])); B.add(M.plaster, rbox(11, 2.3, .4, .02, 1), M4(X(195), H + 1.22, P(0, 177)[1]));
+  B.add(ghost, rbox(.4, 2.3, 21, .02, 1), M4(X(290) + .1, H + 1.22, P(0, 340)[1])); B.add(ghost, rbox(11, 2.3, .4, .02, 1), M4(X(195), H + 1.22, P(0, 177)[1]));
   // diagonal wall with a run of oak panels between plaster
   const A = P(440, 1424), C = P(1018, 565), len = hypot(C[0] - A[0], C[1] - A[1]), ang = atan2(C[0] - A[0], C[1] - A[1]), put = (m, s0, s1, y0, y1, t, r = .012) => { const s = (s0 + s1) / 2, nx = cos(ang), nz2 = -sin(ang), o = (t > .3 ? .22 : .1) - t / 2; B.add(m, rbox(t, y1 - y0, s1 - s0, r, 2), M4(A[0] + sin(ang) * s + nx * (o), (y0 + y1) / 2, A[1] + cos(ang) * s + nz2 * (o), ang)); };
   put(M.plaster, -.5, len + .5, 0, H + 2, .25);
   for (let i = 0; i < 9; i++) put(M.oak, 14 + i * 2.9 + g, 14 + (i + 1) * 2.9 - g, .3, H - .25, .42);
   put(M.bronze, 14, 14 + 9 * 2.9, .05, .29, .36); put(M.plaster, .05, 13.98, 0, H, .4); put(M.plaster, 14 + 9 * 2.9 + .02, len, 0, H, .4);
   // bedroom glass beyond the balcony, drawn curtains
-  const bed = [P(290, 515), P(290, 335), P(118, 170)]; B.add(M.sheer, sweep(spline(bed, 300).map((p, i) => [p[0] + .45 + .09 * sin(i * 1.3), p[1] - .1]), [[0, 0], [0, H]]), null, 'keep');
-  for (const s of [0, 4.7, 9.6, 14.5, 19.4, 22.2]) { const m = alongS(bed, s); B.add(M.frame, rbox(.1, H, .27, .015, 2), M4(m.x, H / 2, m.z, m.a + PI / 2)); }
-  B.add(M.frame, sweep(rev(bed), trackB), null, 'keep'); B.add(M.frame, sweep(rev(bed), rev(trackT)), null, 'keep');
+  const bed = [P(290, 515), P(290, 335), P(118, 170)]; B.add(ghost, sweep(spline(bed, 300).map((p, i) => [p[0] + .45 + .09 * sin(i * 1.3), p[1] - .1]), [[0, 0], [0, H]]), null, 'keep');
+  for (const s of [0, 4.7, 9.6, 14.5, 19.4, 22.2]) { const m = alongS(bed, s); B.add(ghost, rbox(.1, H, .27, .015, 2), M4(m.x, H / 2, m.z, m.a + PI / 2)); }
+  
 
   // sheer drapery stacked where the glass meets the kitchen
   const cur = (x0, z0, x1, z1, folds, amp, seed) => surf2(x0, z0, x1, z1, folds, amp, seed);
   B.add(M.sheer, cur(X(301), P(0, 603)[1], X(318), P(0, 556)[1], 9, .17, 1), null, 'keep');
   B.add(M.sheer, cur(X(306), P(0, 590)[1], X(323), P(0, 566)[1], 5, .13, 2), null, 'keep');
-  B.add(M.bronze, rbox(.12, .05, 5.5, .01, 1), M4(X(304), H - .03, P(0, 565)[1]));
+
 
   // balcony rail: frameless glass in a low shoe, so nothing crosses the horizon
   const rail = BALC_EDGE.map(p => [p[0] + .28, p[1]]);
@@ -136,5 +140,5 @@ export function buildShell(M, B) {
 // clear panes; one continuous curved sheet each
 export function buildGlass(mat, railMat, paths) {
   const out = []; const mk = (path, y0, y1, m) => { const g = sweep(path, [[0, y0], [0, y1]]), me = new THREE.Mesh(g, m); me.renderOrder = 10; me.userData = { noAO: true, glass: true }; out.push(me); };
-  mk(paths.track, .06, H - .07, mat); mk(rev(paths.bed), .06, H - .07, mat); mk(paths.rail, .2, 3.5, railMat); return out;
+  mk(paths.track, .06, H - .07, mat); mk(paths.rail, .2, 3.5, railMat); return out;
 }

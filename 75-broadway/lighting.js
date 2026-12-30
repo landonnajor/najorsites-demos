@@ -14,7 +14,7 @@ const EXP = [.9, .84, 1.12];
 const SKYC = [ // horizon, middle, high, sun side
   [[206, 229, 242], [98, 162, 224], [52, 116, 200], [238, 246, 249]],
   [[250, 218, 168], [190, 202, 206], [92, 140, 190], [255, 210, 138]],
-  [[112, 124, 164], [54, 82, 142], [22, 41, 92], [196, 152, 146]]].flatMap((r, i) => r.map(c => seen(...c, EXP[i])));
+  [[104, 128, 172], [46, 80, 146], [20, 40, 94], [170, 150, 160]]].flatMap((r, i) => r.map(c => seen(...c, EXP[i])));
 // gi: bounce level, wb: how much of its colour the bounce keeps, tint: fill colour, out: open-air fill on the balcony,
 // low: light lines, shade: glow of the lamp shade, col: column paint level, glass: strength of the room's reflection
 export const STATES = [
