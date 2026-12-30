@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>2717 Turtle Shores | Great Room Concept Preview</title>
+<meta name="description" content="Concept preview of a lakefront great room at 2717 Turtle Shores, Bloomfield Township, Michigan.">
+<meta name="theme-color" content="#14130f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314130f'/%3E%3Cpath d='M8 26V14a8 8 0 0 1 16 0v12' fill='none' stroke='%23e9dfcd' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" role="img" aria-label="Interactive 3D concept of a two-story lakefront great room with a limestone fireplace and a wall of glass facing the lake. Drag, or use the arrow keys, to look around."></canvas>
+<div id="loading" role="status"><span>Preparing the room</span><i><b id="bar"></b></i></div>
+<header class="ui">
+  <p class="brand">Arch Studio</p>
+  <h1>2717 Turtle Shores</h1>
+  <p class="sub">Great Room · Bloomfield Township, Michigan</p>
+</header>
+<footer>
+  <div class="ui controls">
+    <button id="play" class="play" type="button" aria-pressed="false">Play Tour</button>
+    <div class="group" role="group" aria-label="Lighting">
+      <button type="button" data-light="day" aria-pressed="true">Daylight</button>
+      <button type="button" data-light="golden" aria-pressed="false">Golden Hour</button>
+      <button type="button" data-light="blue" aria-pressed="false">Blue Hour</button>
+    </div>
+    <div class="group views" role="group" aria-label="Viewpoint">
+      <button type="button" data-view="room">Room</button>
+      <button type="button" data-view="hearth">Hearth</button>
+      <button type="button" data-view="lake">Lake</button>
+    </div>
+  </div>
+  <div class="legal">
+    <p id="disclaimer">Concept preview by Arch Studio, not affiliated with Sapphire Luxury Homes.</p>
+    <p class="ui note">Interpretive concept based on the listing and exterior renderings. Layout and finishes are illustrative.</p>
+  </div>
+</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
