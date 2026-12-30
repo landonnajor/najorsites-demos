@@ -46,3 +46,4 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-rad
 @media (max-width:350px){button{font-size:11px;padding:0 2px}#play{min-width:76px}}
 @media (orientation:portrait) and (min-width:500px){.capture .title{left:3.4vw;top:3.4vw;padding:1.1vw 1.6vw 1vw}.capture .title h1{font-size:3.3vw;margin-bottom:.5vw}.capture .title p{font-size:1.95vw}.capture .note{left:3.4vw;bottom:3.2vw;font-size:2.25vw;padding:.6vw 1.1vw}}
 @media (prefers-reduced-motion:reduce){#load,button,.progress{transition:none}}
+@media (max-width:640px){html:not(.capture) .title{left:10px;top:max(8px,env(safe-area-inset-top));padding:7px 11px;display:flex;align-items:baseline;gap:10px}html:not(.capture) .title h1{font-size:18px;margin:0}html:not(.capture) .title .by{display:none}}
