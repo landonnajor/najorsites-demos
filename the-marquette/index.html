@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GqsWfEjHm73zbHa7lGbVXfv95jxypKuCtjd6kntjIRA='; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>The Marquette · Living Room Concept Preview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23262320'/%3E%3Cpath d='M8 23V9l8 9 8-9v14' fill='none' stroke='%23e9dfcd' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<main>
+<canvas id="view" tabindex="0" role="application" aria-label="Interactive view of a cream and oak living room with floor-to-ceiling windows overlooking treetops and Lake Michigan. Drag or use the arrow keys to look around."></canvas>
+<div id="caption">
+<header id="title"><h1>The Marquette</h1><p>Living room · St. Joseph, Michigan</p></header>
+<p id="label">Concept preview by Arch Studio, not affiliated with The Rienks Group.</p>
+</div>
+<nav id="controls" aria-label="Walkthrough controls">
+  <button id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.6v10.8L13 8z"/><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Play Tour</span></button>
+  <div id="light" role="group" aria-label="Time of day">
+    <button type="button" data-state="0" aria-pressed="true">Daylight</button><button type="button" data-state="1" aria-pressed="false">Golden Hour</button><button type="button" data-state="2" aria-pressed="false">Blue Hour</button>
+  </div>
+</nav>
+<div id="loading" role="status"><div><strong>The Marquette</strong><span id="msg">Preparing the room</span><i><b id="bar"></b></i></div></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
