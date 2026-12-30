@@ -423,12 +423,12 @@ function resize(force) {
 /* ------------------------------------------------------------------ interface */
 const api = window.__walkthrough = { duration: DURATION, ready: false, setTime(t) { t = Math.min(DURATION, Math.max(0, +t || 0)); if (!CAPTURE) { stop(); held = true; } resize(); tourLight(t, light); tourCamera(t); renderStill(CAPTURE ? SAMPLES : 8, t); syncButtons(t < 7 ? 'day' : t < 14 ? 'golden' : 'blue'); if (CAPTURE) gl.finish(); } };
 const VIEWS = { room: [1.45, 4.30, -22, -.020], hearth: [.95, 1.05, -72, .05], lake: [.15, 2.55, -2, .10] }, VIEWSP = { room: [2.50, 2.60, -47, .24], hearth: [1.45, .50, -80, .16], lake: [.15, 2.62, -3, .22] };
-let playing = false, held = false, tourT = 0, clock = 0, from = null, to = null, blend = 1, move = null, mode = 'day'; const cur = clone(STATES.day);
+let playing = false, held = false, tourT = 0, clock = 0, from = null, to = null, blend = 1, blendAt = 0, move = null, mode = 'day'; const cur = clone(STATES.day);
 const $ = s => document.querySelector(s), playB = $('#play');
 function syncButtons(m) { document.querySelectorAll('[data-light]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.light === m))); }
 function stop() { playing = false; if (playB) { playB.textContent = 'Play Tour'; playB.setAttribute('aria-pressed', 'false'); } document.documentElement.classList.remove('touring'); }
-function setLight(m) { stop(); held = false; mode = m; from = clone(light); to = clone(STATES[m]); to.gold = m === 'day' ? 0 : 1; if (m === 'day' && light.sun < .5) { from.az = to.az; from.el = to.el; from.gold = 0; } if (m !== 'day' && light.sun < .5) from.gold = 1; blend = 0; syncButtons(m); }
-function goto(v) { stop(); held = false; const k = (isPort() ? VIEWSP : VIEWS)[v]; move = { a: [view.x, view.z, view.yaw, view.shift], b: k, t: 0 }; }
+function setLight(m) { stop(); held = false; mode = m; from = clone(light); to = clone(STATES[m]); to.gold = m === 'day' ? 0 : 1; if (m === 'day' && light.sun < .5) { from.az = to.az; from.el = to.el; from.gold = 0; } if (m !== 'day' && light.sun < .5) from.gold = 1; blend = 0; blendAt = performance.now(); syncButtons(m); }
+function goto(v) { stop(); held = false; const k = (isPort() ? VIEWSP : VIEWS)[v]; move = { a: [view.x, view.z, view.yaw, view.shift], b: k, t: 0, at: performance.now() }; }
 const clampView = () => { view.yaw = ((view.yaw + 540) % 360) - 180; view.shift = Math.min(.62, Math.max(-.42, view.shift)); };
 if (!CAPTURE) {
   playB.addEventListener('click', () => { if (playing) { stop(); return; } held = false; move = null; blend = 1; if (tourT >= DURATION - .05) tourT = 0; playing = true; playB.textContent = 'Pause Tour'; playB.setAttribute('aria-pressed', 'true'); document.documentElement.classList.add('touring'); });
@@ -445,12 +445,13 @@ function loop(now) {
   let changing = false;
   if (playing) { tourT += dt; if (tourT >= DURATION) { tourT = DURATION; stop(); mode = 'blue'; } tourLight(tourT, light); tourCamera(tourT); syncButtons(tourT < 7 ? 'day' : tourT < 14 ? 'golden' : 'blue'); changing = true; }
   else {
-    if (blend < 1) { blend = Math.min(1, blend + dt / 2.6); const k = smooth(0, 1, blend); mixState(from, to, k, light); light.gold = from.gold + (to.gold - from.gold) * k; changing = true; }
-    if (move) { move.t = Math.min(1, move.t + dt / 2.8); const k = smooth(0, 1, move.t); let dy = ((move.b[2] - move.a[2] + 540) % 360) - 180; view.x = move.a[0] + (move.b[0] - move.a[0]) * k; view.z = move.a[1] + (move.b[1] - move.a[1]) * k; view.yaw = move.a[2] + dy * k; view.shift = move.a[3] + (move.b[3] - move.a[3]) * k; if (move.t >= 1) move = null; }
+    // click-driven transitions follow the wall clock so they finish on time even on slow devices
+    if (blend < 1) { blend = Math.min(1, Math.max(blend, (performance.now() - blendAt) / 2600)); const k = smooth(0, 1, blend); mixState(from, to, k, light); light.gold = from.gold + (to.gold - from.gold) * k; changing = true; }
+    if (move) { move.t = Math.min(1, Math.max(move.t, (performance.now() - move.at) / 2800)); const k = smooth(0, 1, move.t); let dy = ((move.b[2] - move.a[2] + 540) % 360) - 180; view.x = move.a[0] + (move.b[0] - move.a[0]) * k; view.z = move.a[1] + (move.b[1] - move.a[1]) * k; view.yaw = move.a[2] + dy * k; view.shift = move.a[3] + (move.b[3] - move.a[3]) * k; if (move.t >= 1) move = null; }
     lens(view.shift);
   }
   const key = [view.x, view.z, view.yaw, view.shift].map(v => v.toFixed(4)).join(); const still = key === pv && !changing; pv = key; envTick++;
-  renderLive(clock, still, !changing || envTick % 7 === 0);
+  renderLive(clock, still, !changing || (!playing && blend >= 1) || envTick % 7 === 0);
   if (raw < .5 && now - liveFrom > 2500) { slow = slow * .95 + Math.min(raw, .09) * .05; if (slow > .040 && PR > (SMALL ? 1.2 : 1)) { PR = Math.max(SMALL ? 1.2 : 1, PR * .82); slow = .02; } }
 }
 (async () => {
