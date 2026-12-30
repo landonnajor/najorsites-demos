@@ -1,0 +1,48 @@
+:root{--ink:#2c2620;--soft:#5b5046;--gold:#6f5636;--paper:rgba(250,247,241,.9);--line:rgba(111,86,54,.22);
+--serif:"Didot","Bodoni 72","Bodoni MT",Georgia,"Times New Roman",serif;--sans:"Avenir Next","Avenir","Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#d9d3c9;color:var(--ink);font-family:var(--sans)}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#view.drag{cursor:grabbing}
+#view:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.title{position:fixed;left:max(24px,env(safe-area-inset-left));top:max(22px,env(safe-area-inset-top));padding:14px 20px 13px;background:var(--paper);border-radius:3px;pointer-events:none}
+.title h1{margin:0 0 5px;font:400 25px/1.1 var(--serif);letter-spacing:.01em}
+.title p{margin:0;font-size:13px;line-height:1.5;color:var(--ink)}
+.title .by{color:var(--soft);font-size:12px}
+.dock{position:fixed;left:50%;bottom:max(42px,calc(env(safe-area-inset-bottom) + 38px));transform:translateX(-50%)}
+.bar{position:relative;display:flex;background:var(--paper);border-radius:3px;overflow:hidden;box-shadow:0 6px 28px rgba(40,30,18,.16)}
+.lights{display:flex}
+button{appearance:none;border:0;background:none;color:var(--soft);font:500 13px/1 var(--sans);height:42px;padding:0 17px;cursor:pointer;white-space:nowrap;position:relative;transition:color .15s,background-color .15s}
+button:hover{color:var(--ink);background:rgba(111,86,54,.1)}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:3px}
+.lights button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.lights button[aria-pressed=true]::after{content:"";position:absolute;left:18px;right:18px;bottom:8px;height:1.5px;background:var(--gold)}
+#play{background:var(--gold);color:#fff;min-width:112px;font-weight:600}
+#play:hover{background:#5a4429;color:#fff}
+#play:focus-visible{outline-color:#fff}
+.progress{position:absolute;left:0;right:0;bottom:0;height:2px;opacity:0;transition:opacity .2s}
+.progress i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.playing .progress{opacity:1}
+.note{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;padding:5px 11px;font-size:12px;line-height:1.35;color:var(--ink);background:var(--paper);border-radius:3px;pointer-events:none;white-space:nowrap}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;justify-items:center;background:#ece6db;font:400 18px/1.4 var(--serif);transition:opacity .5s ease,visibility 0s .5s}
+#load b{width:150px;height:1px;background:var(--line);overflow:hidden}
+#load i{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .2s}
+.ready #load{opacity:0;visibility:hidden}
+.fatal,noscript{position:fixed;inset:0;margin:0;display:grid;place-items:center;padding:24px;text-align:center;font:400 18px/1.5 var(--serif);background:#ece6db}
+/* capture: discreet title and the disclaimer only, dark on a faint paper tint so they read over any frame */
+.capture .dock,.capture #load{display:none!important}
+.capture .title,.capture .note{background:rgba(250,247,241,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:3px;color:#1f1a15}
+.capture .title{left:2vw;top:2vw;padding:.55vw .85vw .5vw;background:rgba(250,247,241,.5)}
+.capture .title h1{font-size:max(19px,1.5vw);margin-bottom:.25vw}.capture .title p{color:#1f1a15;font-size:max(12px,.84vw)}.capture .title .by{display:none}
+.capture .note{left:2vw;bottom:1.9vw;transform:none;padding:.32vw .65vw;font-size:max(12px,.84vw)}
+@media (max-width:640px){
+ .title{left:12px;top:max(12px,env(safe-area-inset-top));padding:11px 14px}.title h1{font-size:21px}.title p{font-size:12px}.title .by{font-size:11px}
+ .dock{left:10px;right:10px;transform:none;bottom:max(38px,calc(env(safe-area-inset-bottom) + 34px))}
+ .lights{flex:1}button{height:42px;font-size:12px;padding:0 4px}.lights button{flex:1 1 auto}
+ .lights button[aria-pressed=true]::after{left:9px;right:9px;bottom:8px}
+ #play{min-width:88px;padding:0 6px}
+ .note{font-size:11px;padding:4px 8px;bottom:max(9px,env(safe-area-inset-bottom))}
+}
+@media (max-width:350px){button{font-size:11px;padding:0 2px}#play{min-width:76px}}
+@media (orientation:portrait) and (min-width:500px){.capture .title{left:3.4vw;top:3.4vw;padding:1.1vw 1.6vw 1vw}.capture .title h1{font-size:3.3vw;margin-bottom:.5vw}.capture .title p{font-size:1.95vw}.capture .note{left:3.4vw;bottom:3.2vw;font-size:2.25vw;padding:.6vw 1.1vw}}
+@media (prefers-reduced-motion:reduce){#load,button,.progress{transition:none}}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>75 Broadway · Residence C · Great Room</title>
+<meta name="description" content="Interactive concept preview of the Residence C great room at 75 Broadway, Brickell, Miami.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f2ece2'/%3E%3Cpath d='M9 26V13c0-5 4-7 7-7s7 2 7 7v13' fill='none' stroke='%237b6242' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script>if (new URLSearchParams(location.search).get('capture') === '1') document.documentElement.classList.add('capture');</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" role="img" aria-label="Interactive 3D view of the Residence C great room at 75 Broadway. Drag, or use the left and right arrow keys, to look around."></canvas>
+<header class="title">
+  <h1>75 Broadway</h1>
+  <p>Residence C · Great Room</p>
+  <p class="by">KPF · Interiors by Antonio Citterio</p>
+</header>
+<nav class="dock" aria-label="Viewer controls">
+  <div class="bar">
+    <div class="lights" role="group" aria-label="Lighting">
+      <button type="button" data-light="day" aria-pressed="true">Daylight</button>
+      <button type="button" data-light="golden" aria-pressed="false">Golden Hour</button>
+      <button type="button" data-light="blue" aria-pressed="false">Blue Hour</button>
+    </div>
+    <button type="button" id="play" aria-pressed="false">Play Tour</button>
+    <span class="progress" aria-hidden="true"><i id="progress"></i></span>
+  </div>
+</nav>
+<p class="note">Concept preview by Arch Studio, not affiliated with Ytech.</p>
+<div id="load" role="status"><span>Preparing the room</span><b><i></i></b></div>
+<noscript>This viewer needs JavaScript and WebGL.</noscript>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
