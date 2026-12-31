@@ -47,3 +47,69 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-rad
 @media (orientation:portrait) and (min-width:500px){.capture .title{left:3.4vw;top:3.4vw;padding:1.1vw 1.6vw 1vw}.capture .title h1{font-size:3.3vw;margin-bottom:.5vw}.capture .title p{font-size:1.95vw}.capture .note{left:3.4vw;bottom:3.2vw;font-size:2.25vw;padding:.6vw 1.1vw}}
 @media (prefers-reduced-motion:reduce){#load,button,.progress{transition:none}}
 @media (max-width:640px){html:not(.capture) .title{left:10px;top:max(8px,env(safe-area-inset-top));padding:7px 11px;display:flex;align-items:baseline;gap:10px}html:not(.capture) .title h1{font-size:18px;margin:0}html:not(.capture) .title .by{display:none}}
+
+/* Path-traced viewer */
+html,body{background:#d9d3c9}
+#stage{position:fixed;inset:0;overflow:hidden;background:#d9d3c9}
+#view{cursor:default}
+.still,#film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity .65s ease;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.still.on,#film.on{opacity:1}
+#film{background:#211d19;object-fit:contain}
+#surface{position:fixed;inset:0;cursor:grab;touch-action:none}
+#surface.drag{cursor:grabbing}
+#surface:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+body.mode-film #surface{cursor:default}
+.views{position:fixed;right:max(24px,env(safe-area-inset-right));top:max(22px,env(safe-area-inset-top))}
+.views button[aria-pressed=true]{color:var(--ink);font-weight:600;background:rgba(255,255,255,.55)}
+.views button[disabled]{opacity:.7;cursor:wait}
+.hint{position:fixed;left:50%;bottom:max(108px,calc(env(safe-area-inset-bottom) + 104px));transform:translateX(-50%);margin:0;padding:6px 12px;border-radius:3px;background:var(--paper);font-size:12px;color:var(--soft);white-space:nowrap;pointer-events:none;transition:opacity .5s ease}
+.hint.gone,body.mode-film .hint{opacity:0}
+.status{position:fixed;left:50%;top:100px;transform:translateX(-50%);background:var(--paper);padding:10px 14px;font-size:13px;border-radius:3px;width:max-content;max-width:calc(100% - 32px)}
+body.mode-film .title{opacity:0}
+body.mode-film .note{opacity:0}
+.capture .views,.capture .hint{display:none!important}
+#load b i{animation:loading 1.2s ease-in-out infinite alternate;transform-origin:left}
+@keyframes loading{from{transform:scaleX(.18)}to{transform:scaleX(.9)}}
+@media (max-width:640px){
+ .views{top:max(58px,env(safe-area-inset-top));right:auto;left:10px;box-shadow:0 3px 14px rgba(40,30,18,.12)}
+ .views button{height:36px;padding:0 13px;font-size:12px}
+ #play{min-width:86px;padding:0 8px}
+ .lights button{padding:0 7px}
+ .hint{bottom:max(98px,calc(env(safe-area-inset-bottom) + 94px));font-size:11px}
+ .dock{left:10px;right:10px;transform:none}
+ .dock .bar{width:100%}
+ .lights{flex:1}
+ .lights button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.still,#film{transition:none}#load b i{animation:none}}
+
+/* Keep the scene in its own stacking context below the controls. */
+#stage{isolation:isolate;z-index:0}
+#film{z-index:4}
+body.mode-film .title,body.mode-film .note{opacity:1}
+header.title,nav.dock,.note,.views,.hint,.status{z-index:5}
+#load{z-index:20}
+
+/* Tall phones: preserve the complete portrait composition, including the ceiling cove. */
+@media (max-aspect-ratio: 9/16){
+ #stage{background:#29251f}
+ .still,#film{object-fit:contain;object-position:50% 43%;background:transparent}
+ #film{background:#29251f}
+ .views{top:max(58px,env(safe-area-inset-top))}
+}
+@media (min-aspect-ratio: 9/16) and (max-aspect-ratio: 1/1){
+ .still,#film{object-fit:contain;background:#29251f}
+}
+
+/* Match the landscape tour framing to the main view. */
+@media (min-aspect-ratio: 4/3) and (max-aspect-ratio: 2/1){
+ #film{object-fit:cover}
+}
+@media (max-aspect-ratio: 9/16){
+ .still,#film{object-position:50% 30%}
+}
+body.mode-film .still,body.mode-film #view{visibility:hidden;transition:opacity .65s ease,visibility 0s linear .65s}
+#film{will-change:transform}
+@media (max-width:640px) and (max-aspect-ratio:9/16){
+ .hint{bottom:88px}
+}
