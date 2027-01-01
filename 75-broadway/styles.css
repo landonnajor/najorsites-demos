@@ -113,3 +113,26 @@ body.mode-film .still,body.mode-film #view{visibility:hidden;transition:opacity 
 @media (max-width:640px) and (max-aspect-ratio:9/16){
  .hint{bottom:88px}
 }
+
+/* Window photography attribution */
+.credits{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:6;color:var(--ink);font-size:12px;line-height:1.35}
+.credits summary{list-style:none;cursor:pointer;display:inline-block;padding:5px 11px;background:var(--paper);border-radius:3px;white-space:nowrap}
+.credits summary::-webkit-details-marker{display:none}
+.credits summary::before{content:"";display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:0 0 1px 1px;transform:rotate(135deg);margin:0 6px 2px 0}
+.credits summary:focus-visible,.credits a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.credits-body{position:absolute;right:0;bottom:calc(100% + 8px);width:340px;max-width:calc(100vw - 20px);padding:14px 16px;background:#faf7f1;border-radius:3px;box-shadow:0 6px 28px rgba(40,30,18,.18);font-size:12px;line-height:1.45}
+.credits-body p{margin:0}
+.credits-body ul{padding-left:17px;margin:8px 0}
+.credits-body li+li{margin-top:6px}
+.credits a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.capture .credits{display:none}
+@media (min-width:641px) and (max-width:900px){
+ .credits{top:max(78px,calc(env(safe-area-inset-top) + 56px));bottom:auto}
+ .credits-body{top:calc(100% + 8px);bottom:auto}
+}
+@media (max-width:640px){
+ .credits{right:10px;top:max(58px,env(safe-area-inset-top));bottom:auto;font-size:11px}
+ .credits summary{padding:10px 9px}
+ .credits-body{top:calc(100% + 8px);bottom:auto}
+ .note{white-space:normal;width:max-content;max-width:calc(100vw - 16px);text-align:center}
+}

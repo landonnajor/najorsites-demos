@@ -2,7 +2,7 @@ if (new URLSearchParams(location.search).get('capture') === '1') document.docume
 // 75 Broadway, Residence C great room. Path-traced viewer by Arch Studio.
 const $ = s => document.querySelector(s);
 const states = ['day', 'golden', 'blue'];
-const V = '6';
+const V = '7';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const smooth = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const D = Math.PI / 180;
@@ -163,7 +163,7 @@ async function showPano(l=light) {
 }
 function enterPano(l){
   leaveFilm();
-  if(mode!=='pano'){yaw=portrait?-132:-134;pitch=portrait?-10:-4;zoom=1;}
+  if(mode!=='pano'){yaw=portrait?-112:-106;pitch=portrait?-4:-4;zoom=1;}
   mode='pano';light=l;
   stills.forEach(s=>s.classList.remove('on'));
   $('#hint').classList.add('gone');
